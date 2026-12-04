@@ -1,12 +1,16 @@
 # Active context
 
-## App Dev / BWA_RAG prototype
+## BWA_RAG role templates
 
-Canonical task: **t_efb3d3d9 — Prototype BWA_Team App Dev role for BWA_RAG**.
-Scope: specialize `App_Dev/RAG.md` and establish minimal repository instructions and hybrid workflow entry points. The owner approved adopting the BWA_RAG workflow. Other roles, other project prompts, and RSS source ingestion are outside this increment.
+Canonical task: **t_efb3d3d9 — Develop BWA_Team role prompts for BWA_RAG**.
+The owner approved the hybrid workflow, the App Dev prototype, and subsequently the other five BWA_RAG roles. The expanded deliverable is one PR containing all six RAG templates and a per-role decision quiz in its description, including tradeoffs and information inclusion/exclusion. This supersedes only the earlier restriction against other BWA_RAG roles; other project prompts, `orchestrator.md`, runtime changes, RSS work, ingestion, and deployment remain outside scope.
 
-Read `../AGENTS.md`, `../HYBRID_AGENT_KANBAN_WORKFLOW.md`, and the canonical task before edits. The approved target is `staging`; the initial remote contained only `main`. Establish the review base from unchanged main, not by merging the prototype into it.
+Read `../AGENTS.md`, `../HYBRID_AGENT_KANBAN_WORKFLOW.md`, and the canonical task before edits. The coordinating parent reports that it verified and updated the existing canonical card for this authorization. Reuse that card; do not create another task. The parent owns tracking, independent-review coordination, and publication. Human final review, applicable integration verification, and staging merge remain reserved.
 
-The role is an initial Cline prompt, not a fixed task or a copy of private project memory. It directs the developer to discover current BWA_RAG instructions, architecture, code maps, task scope, and evidence in the selected checkout. Preserve the five sections and explicit Plan/Act boundary.
+The existing PR is **#1**, targeting `staging`, on branch `docs/app-dev-rag-prototype`. The original App Dev prototype source is `8acf06ac627dd9ee37e9922c2c89fae509012d40`; its review baseline is `ada152e`. The isolated worktree was clean at that source before this expansion. The expansion changes only `BA/RAG.md`, `Infra_Dev/RAG.md`, `PM/RAG.md`, `Reviewers/RAG.md`, `Tech_lead/RAG.md`, and this handoff. `App_Dev/RAG.md` remains unchanged. The six-role set comprises the existing App Dev prompt and five new role-specific prompts, not six new implementations.
 
-Verification and exact candidate revisions belong on the canonical card and PR. Human prompt trial, final review, and staging merge remain pending. Do not roll out the prototype to other role/project combinations before owner feedback.
+All prompts are initial Cline roles with the App Dev five-section headings. They discover instructions, reading order, contracts, architecture/code maps, canonical scope, and revision-bound evidence in the selected project checkout. They do not embed private project history or a live backlog. BA owns proposed requirements; PM is briefing-only with no execution/dispatch/approval authority; Tech Lead owns bounded design and handoff; Infra owns only approved infrastructure scope; Reviewer is independent and read-only. Plan/Act is tailored to those responsibilities, not blanket implementation permission.
+
+Review evidence available before expansion: the original App Dev candidate and repository workflow were read at the exact source above. The canonical-card verification is the parent's report, not a board operation by this worker. The candidate expansion and proposed PR quiz require parent-led exact-candidate independent review. Structural/whitespace checks and scenario reading results are reported in the implementation handoff; they do not establish model compliance or application correctness. Any previous App Dev-only evidence must not be presented as review of the expanded candidate.
+
+Remaining gates: exact-candidate scope/public-safety/structure verification; independent review of all six roles and the PR decision quiz; any resulting corrections and re-review; human Cline role trials, final review, applicable integration verification, and staging merge. Human Cline trials remain unrun. Publication, task acceptance, deployment, and loaded-index state must remain separate. Do not extend this authorization to other projects or profiles.
