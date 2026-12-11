@@ -1,0 +1,10 @@
+{
+  "synthetic": true,
+  "task": "fixture-only",
+  "cases": [
+    {"comments": [{"id": 1, "public_report": {"state": "question", "fact": "Offline checks passed.", "blocker": "No staging release decision.", "question": "Release the fixture to staging or defer?", "a": "Release for staging validation only.", "b": "Defer; keep the fixture offline.", "recommendation": "B until a staging reviewer is available."}}], "expected": "Question 1 — fixture-only: Offline checks passed. No staging release decision. ‘Release the fixture to staging or defer?’ (comment 1). A: Release for staging validation only. B: Defer; keep the fixture offline. Recommended: B until a staging reviewer is available."},
+    {"extends_case": 0, "append_comment": {"id": 2, "public_report": {"state": "decided", "next": "Owner retains the fixture offline.", "decision": "B: defer."}}, "expected": "No user action — fixture-only: B: defer. Owner retains the fixture offline. (comment 2)"},
+    {"comments": [], "expected": "Owner must record the missing-input question; no question relayed."},
+    {"extends_case": 0, "append_comment": {"id": 2, "public_report": {"state": "decided", "next": "Owner retains the fixture offline."}}, "expected": "Owner must record a corrected decision. (comment 2)", "must_not_contain": ["Release the fixture to staging or defer?", "Question 1"]}
+  ]
+}
