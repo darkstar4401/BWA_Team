@@ -215,6 +215,61 @@ class TodoIntervalTests(unittest.TestCase):
         self.assertEqual(info["age_seconds"], 1800)
         self.assertEqual(bm.todo_bucket(info["age_seconds"]), "silent")
 
+    def test_dependency_wait_before_exit_is_not_current_hold(self):
+        # BA: a dependency_wait predating the exit+re-entry must NOT be cited as
+        # a current hold; the new spell is re-entry anchored at 182009.
+        events = [event(179426, "unblocked", 1796957638, {"status": "todo"}),
+                  event(179427, "dependency_wait", 1796957700, {"reason": "parent_not_done"}),
+                  event(181779, "blocked", 1797039356, {"reason": "secret"}),
+                  event(181978, "unblocked", 1797040766, {}),
+                  event(182009, "decomposed", 1797040841, {"child_ids": ["c1"]})]
+        info = bm.todo_interval(events, "todo", 1797040841 + 86400)
+        self.assertEqual(info["kind"], "re-entry")
+        self.assertEqual(info["entry_event_id"], 182009)
+        self.assertIsNone(info["hold_reason"])
+        self.assertIsNone(info["hold_event_id"])
+
+    def test_t_cba6b1cc_182009_boundaries(self):
+        # Frozen t_cba6b1cc prefix through 182009 (decomposed @ 1797040841):
+        # silent at 23:59:59, warn at 24h, still warn at 47:59:59, dispose at 48h.
+        entry = 1797040841
+        events = [event(179426, "unblocked", entry - 100000, {"status": "todo"}),
+                  event(181779, "blocked", entry - 90000, {"reason": "secret"}),
+                  event(181978, "unblocked", entry - 80000, {}),
+                  event(182009, "decomposed", entry, {"child_ids": ["c1"]})]
+
+        def info_at(elapsed):
+            return bm.todo_interval(events, "todo", entry + elapsed)
+
+        self.assertEqual(info_at(86400)["entry_event_id"], 182009)
+        self.assertEqual(info_at(86400)["entry_epoch"], entry)
+        self.assertEqual(info_at(86400)["kind"], "re-entry")
+        self.assertEqual(bm.todo_bucket(info_at(86399)["age_seconds"]), "silent")
+        self.assertEqual(bm.todo_bucket(info_at(86400)["age_seconds"]), "warn")
+        self.assertEqual(bm.todo_bucket(info_at(2 * 86400 - 1)["age_seconds"]), "warn")
+        self.assertEqual(bm.todo_bucket(info_at(2 * 86400)["age_seconds"]), "dispose")
+
+    def test_withheld_182009_is_unknown_not_creation_age(self):
+        # Omit the decomposed 182009 entry after intervening work: the current
+        # todo entry is unconfirmable -> unknown, never a creation-age interval.
+        entry = 1797040841
+        events = [event(179426, "unblocked", entry - 100000, {"status": "todo"}),
+                  event(181779, "blocked", entry - 90000, {"reason": "secret"}),
+                  event(181978, "unblocked", entry - 80000, {})]
+        info = bm.todo_interval(events, "todo", entry + 2 * 86400)
+        self.assertEqual(info["kind"], "unknown")
+        self.assertIsNone(info["age_seconds"])
+        self.assertIsNone(info["entry_event_id"])
+
+    def test_withheld_all_todo_entries_is_unknown(self):
+        # Withhold both 179426 and 182009: no confirmed todo entry -> unknown.
+        events = [event(178236, "created", 1795111675, {"status": "blocked"}),
+                  event(181779, "blocked", 1797039356, {"reason": "secret"}),
+                  event(181978, "unblocked", 1797040766, {})]
+        info = bm.todo_interval(events, "todo", 1797040841 + 2 * 86400)
+        self.assertEqual(info["kind"], "unknown")
+        self.assertIsNone(info["age_seconds"])
+
     def test_old_todo_exit_new_todo_under_24h_stays_silent(self):
         # old todo -> exit (blocked) -> re-enter todo 1h ago: fresh interval
         events = [event(1, "created", 100_000, {"status": "todo"}),
@@ -315,8 +370,16 @@ class TodoLineTests(unittest.TestCase):
                "hold_reason": None, "hold_event_id": None}
         self.assertEqual(
             bm.format_todo_line(row),
-            "TODO t_a — o: todo age unknown; record the wait reason.",
+            "TODO t_a — o: todo age unknown.",
         )
+
+    def test_unknown_line_is_informational_not_instruction(self):
+        # BA: unknown is informational only — never the >=24h wait-reason request.
+        row = {"task_id": "t_a", "owner": "o", "bucket": "unknown",
+               "age_seconds": None, "kind": "unknown", "entry_event_id": None,
+               "hold_reason": None, "hold_event_id": None}
+        self.assertNotIn("record the wait reason", bm.format_todo_line(row))
+        self.assertNotIn("dispose", bm.format_todo_line(row))
 
     def test_format_age(self):
         self.assertEqual(bm.format_age(0), "00h00m00s")
@@ -430,22 +493,41 @@ class RateLimitAlertTests(unittest.TestCase):
 class RateLimitLineTests(unittest.TestCase):
     def test_active_line(self):
         a = {"task_id": "t", "profile": "a", "count": 3, "run_ids": [1, 2, 3],
-             "triggered_at_run": 3, "cleared_at_run": None, "state": "active"}
+             "triggered_at_run": 3, "cleared_at_run": None, "state": "active",
+             "first_started_at": 100, "last_ended_at": 310}
         self.assertEqual(
             bm.format_alert_line(a),
-            "RATE-LIMIT t (a): 3 consecutive rate-limited runs (1, 2, 3); triggered at run 3; unresolved.",
+            "RATE-LIMIT t (a): 3 consecutive rate-limited runs (1, 2, 3); "
+            "triggered at run 3; "
+            "from 1970-01-01T00:01:40Z to 1970-01-01T00:05:10Z; unresolved.",
         )
+
+    def test_active_line_renders_timestamps(self):
+        # AC2: the streak row must carry human-readable UTC first/last timestamps.
+        a = {"task_id": "t", "profile": "a", "count": 3, "run_ids": [1, 2, 3],
+             "triggered_at_run": 3, "cleared_at_run": None, "state": "active",
+             "first_started_at": 1796992637, "last_ended_at": 1796993737}
+        line = bm.format_alert_line(a)
+        self.assertIn("from 2026-12-11T12:37:17Z to 2026-12-11T12:55:37Z", line)
 
     def test_historical_line(self):
         a = {"task_id": "t", "profile": "a", "count": 39,
              "run_ids": list(range(3371, 3410)), "triggered_at_run": 3373,
-             "cleared_at_run": 3413, "state": "historical"}
+             "cleared_at_run": 3413, "state": "historical",
+             "first_started_at": 1796992637, "last_ended_at": 1797013031}
         line = bm.format_alert_line(a)
         self.assertIn("RATE-LIMIT t (a): 39 consecutive rate-limited runs", line)
         self.assertIn("triggered at run 3373", line)
         self.assertIn("cleared at run 3413", line)
         self.assertIn("3371", line)
         self.assertIn("3409", line)
+        self.assertIn(f"from {bm.format_timestamp(1796992637)} "
+                      f"to {bm.format_timestamp(1797013031)}", line)
+
+    def test_format_timestamp(self):
+        self.assertEqual(bm.format_timestamp(0), "1970-01-01T00:00:00Z")
+        self.assertEqual(bm.format_timestamp(1797040841), "2026-12-12T02:00:41Z")
+        self.assertEqual(bm.format_timestamp(None), "unknown")
 
 
 class ReplayTests(unittest.TestCase):
@@ -610,6 +692,44 @@ class SqliteReadOnlyTests(unittest.TestCase):
             "todo for 2d00h00m (birth; source event 7).",
             dispose,
         )
+
+    def test_decomposed_182009_boundary_report_cites_event(self):
+        # Frozen t_cba6b1cc prefix through 182009: warn/dispose must cite 182009.
+        entry = 1797040841
+        db = self._db_with(
+            todo_task=("t_cba6b1cc", "datatradr-glm", None),
+            events=[(179426, "t_cba6b1cc", "unblocked", entry - 100000, {"status": "todo"}),
+                    (181779, "t_cba6b1cc", "blocked", entry - 90000, {"reason": "secret"}),
+                    (181978, "t_cba6b1cc", "unblocked", entry - 80000, {}),
+                    (182009, "t_cba6b1cc", "decomposed", entry, {"child_ids": ["c1"]})],
+        )
+        warn = bm.build_monitor_report(db, now_epoch=entry + 86400)
+        self.assertIn(
+            "TODO t_cba6b1cc — datatradr-glm must record the wait reason: "
+            "todo for 1d00h00m (re-entry; source event 182009).",
+            warn,
+        )
+        dispose = bm.build_monitor_report(db, now_epoch=entry + 2 * 86400)
+        self.assertIn(
+            "TODO t_cba6b1cc — datatradr-glm must dispose of the card: "
+            "todo for 2d00h00m (re-entry; source event 182009).",
+            dispose,
+        )
+
+    def test_withheld_182009_report_is_informational_unknown(self):
+        # Withhold 182009 after intervening work: informational unknown, no
+        # 24h/48h instruction, regardless of the (large) creation-age gap.
+        entry = 1797040841
+        db = self._db_with(
+            todo_task=("t_cba6b1cc", "datatradr-glm", None),
+            events=[(179426, "t_cba6b1cc", "unblocked", entry - 100000, {"status": "todo"}),
+                    (181779, "t_cba6b1cc", "blocked", entry - 90000, {"reason": "secret"}),
+                    (181978, "t_cba6b1cc", "unblocked", entry - 80000, {})],
+        )
+        report = bm.build_monitor_report(db, now_epoch=entry + 2 * 86400)
+        self.assertIn("TODO t_cba6b1cc — datatradr-glm: todo age unknown.", report)
+        self.assertNotIn("record the wait reason", report)
+        self.assertNotIn("dispose", report)
 
     def test_unrelated_task_does_not_reset(self):
         db = self._db_with(

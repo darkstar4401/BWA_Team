@@ -80,6 +80,7 @@ __all__ = [
     "todo_interval",
     "todo_bucket",
     "format_age",
+    "format_timestamp",
     "format_todo_line",
     "rate_limit_alerts",
     "format_alert_line",
@@ -229,10 +230,16 @@ def todo_interval(events, current_status, now_epoch):
     order. ``current_status`` is the card's current board status. Returns a
     dict ``{age_seconds, entry_event_id, entry_epoch, kind, hold_reason,
     hold_event_id}`` where ``kind`` is ``'hold'`` (explicit dependency_wait
-    evidence), ``'re-entry'``, ``'birth'`` (born in todo), or ``'unknown'``
-    (entry cannot be confirmed). Returns ``None`` for a non-todo card.
-    ``age_seconds`` is ``None`` when unknown — never zero and never creation
-    age.
+    evidence within the current spell), ``'re-entry'``, ``'birth'`` (born in
+    todo), or ``'unknown'`` (entry cannot be confirmed). Returns ``None`` for a
+    non-todo card. ``age_seconds`` is ``None`` when unknown — never zero and
+    never creation age.
+
+    Hold evidence is scoped to the *current* todo spell: a ``dependency_wait``
+    is honored only when it occurs at or after the current entry event while
+    still in todo, and is cleared by an exit to another status or an ambiguous
+    event, so a hold predating an exit + re-entry is never attributed to the
+    new spell.
     """
     if current_status != "todo":
         return None
@@ -240,26 +247,39 @@ def todo_interval(events, current_status, now_epoch):
     entry_id = entry_epoch = entry_kind = None
     hold_event_id = hold_reason = None
     for ev in events:
-        if ev["kind"] == "dependency_wait":
-            reason = _dependency_reason(ev["payload"])
-            if reason:
-                hold_event_id = ev["id"]
-                hold_reason = reason
         target = transition_status(ev["kind"], ev["payload"])
         if target is _UNKNOWN:
+            # Ambiguous movement: break todo-continuity to unknown; any prior
+            # hold evidence is stale (it applied to a spell that has ended).
             status = None
             entry_id = entry_epoch = entry_kind = None
-        elif target is None:
+            hold_event_id = hold_reason = None
             continue
-        else:
-            if target == "todo" and status != "todo":
-                entry_id = ev["id"]
-                entry_epoch = ev["created_at"]
-                entry_kind = ev["kind"]
-            status = target
+        if target is None:
+            # Non-transition. dependency_wait is hold evidence, but only for
+            # the current todo spell (still in todo and at/after the entry).
+            if (ev["kind"] == "dependency_wait" and status == "todo"
+                    and entry_id is not None and ev["id"] >= entry_id):
+                reason = _dependency_reason(ev["payload"])
+                if reason:
+                    hold_event_id = ev["id"]
+                    hold_reason = reason
+            continue
+        # Confirmed transition to ``target``.
+        if target == "todo" and status != "todo":
+            # (Re-)entering todo: fresh spell, no stale hold evidence.
+            entry_id = ev["id"]
+            entry_epoch = ev["created_at"]
+            entry_kind = ev["kind"]
+            hold_event_id = hold_reason = None
+        elif target != "todo":
+            # Exited todo: a hold applies only to the current spell.
+            hold_event_id = hold_reason = None
+        status = target
     if status != "todo" or entry_id is None:
         kind = "unknown"
         age = None
+        hold_event_id = hold_reason = None
     else:
         age = max(0, now_epoch - entry_epoch)
         kind = "birth" if entry_kind == "created" else "re-entry"
@@ -293,6 +313,15 @@ def format_age(seconds):
     return f"{hours:02d}h{minutes:02d}m{secs:02d}s"
 
 
+def format_timestamp(epoch):
+    """Human-readable UTC timestamp for an epoch second (or 'unknown')."""
+    if epoch is None:
+        return "unknown"
+    return datetime.fromtimestamp(int(epoch), timezone.utc).strftime(
+        "%Y-%m-%dT%H:%M:%SZ"
+    )
+
+
 def format_todo_line(row):
     """Render one TODO aging line; None for a silent card."""
     bucket = row["bucket"]
@@ -301,10 +330,12 @@ def format_todo_line(row):
     card = row["task_id"]
     owner = row["owner"]
     if bucket == "unknown":
+        # Unknown is informational only — never the >=24h "record the wait
+        # reason" instruction, since the age cannot be confirmed.
         if row["kind"] == "hold":
             return (f"TODO {card} — {owner}: held (age unknown; {row['hold_reason']}; "
-                    f"source event {row['hold_event_id']}); record the wait reason.")
-        return f"TODO {card} — {owner}: todo age unknown; record the wait reason."
+                    f"source event {row['hold_event_id']}).")
+        return f"TODO {card} — {owner}: todo age unknown."
     age = format_age(row["age_seconds"])
     verb = "must record the wait reason" if bucket == "warn" else "must dispose of the card"
     if row["kind"] == "hold":
@@ -372,15 +403,19 @@ def rate_limit_alerts(runs):
 
 
 def format_alert_line(alert):
-    """Render one rate-limit alert row."""
+    """Render one rate-limit alert row (with streak first/last timestamps)."""
     ids = ", ".join(str(r) for r in alert["run_ids"])
+    first = format_timestamp(alert.get("first_started_at"))
+    last = format_timestamp(alert.get("last_ended_at"))
     if alert["state"] == "active":
         return (f"RATE-LIMIT {alert['task_id']} ({alert['profile']}): "
                 f"{alert['count']} consecutive rate-limited runs ({ids}); "
-                f"triggered at run {alert['triggered_at_run']}; unresolved.")
+                f"triggered at run {alert['triggered_at_run']}; "
+                f"from {first} to {last}; unresolved.")
     return (f"RATE-LIMIT {alert['task_id']} ({alert['profile']}): "
             f"{alert['count']} consecutive rate-limited runs ({ids}); "
             f"triggered at run {alert['triggered_at_run']}; "
+            f"from {first} to {last}; "
             f"cleared at run {alert['cleared_at_run']}.")
 
 
