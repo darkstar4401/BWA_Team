@@ -109,6 +109,12 @@ _KIND_STATUS = {
     "archived": "archived",
     "triaged": "triage",
     "review_requested": "review",
+    # Decompose flips the root card back to ``todo`` in the same transaction
+    # that emits the ``decomposed`` event (kanban_db_graph.py: sets
+    # status='todo' on the root, then appends the event). The event payload
+    # carries child_ids + root_assignee, never a status field, so it is a
+    # fixed-status kind, not a payload-status kind.
+    "decomposed": "todo",
 }
 
 # Kinds that carry an explicit target status in payload.status (unblocked may
@@ -122,7 +128,7 @@ _STATUS_PAYLOAD_KINDS = ("created", "status", "promoted", "unblocked",
 # it holds a card *in* todo (hold evidence, handled separately).
 _AMBIGUOUS_KINDS = frozenset({
     "claimed", "spawned", "reclaimed", "gave_up", "timed_out", "rate_limited",
-    "crashed", "worker_lost", "spawn_failed", "promoted_manual", "decomposed",
+    "crashed", "worker_lost", "spawn_failed", "promoted_manual",
     "respawn_guarded", "protocol_violation", "terminal_worker_reaped",
     "completion_blocked_empty_result", "completion_blocked_hallucination",
     "claim_rejected", "skipped_nonspawnable",

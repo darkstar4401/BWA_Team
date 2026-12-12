@@ -126,8 +126,16 @@ class TransitionStatusTests(unittest.TestCase):
     def test_run_lifecycle_kinds_are_ambiguous(self):
         for kind in ("claimed", "spawned", "reclaimed", "gave_up", "timed_out",
                      "rate_limited", "crashed", "worker_lost", "spawn_failed",
-                     "decomposed", "respawn_guarded"):
+                     "respawn_guarded"):
             self.assertIs(bm.transition_status(kind, {}), bm._UNKNOWN, kind)
+
+    def test_decomposed_flips_root_to_todo(self):
+        # Decompose sets the root card to todo in the same txn as the event;
+        # the payload carries child_ids, never a status field.
+        self.assertEqual(
+            bm.transition_status("decomposed", {"child_ids": ["t_a"], "root_assignee": "glm"}),
+            "todo",
+        )
 
     def test_dependency_wait_is_not_a_transition(self):
         # dependency_wait holds a card in todo; it is hold evidence, not a
@@ -190,6 +198,22 @@ class TodoIntervalTests(unittest.TestCase):
         self.assertEqual(info["kind"], "re-entry")
         self.assertEqual(info["entry_event_id"], 3)
         self.assertEqual(info["age_seconds"], 50_000)
+
+    def test_reentry_via_decompose(self):
+        # t_cba6b1cc shape: blocked -> unblocked(todo) -> blocked(secret) ->
+        # unblocked(no status -> ambiguous) -> decomposed (root->todo). The
+        # decompose event is the confirmed latest todo entry — regression for
+        # the 536h false positive that treated decompose as ambiguous.
+        events = [event(178236, "created", 500_000, {"status": "blocked"}),
+                  event(179426, "unblocked", 600_000, {"status": "todo"}),
+                  event(181779, "blocked", 700_000, {"reason": "secret"}),
+                  event(181978, "unblocked", 800_000, {}),
+                  event(182009, "decomposed", self.NOW - 1800, {"child_ids": ["c1"]})]
+        info = bm.todo_interval(events, "todo", self.NOW)
+        self.assertEqual(info["kind"], "re-entry")
+        self.assertEqual(info["entry_event_id"], 182009)
+        self.assertEqual(info["age_seconds"], 1800)
+        self.assertEqual(bm.todo_bucket(info["age_seconds"]), "silent")
 
     def test_old_todo_exit_new_todo_under_24h_stays_silent(self):
         # old todo -> exit (blocked) -> re-enter todo 1h ago: fresh interval
