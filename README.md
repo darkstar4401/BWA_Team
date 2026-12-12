@@ -8,9 +8,9 @@ Snapshot of installed profile defaults, verified 2026-12-11. “None” means th
 
 | Role | Profile | Primary provider / model | Reasoning | Configured fallback |
 |---|---|---|---|---|
-| PM | `datatradr-pm` | `openai-codex` / `gpt-6.2-astra` | `xhigh` | `deepseek` / `deepseek-v4-pro` |
-| Business Analyst | `datatradr-ba` | `openai-codex` / `gpt-6.2-astra` | `high` | None |
-| Tech Lead | `datatradr-techlead` | `openai-codex` / `gpt-6.2-astra` | `ultra` | None |
+| PM | `datatradr-pm` | `openai-codex` / `gpt-6.3-astra` | `xhigh` | `deepseek` / `deepseek-v4-pro` |
+| Business Analyst | `datatradr-ba` | `openai-codex` / `gpt-6.3-astra` | `high` | None |
+| Tech Lead | `datatradr-techlead` | `openai-codex` / `gpt-6.3-astra` | `ultra` | None |
 | App Dev | `datatradr-appdev` | `zai` / `glm-5.3` | `medium` | `deepseek` / `deepseek-v4-pro` |
 | Infra Dev | `datatradr-infradev` | `zai` / `glm-5.3` | `medium` | None |
 | Reviewer | `datatradr-reviewer` | `zai` / `glm-5.3` | `medium` | `deepseek` / `deepseek-v4-pro` |
