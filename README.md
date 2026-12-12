@@ -18,11 +18,17 @@ Snapshot of installed profile defaults, verified 2026-12-11. “None” means th
 
 ## Orchestration
 
-1. **PM** sets scope, owners, work-in-progress limits and the definition of done. PM does not implement.
-2. **Business Analyst** writes the specification and testable acceptance criteria.
-3. **Tech Lead** reviews the architecture and implementation plan.
-4. **App Dev and Infra Dev** can work on separate tasks in parallel, but their model calls share Z.AI capacity. Parallel assignments do not guarantee simultaneous calls or independent quotas.
-5. **Reviewer** checks correctness, security, standards and proof of the fix before merge.
+1. **PM** tracks priorities, work in progress and decisions. PM does not manage technical tickets or implement changes.
+2. **Business Analyst (BA)** uses high-level project knowledge to identify business needs and give observable acceptance examples, even if the desired outcome is infeasible.
+3. **Tech Lead** assesses feasibility, explains options to the human and BA, writes the technical specification and sequences the work. Only the Tech Lead creates and assigns technical tasks, each with scope, dependencies and a verification plan. The Tech Lead owns the technical handoff, not implementation.
+4. **App Dev and Infra Dev** accept technical assignments only from the Tech Lead and plan implementation details within scope. They can work on separate tasks in parallel, but their model calls share Z.AI capacity. Parallel assignments do not guarantee simultaneous calls or independent quotas.
+5. **Reviewer** independently checks correctness, security, standards and proof of the fix before merge. No agent may approve on a human’s behalf.
+
+Route technical, mixed or re-triaged tickets to the Tech Lead. If one reaches BA or PM, flag the misroute and return the ticket without acting on it or self-assigning.
+
+Read the ticket history and comments first. If a human decision or approval is pending, surface the unanswered question and keep the ticket blocked, even after re-triage. Do not split it, create follow-up work or assign anyone. Never use an automatic or manual decomposer to bypass the Tech Lead or human approval.
+
+For example, “When I replay a conversation, I see the messages in their original order” is a BA acceptance example. “Can the current API provide the full history in order?” goes to the Tech Lead for a capability check and options. If a human still needs to decide who may replay conversations, ask that question instead of creating tasks.
 
 ## Cost and spillover
 
