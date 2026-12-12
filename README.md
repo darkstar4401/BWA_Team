@@ -1,28 +1,33 @@
 # BWA_Team
 
-Generic role definitions for the Hermes agent team. One Hermes profile per role; each `roles/*.md` is the canonical role prompt for that profile.
+The team has six roles, each with a Hermes profile. The [role prompts](roles/) define responsibilities independently of the model that handles a request.
 
-## Roster
+## Roster and routing
 
-| Role | Profile | Model | Provider | Tier |
+Snapshot of installed profile defaults, verified 2026-12-11. “None” means the profile does not list a fallback. The table describes configuration, not which provider served a particular call.
+
+| Role | Profile | Primary provider / model | Reasoning | Configured fallback |
 |---|---|---|---|---|
-| PM | `datatradr-pm` (existing) | GLM 5.3 | Z.AI | alignment |
-| Business Analyst | `datatradr-ba` | GPT 6.2 Astra (high reasoning) | OpenAI Codex (subscription) | planning |
-| Tech Lead | `datatradr-techlead` | GPT 6.2 Astra (ultra reasoning) | OpenAI Codex (subscription) | planning |
-| App Dev | `datatradr-appdev` | DeepSeek V4 Pro | DeepSeek | implementing |
-| Infra Dev | `datatradr-infradev` | GLM 5.3 Flash | Z.AI | implementing |
-| Reviewer | `datatradr-reviewer` (existing) | DeepSeek V4 Pro | DeepSeek | gate |
-
-## Model assignment rationale
-
-- **Planning roles need model power and context size** (BA, Tech Lead): both run GPT 6.2 Astra on the OpenAI Codex subscription — BA at high reasoning, Tech Lead at ultra reasoning.
-- **Implementing roles need less** (App Dev, Infra Dev): they are given specifics, so lighter proven models suffice (DeepSeek V4 Pro, GLM 5.3 Flash).
-- **App Dev and Infra Dev can run simultaneously**, so they use different models and providers to avoid contention.
+| PM | `datatradr-pm` | `openai-codex` / `gpt-6.2-astra` | `xhigh` | `deepseek` / `deepseek-v4-pro` |
+| Business Analyst | `datatradr-ba` | `openai-codex` / `gpt-6.2-astra` | `high` | None |
+| Tech Lead | `datatradr-techlead` | `openai-codex` / `gpt-6.2-astra` | `ultra` | None |
+| App Dev | `datatradr-appdev` | `zai` / `glm-5.3` | `medium` | `deepseek` / `deepseek-v4-pro` |
+| Infra Dev | `datatradr-infradev` | `zai` / `glm-5.3` | `medium` | None |
+| Reviewer | `datatradr-reviewer` | `zai` / `glm-5.3` | `medium` | `deepseek` / `deepseek-v4-pro` |
+| General worker (not a seventh role) | `datatradr-deepseek` | `zai` / `glm-5.3` | `medium` | `deepseek` / `deepseek-v4-pro` |
 
 ## Orchestration
 
-1. **PM** aligns scope, holds WIP discipline and definition-of-done. No implementation.
-2. **BA** produces specifications with testable acceptance criteria.
-3. **Tech Lead** reviews plans and architecture; gates the technical approach.
-4. **App Dev** and **Infra Dev** implement in parallel (plan mode → act mode), each on a different model.
-5. **Reviewer** gates merges: bugs, security, standards, proof of fix.
+1. **PM** sets scope, owners, work-in-progress limits and the definition of done. PM does not implement.
+2. **Business Analyst** writes the specification and testable acceptance criteria.
+3. **Tech Lead** reviews the architecture and implementation plan.
+4. **App Dev and Infra Dev** can work on separate tasks in parallel, but their model calls share Z.AI capacity. Parallel assignments do not guarantee simultaneous calls or independent quotas.
+5. **Reviewer** checks correctness, security, standards and proof of the fix before merge.
+
+## Cost and spillover
+
+Planning uses Astra on the OpenAI subscription. Implementation and review use GLM on the Z.AI subscription first. Within plan limits, additional calls on either subscription do not add per-token charges. DeepSeek and OpenRouter are billed by usage: shifting work to GLM can reduce metered spend, but a routing change alone does not establish savings.
+
+When GLM failures rise or capacity is tight, DeepSeek is the configured fallback **only where listed above**. OpenRouter is a manual overflow option, not a configured next hop. In particular, Infra Dev does not inherit App Dev’s fallback just because they share a primary.
+
+The capacity report flags pressure when Z.AI-attributed limit/payment events exceed 5% of logged Z.AI calls, or reach 50 events in its 24-hour log window. This is a warning based on log events, not a measured task failure rate or a routing switch. To verify spillover, check which provider actually handled the affected request after the primary failed.
