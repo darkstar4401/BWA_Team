@@ -98,6 +98,17 @@ hold-source edge cases without regressing the above:
   reason and source event (not the older birth entry) in its aging line
   (finding F6).
 
+Remediation round 4 (t_37ac0c55) closed two fail-closed recovery gaps without
+regressing the above:
+
+* an unreadable staged ``.tmp`` or an unreadable receipt no longer counts as
+  proof of non-publication: recovery fails closed and retains the evidence
+  instead of re-publishing the window (finding F2a);
+* an interrupt arriving just after the receipt rename preserves the staged
+  proof instead of unlinking it, so the next run reconciles the exact
+  published receipt and never replays a window whose rename succeeded
+  (finding F2b).
+
 Entry point:
     python3 board_recovery_check.py [--db PATH] [--receipt-dir DIR]
                                     [--now EPOCH] [--dry-run]
@@ -277,9 +288,17 @@ def _recover_pending_state(receipt_dir):
                 or not isinstance(state.get("event_watermark"), int)
                 or not isinstance(state.get("todo_ids"), list)):
             raise ValueError("malformed pending state")
-    except (OSError, ValueError):
+    except ValueError:
+        # Corrupt or legacy staged state: no recoverable evidence.  Discard
+        # it and let the caller re-process the window normally.
         pending.unlink(missing_ok=True)
         return None
+    except OSError:
+        # The staged evidence exists but cannot be read.  Publication status
+        # is unknowable, so do not convert the read failure into a proven
+        # miss: fail closed, retain the evidence and stop.  The error
+        # propagates to the caller, which must not re-process the window.
+        raise
     receipt_sha = state.get("receipt_sha256")
     match = None
     if isinstance(receipt_sha, str) and receipt_sha:
@@ -289,7 +308,12 @@ def _recover_pending_state(receipt_dir):
                     match = receipt
                     break
             except OSError:
-                continue
+                # A receipt exists but cannot be read: we cannot rule out
+                # that it is the exact published receipt.  Fail closed and
+                # retain the staged evidence instead of turning the read
+                # failure into a negative match (which would re-publish the
+                # window a second time).
+                raise
     if match is None:
         # No exact matching receipt: the window was never published (or the
         # staged state predates the exact-binding format); discard the staged
@@ -772,7 +796,13 @@ def main(argv=None):
     try:
         receipt = _write_receipt(text, receipt_dir)
     except BaseException:
-        staged.unlink(missing_ok=True)
+        # Preserve the staged proof: the failure may have arrived after the
+        # receipt rename already succeeded (e.g. a SIGINT handled just after
+        # the os.replace completed), so the outcome is uncertain.  Leaving
+        # the staged .tmp on disk lets the next run reconcile it against the
+        # exact published receipt (receipt_sha256) — adopting the checkpoint
+        # (no replay) when the receipt is on disk, or discarding it and
+        # re-processing the window when publication provably never happened.
         raise
     print(text, end="")
     print("Script execution receipt:", receipt)
