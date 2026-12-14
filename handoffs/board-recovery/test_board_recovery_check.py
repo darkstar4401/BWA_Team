@@ -905,5 +905,156 @@ class MissingAssigneeTests(FixtureBase):
         self.assertIn("source event 10", out)
 
 
+class Round3RemediationTests(FixtureBase):
+    """Round-3 remediation: staged receipt publication + held-card source."""
+
+    def test_txt_publication_failure_prints_no_report(self):
+        if IS_ORIGINAL:
+            self.skipTest("receipt-publication path is versioned-entrypoint only")
+        invoke(self.db, self.receipt_dir)  # baseline
+        self.add_events(
+            [event(20, "t_a", "blocked", {"reason": "x"}, created_at=NOW - 7200),
+             event(21, "t_b", "status", {"status": "todo"}, created_at=NOW - 3600)],
+            task_updates=[("t_a", "blocked"), ("t_b", "todo")])
+        real_replace = os.replace
+
+        def failing(src, dst, *a, **kw):
+            if str(dst).endswith(".txt"):
+                raise OSError(28, "synthetic receipt publication failure")
+            return real_replace(src, dst, *a, **kw)
+
+        with patch("os.replace", failing):
+            buf = StringIO()
+            with self.assertRaises(OSError):
+                with redirect_stdout(buf):
+                    entry.main(argv=["--db", str(self.db),
+                                     "--receipt-dir", str(self.receipt_dir),
+                                     "--now", str(NOW)])
+        # The report text is withheld until its receipt is durable, so a
+        # failed publication never prints an unpublished report.
+        self.assertEqual(buf.getvalue(), "")
+        # Retry publishes the window exactly once.
+        code, out = invoke(self.db, self.receipt_dir)
+        self.assertEqual(code, 0)
+        self.assertEqual(out.count("event 20"), 1)
+        self.assertEqual(out.count("event 21"), 1)
+        code, out = invoke(self.db, self.receipt_dir)
+        self.assertEqual(out.count("event 20"), 0)
+        self.assertEqual(out.count("event 21"), 0)
+
+    def test_recovery_commit_failure_retains_pending_and_stops(self):
+        if IS_ORIGINAL:
+            self.skipTest("receipt-publication path is versioned-entrypoint only")
+        invoke(self.db, self.receipt_dir)  # baseline
+        self.add_events(
+            [event(20, "t_a", "blocked", {"reason": "x"}, created_at=NOW - 7200),
+             event(21, "t_b", "status", {"status": "todo"}, created_at=NOW - 3600)],
+            task_updates=[("t_a", "blocked"), ("t_b", "todo")])
+        self._add_runs([
+            run_row(1, "t_b", "datatradr-appdev", "rate_limited", NOW - 400),
+            run_row(2, "t_b", "datatradr-appdev", "rate_limited", NOW - 300),
+            run_row(3, "t_b", "datatradr-appdev", "rate_limited", NOW - 200),
+            run_row(4, "t_b", "datatradr-ba", "completed", NOW - 100),
+        ])
+        before = state_path(self.receipt_dir).read_bytes()
+        pending = state_path(self.receipt_dir).with_name(
+            "board_recovery_state.json.tmp")
+        real_replace = os.replace
+
+        def failing(src, dst, *a, **kw):
+            if str(dst).endswith("board_recovery_state.json"):
+                raise OSError(28, "synthetic state replace failure")
+            return real_replace(src, dst, *a, **kw)
+
+        args = ["--db", str(self.db), "--receipt-dir", str(self.receipt_dir),
+                "--now", str(NOW)]
+        # First failure: receipt published, state commit fails, pending kept.
+        with patch("os.replace", failing):
+            with self.assertRaises(OSError):
+                with redirect_stdout(StringIO()):
+                    entry.main(argv=args)
+        self.assertEqual(state_path(self.receipt_dir).read_bytes(), before)
+        self.assertTrue(pending.exists())
+        n_receipts = len(self.receipts())
+
+        # Second failure on a fresh process: the recovery commit itself fails.
+        # The pending evidence must be retained and the window not re-run.
+        with patch("os.replace", failing):
+            with self.assertRaises(OSError):
+                with redirect_stdout(StringIO()):
+                    entry.main(argv=args)
+        self.assertTrue(pending.exists())
+        self.assertEqual(state_path(self.receipt_dir).read_bytes(), before)
+        self.assertEqual(len(self.receipts()), n_receipts)
+
+        # Once the fault clears, recovery adopts the pending state and the
+        # window is not re-cited and the clear is not re-emitted.
+        code, out = invoke(self.db, self.receipt_dir)
+        self.assertEqual(code, 0)
+        self.assertEqual(out.count("event 20"), 0)
+        self.assertEqual(out.count("event 21"), 0)
+        self.assertNotIn("newly cleared", out)
+
+    def test_interrupted_publication_not_confirmed_by_older_receipt(self):
+        if IS_ORIGINAL:
+            self.skipTest("receipt-publication path is versioned-entrypoint only")
+        invoke(self.db, self.receipt_dir)  # event baseline
+        self._add_runs([
+            run_row(1, "t_b", "datatradr-appdev", "rate_limited", NOW - 500),
+            run_row(2, "t_b", "datatradr-appdev", "rate_limited", NOW - 400),
+            run_row(3, "t_b", "datatradr-appdev", "rate_limited", NOW - 300),
+        ])
+        con = sqlite3.connect(self.db)
+        con.execute("INSERT INTO task_runs VALUES (?,?,?,?,?,?)",
+                    (4, "t_b", "datatradr-ba", None, NOW - 200, None))
+        con.commit()
+        con.close()
+        invoke(self.db, self.receipt_dir)  # active alert, run_watermark 4
+        # Complete run 4 in place (no new event; event watermark unchanged).
+        con = sqlite3.connect(self.db)
+        con.execute("UPDATE task_runs SET outcome='completed', ended_at=? "
+                    "WHERE id=4", (NOW - 100,))
+        con.commit()
+        con.close()
+        # Simulate a process killed after staging but before the receipt
+        # rename: a staged .tmp whose exact receipt was never published. The
+        # older baseline receipt shares the event watermark, so a watermark
+        # substring must not confirm the unpublished resolution.
+        committed = json.loads(state_path(self.receipt_dir).read_text())
+        committed["resolved_incidents"] = [["t_b", "datatradr-appdev", 3, 4]]
+        committed["receipt_sha256"] = "0" * 64  # matches no published receipt
+        pending = state_path(self.receipt_dir).with_name(
+            "board_recovery_state.json.tmp")
+        pending.write_text(json.dumps(committed))
+        # Restart: the unpublished clear is re-emitted exactly once.
+        code, out = invoke(self.db, self.receipt_dir)
+        self.assertEqual(code, 0)
+        self.assertIn("newly cleared at run 4", out)
+        code, out = invoke(self.db, self.receipt_dir)
+        self.assertNotIn("newly cleared", out)
+
+    def test_held_card_with_null_assignee_keeps_hold_source_and_reason(self):
+        db = make_db(
+            self.scratch,
+            task_rows=[("t_8", "t", "b", None, "todo", 0, "originator",
+                        NOW - 24 * 3600)],
+            event_rows=[
+                event(10, "t_8", "created", {"status": "todo"},
+                      created_at=NOW - 24 * 3600),
+                event(13, "t_8", "dependency_wait", {"reason": "waiting on parent"},
+                      created_at=NOW - 4000),
+            ])
+        code, out = invoke(db, self.receipt_dir)
+        self.assertEqual(code, 0)
+        # The current hold (13) and its inert reason are preserved; the birth
+        # event (10) is not relabeled as the hold source; no creator action.
+        self.assertIn("assignee missing", out)
+        self.assertIn("created by originator", out)
+        self.assertIn("waiting on parent", out)
+        self.assertIn("source event 13", out)
+        self.assertNotIn("source event 10", out)
+        self.assertNotIn("originator must", out)
+
+
 if __name__ == "__main__":
     unittest.main()

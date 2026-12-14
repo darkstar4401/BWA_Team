@@ -83,6 +83,21 @@ regressing the rest:
 * an unassigned todo card reports its assignment as missing and keeps the
   creator as provenance, never in the action slot (finding 6).
 
+Remediation round 3 (t_bfbd61ac) fixed four residual staged-publication and
+hold-source edge cases without regressing the above:
+
+* the pending checkpoint is bound to the exact published receipt by a
+  content digest (``receipt_sha256``) rather than a watermark substring, so
+  a rate-limit clear sharing the event watermark is never falsely confirmed
+  as published, and a recovery whose commit fails retains the pending
+  evidence and stops instead of re-publishing the window (findings F2a/F2b);
+* the report text is withheld until the receipt is durable, so a ``.txt``
+  ENOSPC never prints an unpublished report and a retry cannot duplicate
+  stdout (finding F2c);
+* a held todo card with a NULL assignee keeps the current hold's inert
+  reason and source event (not the older birth entry) in its aging line
+  (finding F6).
+
 Entry point:
     python3 board_recovery_check.py [--db PATH] [--receipt-dir DIR]
                                     [--now EPOCH] [--dry-run]
@@ -97,6 +112,7 @@ the board DB file itself is never mutated.
 """
 
 import argparse
+import hashlib
 import json
 import re
 import sqlite3
@@ -240,12 +256,17 @@ def _recover_pending_state(receipt_dir):
     process would otherwise re-read the window and duplicate its events and
     clears.
 
-    This adopts the pending state — but only when a published receipt already
-    carries the exact same event watermark (proving that window was
-    delivered).  When no such receipt exists the staged file is stale (the
-    process died before publication) and is discarded so the window is
-    processed normally.  Returns the adopted state dict, or None when there
-    is nothing to recover.
+    This adopts the pending state — but only when the exact published receipt
+    (identified by the ``receipt_sha256`` recorded in the staged state) is on
+    disk, proving that window was delivered.  A watermark substring is NOT
+    enough: a run whose only new work is a rate-limit clear shares the event
+    watermark with an older receipt, so a substring match would falsely
+    confirm an unpublished resolution.  When no exact receipt exists the
+    staged file is stale (the process died before publication) and is
+    discarded so the window is processed normally.  If the commit itself
+    fails, the pending evidence is retained and the error propagates — the
+    caller fail-closes and never re-processes the window.  Returns the
+    adopted state dict, or None when there is nothing to recover.
     """
     pending = _pending_state_path(receipt_dir)
     if not pending.is_file():
@@ -259,18 +280,27 @@ def _recover_pending_state(receipt_dir):
     except (OSError, ValueError):
         pending.unlink(missing_ok=True)
         return None
-    marker = f"Event watermark: {state['event_watermark']}."
-    for receipt in sorted(pending.parent.glob("*.txt")):
-        try:
-            if marker in receipt.read_text(encoding="utf-8"):
-                _commit_state(pending)
-                return state
-        except OSError:
-            continue
-    # No matching receipt: the window was never published; discard the
-    # staged file and let the caller re-process the window normally.
-    pending.unlink(missing_ok=True)
-    return None
+    receipt_sha = state.get("receipt_sha256")
+    match = None
+    if isinstance(receipt_sha, str) and receipt_sha:
+        for receipt in sorted(pending.parent.glob("*.txt")):
+            try:
+                if hashlib.sha256(receipt.read_bytes()).hexdigest() == receipt_sha:
+                    match = receipt
+                    break
+            except OSError:
+                continue
+    if match is None:
+        # No exact matching receipt: the window was never published (or the
+        # staged state predates the exact-binding format); discard the staged
+        # file and let the caller re-process the window normally.
+        pending.unlink(missing_ok=True)
+        return None
+    # The exact receipt is on disk. Commit the pending state; if the commit
+    # fails, retain the pending evidence and stop (do not re-process the
+    # window — the raised OSError fail-closes the run).
+    _commit_state(pending)
+    return state
 
 
 # --------------------------------------------------------------------------
@@ -461,17 +491,29 @@ def dwell_lines(cur, now, cited_ids=None):
         if not assignee_name:
             # Missing assignment: the creator is provenance only, never the
             # person assigned the action (finding 6). Keep age/source intact.
+            # For a held card the source is the current hold event (with its
+            # inert reason), not the older birth entry — a NULL assignee must
+            # not relabel the hold to the birth event.
             age = (f"{bm.format_age(info['age_seconds'])}, {bucket} bucket"
                    if info["age_seconds"] is not None else "age unknown")
-            source = _source_ref(info["entry_event_id"], cited_ids)
+            if info["kind"] == "hold":
+                ref = (info["hold_event_id"] if info["hold_event_id"] is not None
+                       else info["entry_event_id"])
+                source = _source_ref(ref, cited_ids)
+                reason = (_inert(info["hold_reason"])
+                          if info["hold_reason"] else "hold")
+                detail = f"{reason}; {source}"
+            else:
+                source = _source_ref(info["entry_event_id"], cited_ids)
+                detail = f"{info['kind']}; {source}"
             if creator_name:
                 lines.append(
                     f"TODO {tid} — assignee missing (created by "
-                    f"{creator_name}): {age} ({info['kind']}; {source}).")
+                    f"{creator_name}): {age} ({detail}).")
             else:
                 lines.append(
                     f"TODO {tid} — owner missing (no assignee, no "
-                    f"creator): {age} ({info['kind']}; {source}).")
+                    f"creator): {age} ({detail}).")
             continue
         line = bm.format_todo_line({
             "task_id": tid, "owner": assignee_name, "bucket": bucket,
@@ -713,19 +755,26 @@ def main(argv=None):
             print(text, end="")
         return 1
 
-    print(buf.getvalue(), end="")
     if args.dry_run:
+        print(buf.getvalue(), end="")
         return 0
     # Durable receipt publication first; the checkpoint is committed only
     # after the receipt is on disk. A publication failure leaves the
     # watermark untouched, so the next run re-reads the same window and
-    # cites each event exactly once (finding 2).
+    # cites each event exactly once (finding 2). The report text is withheld
+    # until the receipt is durable, so a failed publication never prints an
+    # unpublished report and a retry cannot duplicate stdout (round-3
+    # finding: .txt ENOSPC must not emit the report).
+    text = buf.getvalue()
+    state["receipt_sha256"] = hashlib.sha256(
+        text.encode("utf-8")).hexdigest()
     staged = _stage_state(receipt_dir, state)
     try:
-        receipt = _write_receipt(buf.getvalue(), receipt_dir)
+        receipt = _write_receipt(text, receipt_dir)
     except BaseException:
         staged.unlink(missing_ok=True)
         raise
+    print(text, end="")
     print("Script execution receipt:", receipt)
     _commit_state(staged)
     return 0
