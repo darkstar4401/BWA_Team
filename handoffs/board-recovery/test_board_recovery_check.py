@@ -1201,5 +1201,110 @@ class Round4RemediationTests(FixtureBase):
         self.assertNotIn("newly cleared", out)
 
 
+class Round5RemediationTests(FixtureBase):
+    """Round-5 remediation: fail-closed directory scan and pending stat."""
+
+    def _stage_published_window_with_pending(self):
+        """Baseline, then fail the state commit so a receipt carrying the
+        window (flow + clear) is published while the checkpoint stays at the
+        event watermark and a staged ``.tmp`` holds the pending state bound to
+        that receipt by ``receipt_sha256``."""
+        invoke(self.db, self.receipt_dir)  # baseline (watermark 12)
+        self.add_events(
+            [event(20, "t_a", "blocked", {"reason": "x"}, created_at=NOW - 7200),
+             event(21, "t_b", "status", {"status": "todo"}, created_at=NOW - 3600)],
+            task_updates=[("t_a", "blocked"), ("t_b", "todo")])
+        self._add_runs([
+            run_row(1, "t_b", "datatradr-appdev", "rate_limited", NOW - 400),
+            run_row(2, "t_b", "datatradr-appdev", "rate_limited", NOW - 300),
+            run_row(3, "t_b", "datatradr-appdev", "rate_limited", NOW - 200),
+            run_row(4, "t_b", "datatradr-ba", "completed", NOW - 100),
+        ])
+        real_replace = os.replace
+
+        def failing(src, dst, *a, **kw):
+            if str(dst).endswith("board_recovery_state.json"):
+                raise OSError(28, "synthetic state replace failure")
+            return real_replace(src, dst, *a, **kw)
+
+        with patch("os.replace", failing):
+            with self.assertRaises(OSError):
+                with redirect_stdout(StringIO()):
+                    entry.main(argv=["--db", str(self.db),
+                                     "--receipt-dir", str(self.receipt_dir),
+                                     "--now", str(NOW)])
+
+    def _pending(self):
+        return state_path(self.receipt_dir).with_name(
+            "board_recovery_state.json.tmp")
+
+    def test_directory_scan_denied_fails_closed_retaining_pending(self):
+        if IS_ORIGINAL:
+            self.skipTest("receipt-publication path is versioned-entrypoint only")
+        self._stage_published_window_with_pending()
+        pending = self._pending()
+        receipts = self.receipts()
+        self.assertEqual(len(receipts), 2)  # baseline + published window
+        proof = pending.read_bytes()
+        state_before = state_path(self.receipt_dir).read_bytes()
+        mode = stat.S_IMODE(self.receipt_dir.stat().st_mode)
+        # Write+execute but no read: named files stay reachable, but the
+        # directory cannot be listed. The scan must fail closed, not be
+        # masked as empty (which would unlink the proof and republish).
+        self.receipt_dir.chmod(0o300)
+        try:
+            self.assertTrue(os.access(self.receipt_dir, os.W_OK | os.X_OK))
+            self.assertFalse(os.access(self.receipt_dir, os.R_OK))
+            with self.assertRaises(OSError):
+                invoke(self.db, self.receipt_dir)
+        finally:
+            self.receipt_dir.chmod(mode)
+        # Evidence retained, checkpoint unchanged, no duplicate receipt.
+        self.assertTrue(pending.exists())
+        self.assertEqual(pending.read_bytes(), proof)
+        self.assertEqual(state_path(self.receipt_dir).read_bytes(), state_before)
+        self.assertEqual(len(self.receipts()), 2)
+        # Once access returns, recovery adopts the pending state without
+        # re-citing the window or re-emitting the clear.
+        code, out = invoke(self.db, self.receipt_dir)
+        self.assertEqual(code, 0)
+        self.assertEqual(out.count("event 20"), 0)
+        self.assertEqual(out.count("event 21"), 0)
+        self.assertNotIn("newly cleared", out)
+
+    def test_pending_stat_denied_fails_closed_retaining_pending(self):
+        if IS_ORIGINAL:
+            self.skipTest("receipt-publication path is versioned-entrypoint only")
+        self._stage_published_window_with_pending()
+        pending = self._pending()
+        receipts = self.receipts()
+        self.assertEqual(len(receipts), 2)
+        proof = pending.read_bytes()
+        state_before = state_path(self.receipt_dir).read_bytes()
+        real_stat = Path.stat
+
+        def denying_stat(path_self, *args, **kwargs):
+            if Path(path_self) == pending:
+                raise PermissionError(13, "synthetic denied pending stat",
+                                      str(path_self))
+            return real_stat(path_self, *args, **kwargs)
+
+        # A single EACCES on the pending stat must fail closed (raise), never
+        # be read as "absent" — that would drop the proof and republish.
+        with patch.object(Path, "stat", denying_stat):
+            with self.assertRaises(OSError):
+                invoke(self.db, self.receipt_dir)
+        # Evidence retained, checkpoint unchanged, no duplicate receipt.
+        self.assertTrue(pending.exists())
+        self.assertEqual(pending.read_bytes(), proof)
+        self.assertEqual(state_path(self.receipt_dir).read_bytes(), state_before)
+        self.assertEqual(len(self.receipts()), 2)
+        code, out = invoke(self.db, self.receipt_dir)
+        self.assertEqual(code, 0)
+        self.assertEqual(out.count("event 20"), 0)
+        self.assertEqual(out.count("event 21"), 0)
+        self.assertNotIn("newly cleared", out)
+
+
 if __name__ == "__main__":
     unittest.main()

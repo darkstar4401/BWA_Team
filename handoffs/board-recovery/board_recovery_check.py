@@ -109,6 +109,19 @@ regressing the above:
   published receipt and never replays a window whose rename succeeded
   (finding F2b).
 
+Remediation round 5 (t_64b5f8a2) closed two version-dependent fail-closed gaps
+without regressing the above:
+
+* the pending checkpoint is detected with a direct ``stat`` that distinguishes
+  a genuinely absent ``.tmp`` (ENOENT/ENOTDIR) from an inaccessible one
+  (EACCES and any other OSError), which fails closed and retains the evidence
+  instead of silently treating the stat failure as absence (Python 3.14's
+  ``Path.is_file`` swallows EACCES; the code no longer relies on it);
+* the receipt directory is enumerated with ``os.scandir`` rather than
+  ``Path.glob``, so a directory that cannot be listed fails closed instead of
+  being silently treated as empty — publication is never inferred from a
+  failed scan.
+
 Entry point:
     python3 board_recovery_check.py [--db PATH] [--receipt-dir DIR]
                                     [--now EPOCH] [--dry-run]
@@ -125,8 +138,10 @@ the board DB file itself is never mutated.
 import argparse
 import hashlib
 import json
+import os
 import re
 import sqlite3
+import stat
 import sys
 from datetime import datetime, timezone
 from io import StringIO
@@ -258,6 +273,27 @@ def _pending_state_path(receipt_dir):
     return Path(receipt_dir) / f"{STATE_FILENAME}.tmp"
 
 
+def _find_matching_receipt(directory, receipt_sha):
+    """Return the ``*.txt`` receipt whose content digest matches, or None.
+
+    Enumerates the directory with ``os.scandir`` rather than ``Path.glob``
+    so a directory that cannot be listed (EACCES) raises ``PermissionError``
+    instead of being silently treated as empty.  Publication must never be
+    inferred from a failed scan: if the directory cannot be enumerated the
+    publication status is unknowable, so the caller must fail closed and
+    retain the staged evidence.  An unreadable receipt likewise propagates
+    (it cannot be ruled out as the exact published receipt).
+    """
+    with os.scandir(directory) as it:
+        names = sorted(entry.name for entry in it
+                       if entry.name.endswith(".txt"))
+    for name in names:
+        receipt = directory / name
+        if hashlib.sha256(receipt.read_bytes()).hexdigest() == receipt_sha:
+            return receipt
+    return None
+
+
 def _recover_pending_state(receipt_dir):
     """Recover a checkpoint whose receipt was published but whose commit failed.
 
@@ -280,7 +316,17 @@ def _recover_pending_state(receipt_dir):
     adopted state dict, or None when there is nothing to recover.
     """
     pending = _pending_state_path(receipt_dir)
-    if not pending.is_file():
+    try:
+        pending_info = pending.stat()
+    except (FileNotFoundError, NotADirectoryError):
+        # Genuinely absent: no staged checkpoint to recover.
+        return None
+    # Any other OSError (EACCES, EIO, ...) propagates: an inaccessible
+    # staged file means publication status is unknowable, so fail closed
+    # and retain the evidence instead of treating the stat failure as
+    # absence (Python 3.14's Path.is_file() swallows EACCES; do not rely
+    # on that).
+    if not stat.S_ISREG(pending_info.st_mode):
         return None
     try:
         state = json.loads(pending.read_text(encoding="utf-8"))
@@ -302,18 +348,7 @@ def _recover_pending_state(receipt_dir):
     receipt_sha = state.get("receipt_sha256")
     match = None
     if isinstance(receipt_sha, str) and receipt_sha:
-        for receipt in sorted(pending.parent.glob("*.txt")):
-            try:
-                if hashlib.sha256(receipt.read_bytes()).hexdigest() == receipt_sha:
-                    match = receipt
-                    break
-            except OSError:
-                # A receipt exists but cannot be read: we cannot rule out
-                # that it is the exact published receipt.  Fail closed and
-                # retain the staged evidence instead of turning the read
-                # failure into a negative match (which would re-publish the
-                # window a second time).
-                raise
+        match = _find_matching_receipt(pending.parent, receipt_sha)
     if match is None:
         # No exact matching receipt: the window was never published (or the
         # staged state predates the exact-binding format); discard the staged
