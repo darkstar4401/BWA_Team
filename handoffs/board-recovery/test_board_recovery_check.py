@@ -207,6 +207,12 @@ class FixtureBase(unittest.TestCase):
     def receipts(self):
         return sorted(self.receipt_dir.glob("*.txt"))
 
+    def _add_runs(self, rows):
+        con = sqlite3.connect(self.db)
+        con.executemany("INSERT INTO task_runs VALUES (?,?,?,?,?,?)", rows)
+        con.commit()
+        con.close()
+
 
 class TodoFlowTests(FixtureBase):
     def test_missing_baseline_is_unknown_and_establishes(self):
@@ -636,6 +642,58 @@ class ReceiptSafetyTests(FixtureBase):
         self.assertEqual(out.count("event 20"), 0)
         self.assertEqual(out.count("event 21"), 0)
 
+    def test_state_file_replacement_failure_recovers_without_duplication(self):
+        if IS_ORIGINAL:
+            self.skipTest("receipt-publication path is versioned-entrypoint only")
+        invoke(self.db, self.receipt_dir)  # baseline
+        self.add_events(
+            [event(20, "t_a", "blocked", {"reason": "x"}, created_at=NOW - 7200),
+             event(21, "t_b", "status", {"status": "todo"}, created_at=NOW - 3600)],
+            task_updates=[("t_a", "blocked"), ("t_b", "todo")])
+        # A rate-limit clear in the same window, to assert the clear is also
+        # not duplicated on recovery.
+        self._add_runs([
+            run_row(1, "t_b", "datatradr-appdev", "rate_limited", NOW - 400),
+            run_row(2, "t_b", "datatradr-appdev", "rate_limited", NOW - 300),
+            run_row(3, "t_b", "datatradr-appdev", "rate_limited", NOW - 200),
+            run_row(4, "t_b", "datatradr-ba", "completed", NOW - 100),
+        ])
+        before = state_path(self.receipt_dir).read_bytes()
+        n_before = len(self.receipts())
+        real_replace = os.replace
+
+        def failing(src, dst, *a, **kw):
+            if str(dst).endswith("board_recovery_state.json"):
+                raise OSError(28, "synthetic state replace failure")
+            return real_replace(src, dst, *a, **kw)
+
+        with patch("os.replace", failing):
+            with self.assertRaises(OSError):
+                with redirect_stdout(StringIO()):
+                    entry.main(argv=["--db", str(self.db),
+                                     "--receipt-dir", str(self.receipt_dir),
+                                     "--now", str(NOW)])
+        # Receipt WAS published; state commit failed, so the checkpoint is
+        # unchanged.
+        self.assertEqual(state_path(self.receipt_dir).read_bytes(), before)
+        self.assertEqual(len(self.receipts()), n_before + 1)
+        # Recovery adopts the pending state against the already-published
+        # receipt, so the window is not re-cited and the clear is not
+        # re-emitted.
+        code, out = invoke(self.db, self.receipt_dir)
+        self.assertEqual(code, 0)
+        self.assertEqual(out.count("event 20"), 0)
+        self.assertEqual(out.count("event 21"), 0)
+        self.assertNotIn("newly cleared", out)
+        # And a further run still cites nothing (no duplication).
+        code, out = invoke(self.db, self.receipt_dir)
+        self.assertEqual(out.count("event 20"), 0)
+        self.assertEqual(out.count("event 21"), 0)
+        self.assertNotIn("newly cleared", out)
+        # The committed state now holds the recovered watermark.
+        state = json.loads(state_path(self.receipt_dir).read_text())
+        self.assertEqual(state["event_watermark"], 21)
+
 
 class ScheduledUnblockTests(FixtureBase):
     """Finding 3: scheduled is a confirmed exit, unblock a fresh re-entry."""
@@ -694,12 +752,6 @@ class CitationUniquenessTests(FixtureBase):
 class IncidentResolutionTests(FixtureBase):
     """Finding 5: per-incident rate-limit clears emitted exactly once."""
 
-    def _add_runs(self, rows):
-        con = sqlite3.connect(self.db)
-        con.executemany("INSERT INTO task_runs VALUES (?,?,?,?,?,?)", rows)
-        con.commit()
-        con.close()
-
     def test_clear_between_ticks_reported_exactly_once(self):
         invoke(self.db, self.receipt_dir)  # baseline (no runs)
         self._add_runs([
@@ -727,9 +779,13 @@ class IncidentResolutionTests(FixtureBase):
             run_row(7, "t_b", "datatradr-appdev", "rate_limited", NOW - 100),
         ])
         code, out = invoke(self.db, self.receipt_dir)
+        self.assertEqual(code, 0)
+        # The run-4 clear is post-baseline: it must be reported, not dropped
+        # just because a newer incident follows on the same task/profile.
+        self.assertIn("newly cleared at run 4", out)
+        # The run-5..7 incident is still active.
         self.assertIn("unresolved", out)
-        self.assertNotIn("newly cleared", out)
-        # Unchanged retry must not falsely re-clear the old incident at run 4.
+        # Unchanged retry must not falsely re-clear the run-4 incident.
         code, out = invoke(self.db, self.receipt_dir)
         self.assertNotIn("newly cleared", out)
         # Completion at run 8 clears the active incident exactly once.
@@ -739,6 +795,59 @@ class IncidentResolutionTests(FixtureBase):
         code, out = invoke(self.db, self.receipt_dir)
         self.assertIn("newly cleared at run 8", out)
         self.assertNotIn("newly cleared at run 4", out)
+        code, out = invoke(self.db, self.receipt_dir)
+        self.assertNotIn("newly cleared", out)
+
+    def test_in_place_completion_of_open_run_reported(self):
+        # An open (outcome=NULL) run 4 exists at baseline; run_watermark is
+        # already 4. Completing that same row must still emit the clear.
+        invoke(self.db, self.receipt_dir)  # baseline (no runs)
+        self._add_runs([
+            run_row(1, "t_b", "datatradr-appdev", "rate_limited", NOW - 500),
+            run_row(2, "t_b", "datatradr-appdev", "rate_limited", NOW - 400),
+            run_row(3, "t_b", "datatradr-appdev", "rate_limited", NOW - 300),
+        ])
+        con = sqlite3.connect(self.db)
+        con.execute("INSERT INTO task_runs VALUES (?,?,?,?,?,?)",
+                    (4, "t_b", "datatradr-ba", None, NOW - 200, None))
+        con.commit()
+        con.close()
+        code, out = invoke(self.db, self.receipt_dir)  # baseline: active
+        self.assertIn("unresolved", out)
+        self.assertNotIn("newly cleared", out)
+        # Complete run 4 in place.
+        con = sqlite3.connect(self.db)
+        con.execute("UPDATE task_runs SET outcome='completed', ended_at=? "
+                    "WHERE id=4", (NOW - 100,))
+        con.commit()
+        con.close()
+        code, out = invoke(self.db, self.receipt_dir)
+        self.assertIn("newly cleared at run 4", out)
+        code, out = invoke(self.db, self.receipt_dir)
+        self.assertNotIn("newly cleared", out)
+
+    def test_distinct_triggers_share_completion_reported_individually(self):
+        invoke(self.db, self.receipt_dir)  # baseline (no runs)
+        self._add_runs([
+            run_row(1, "t_b", "datatradr-appdev", "rate_limited", NOW - 800),
+            run_row(2, "t_b", "datatradr-appdev", "rate_limited", NOW - 700),
+            run_row(3, "t_b", "datatradr-appdev", "rate_limited", NOW - 600),
+        ])
+        code, out = invoke(self.db, self.receipt_dir)  # baseline: active
+        self.assertIn("unresolved", out)
+        self._add_runs([
+            run_row(4, "t_b", "datatradr-ba", "blocked", NOW - 500),
+            run_row(5, "t_b", "datatradr-appdev", "rate_limited", NOW - 400),
+            run_row(6, "t_b", "datatradr-appdev", "rate_limited", NOW - 300),
+            run_row(7, "t_b", "datatradr-appdev", "rate_limited", NOW - 200),
+            run_row(8, "t_b", "datatradr-ba", "completed", NOW - 100),
+        ])
+        code, out = invoke(self.db, self.receipt_dir)
+        # Both distinct triggers (run 3 and run 7) are cleared by run 8 and
+        # each must be reported, not collapsed to a single alert.
+        self.assertEqual(out.count("triggered at run 3;"), 1)
+        self.assertEqual(out.count("triggered at run 7;"), 1)
+        self.assertEqual(out.count("newly cleared at run 8"), 2)
         code, out = invoke(self.db, self.receipt_dir)
         self.assertNotIn("newly cleared", out)
 
@@ -760,6 +869,40 @@ class MissingAssigneeTests(FixtureBase):
                             if "missing-assignee:" in l)
         self.assertIn("t_a", missing_line)
         self.assertIn("t_b", missing_line)
+
+    def test_unassigned_todo_at_24h_reports_assignee_missing_not_creator_action(self):
+        db = make_db(
+            self.scratch,
+            task_rows=[("t_8", "t", "b", None, "todo", 0, "originator",
+                        NOW - 24 * 3600)],
+            event_rows=[event(10, "t_8", "created", {"status": "todo"},
+                              created_at=NOW - 24 * 3600)])
+        code, out = invoke(db, self.receipt_dir)
+        self.assertEqual(code, 0)
+        # The action slot must not name the creator: assignment is missing,
+        # the creator is provenance only.
+        self.assertIn("assignee missing", out)
+        self.assertIn("created by originator", out)
+        self.assertNotIn("originator must", out)
+        # Age and source evidence retained at the 24h threshold.
+        self.assertIn("1d00h00m", out)
+        self.assertIn("source event 10", out)
+
+    def test_unassigned_todo_at_48h_reports_assignee_missing_not_creator_action(self):
+        db = make_db(
+            self.scratch,
+            task_rows=[("t_9", "t", "b", None, "todo", 0, "originator",
+                        NOW - 48 * 3600)],
+            event_rows=[event(10, "t_9", "created", {"status": "todo"},
+                              created_at=NOW - 48 * 3600)])
+        code, out = invoke(db, self.receipt_dir)
+        self.assertEqual(code, 0)
+        self.assertIn("assignee missing", out)
+        self.assertIn("created by originator", out)
+        self.assertNotIn("originator must", out)
+        # Age and source evidence retained at the 48h threshold.
+        self.assertIn("2d00h00m", out)
+        self.assertIn("source event 10", out)
 
 
 if __name__ == "__main__":

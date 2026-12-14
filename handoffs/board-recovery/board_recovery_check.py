@@ -62,12 +62,26 @@ Independent-review remediation (six FAIL findings):
 4. *One citation per window event*: a dwell/aging line never re-cites an
    event already cited by the flow in the same report.
 5. *Per-incident resolution evidence*: rate-limit clears are tracked by
-   (task, profile, cleared-at-run) incident identity plus a run watermark;
-   each new clear is emitted exactly once — including between ticks — and
-   old history never floods on a missing baseline.
+   (task, profile, triggered-at-run, cleared-at-run) incident identity —
+   distinct triggers that share a completion are preserved — and each new
+   clear is emitted exactly once (including between ticks); old history
+   never floods on a missing baseline.
 6. *Missing-assignee independent of creator*: ready/todo cards with no
    assignee are flagged regardless of a known creator, and the creator is
-   never substituted into assignment or WIP accounting.
+   never substituted into assignment, WIP accounting or the aging action
+   slot.
+
+Remediation round 2 (t_d0ee8f93) tightened three of the above without
+regressing the rest:
+
+* the checkpoint is recovered against the already-published receipt when
+  only the state-file ``replace`` fails, so a retry never duplicates the
+  window (finding 2);
+* per-incident clears compare the full (task, profile, trigger, clear)
+  identity against prior resolutions rather than the last key or a rising
+  run id (finding 5);
+* an unassigned todo card reports its assignment as missing and keeps the
+  creator as provenance, never in the action slot (finding 6).
 
 Entry point:
     python3 board_recovery_check.py [--db PATH] [--receipt-dir DIR]
@@ -210,6 +224,53 @@ def _commit_state(tmp):
 def save_state(receipt_dir, state):
     """Write the checkpoint state atomically (tempfile + replace)."""
     _commit_state(_stage_state(receipt_dir, state))
+
+
+def _pending_state_path(receipt_dir):
+    """Path of the staged-but-not-yet-committed checkpoint, if any."""
+    return Path(receipt_dir) / f"{STATE_FILENAME}.tmp"
+
+
+def _recover_pending_state(receipt_dir):
+    """Recover a checkpoint whose receipt was published but whose commit failed.
+
+    A state-file ``replace`` failure (finding 2: the execution receipt was
+    already durably published, but ``board_recovery_state.json`` still holds
+    the previous watermark) leaves the staged ``.tmp`` on disk.  A fresh
+    process would otherwise re-read the window and duplicate its events and
+    clears.
+
+    This adopts the pending state — but only when a published receipt already
+    carries the exact same event watermark (proving that window was
+    delivered).  When no such receipt exists the staged file is stale (the
+    process died before publication) and is discarded so the window is
+    processed normally.  Returns the adopted state dict, or None when there
+    is nothing to recover.
+    """
+    pending = _pending_state_path(receipt_dir)
+    if not pending.is_file():
+        return None
+    try:
+        state = json.loads(pending.read_text(encoding="utf-8"))
+        if (not isinstance(state, dict)
+                or not isinstance(state.get("event_watermark"), int)
+                or not isinstance(state.get("todo_ids"), list)):
+            raise ValueError("malformed pending state")
+    except (OSError, ValueError):
+        pending.unlink(missing_ok=True)
+        return None
+    marker = f"Event watermark: {state['event_watermark']}."
+    for receipt in sorted(pending.parent.glob("*.txt")):
+        try:
+            if marker in receipt.read_text(encoding="utf-8"):
+                _commit_state(pending)
+                return state
+        except OSError:
+            continue
+    # No matching receipt: the window was never published; discard the
+    # staged file and let the caller re-process the window normally.
+    pending.unlink(missing_ok=True)
+    return None
 
 
 # --------------------------------------------------------------------------
@@ -370,6 +431,11 @@ def dwell_lines(cur, now, cited_ids=None):
     report; a dwell line that would cite one of them renders the reference as
     already-cited instead, so each window event is cited at most once per
     report while the aging evidence (age/bucket) is retained (finding 4).
+
+    A card with no assignee is reported as assignment-missing (the creator is
+    retained as provenance, never substituted into the action slot — finding
+    6); only a card with both assignee and creator missing is reported as
+    owner-missing.
     """
     if cited_ids is None:
         cited_ids = set()
@@ -389,20 +455,26 @@ def dwell_lines(cur, now, cited_ids=None):
         if info is None:  # defensive: card is filtered to status='todo'
             continue
         bucket = bm.todo_bucket(info["age_seconds"])
-        try:
-            owner = bm.resolve_owner(assignee, created_by)
-        except ValueError:
-            owner = None
+        assignee_name = _inert(assignee)
+        creator_name = _inert(created_by)
         tid = _inert(task_id)
-        if owner is None:
+        if not assignee_name:
+            # Missing assignment: the creator is provenance only, never the
+            # person assigned the action (finding 6). Keep age/source intact.
             age = (f"{bm.format_age(info['age_seconds'])}, {bucket} bucket"
                    if info["age_seconds"] is not None else "age unknown")
             source = _source_ref(info["entry_event_id"], cited_ids)
-            lines.append(f"TODO {tid} — owner missing (no assignee, no "
-                         f"creator): {age} ({info['kind']}; {source}).")
+            if creator_name:
+                lines.append(
+                    f"TODO {tid} — assignee missing (created by "
+                    f"{creator_name}): {age} ({info['kind']}; {source}).")
+            else:
+                lines.append(
+                    f"TODO {tid} — owner missing (no assignee, no "
+                    f"creator): {age} ({info['kind']}; {source}).")
             continue
         line = bm.format_todo_line({
-            "task_id": tid, "owner": _inert(owner), "bucket": bucket,
+            "task_id": tid, "owner": assignee_name, "bucket": bucket,
             "age_seconds": info["age_seconds"], "kind": info["kind"],
             "entry_event_id": info["entry_event_id"],
             "hold_reason": (_inert(info["hold_reason"])
@@ -442,21 +514,22 @@ def _alert_line(alert, newly_cleared):
 def rate_limit_lines(cur, prev):
     """Active and newly-cleared rate-limit alerts, each clear emitted once.
 
-    Per (task, profile) incident key only the *final* alert is rendered:
-    active -> unresolved; cleared -> newly cleared iff the clearing run is
-    new since the previous checkpoint (``run_watermark``) and this exact
-    incident resolution was not already reported (``resolved_incidents``).
-    A clear superseded by a newer active/cleared incident on the same key is
-    never reported, and nothing is reported on a missing baseline — old
-    history never floods. Returns ``(lines, active_keys,
-    resolved_incidents)``.
+    Each alert is keyed by its (task, profile, triggered-at-run) incident
+    identity, so distinct triggers that share a completion are preserved
+    instead of collapsing to the last alert on the key.  An active alert is
+    always reported unresolved.  A cleared alert is reported as newly cleared
+    only when this exact (task, profile, trigger, clear) resolution was not
+    already recorded in the previous checkpoint and a baseline exists — old
+    history never floods on a missing baseline.  Returns ``(lines,
+    active_keys, resolved_incidents)`` where each resolution is the
+    four-tuple (task, profile, triggered_at_run, cleared_at_run).
     """
-    prev_watermark = prev.get("run_watermark") if prev else None
     prev_resolved = set()
     if prev:
         for item in prev.get("resolved_incidents", ()):
-            if isinstance(item, (list, tuple)) and len(item) == 3:
-                prev_resolved.add((str(item[0]), str(item[1]), item[2]))
+            if isinstance(item, (list, tuple)) and len(item) == 4:
+                prev_resolved.add(
+                    (str(item[0]), str(item[1]), item[2], item[3]))
     by_task = {}
     for r in cur.execute(
         "SELECT id, task_id, profile, outcome, started_at, ended_at "
@@ -466,31 +539,24 @@ def rate_limit_lines(cur, prev):
             {"id": r[0], "task_id": r[1], "profile": r[2], "outcome": r[3],
              "started_at": r[4], "ended_at": r[5]}
         )
-    final: dict = {}
-    resolved = []
+    lines, active, resolved = [], [], []
     for task_id in sorted(by_task):
         for alert in bm.rate_limit_alerts(by_task[task_id]):
-            key = (alert["task_id"], alert["profile"])
-            final[key] = alert  # chronological; the last alert wins
-            if alert["state"] != "active" and alert["cleared_at_run"] is not None:
-                resolved.append(
-                    [alert["task_id"], alert["profile"], alert["cleared_at_run"]])
-    lines, active = [], []
-    for key in sorted(final):
-        alert = final[key]
-        if alert["state"] == "active":
-            lines.append(_alert_line(alert, False))
-            active.append(list(key))
-            continue
-        cleared = alert["cleared_at_run"]
-        incident = (str(key[0]), str(key[1]), cleared)
-        is_new = (prev is not None
-                  and prev_watermark is not None
-                  and isinstance(cleared, int)
-                  and cleared > prev_watermark
-                  and incident not in prev_resolved)
-        if is_new:
-            lines.append(_alert_line(alert, True))
+            key = (str(alert["task_id"]), str(alert["profile"]))
+            if alert["state"] == "active":
+                lines.append(_alert_line(alert, False))
+                active.append(list(key))
+                continue
+            cleared = alert["cleared_at_run"]
+            if cleared is None:
+                continue
+            triggered = alert["triggered_at_run"]
+            resolved.append([alert["task_id"], alert["profile"],
+                             triggered, cleared])
+            incident = (str(alert["task_id"]), str(alert["profile"]),
+                        triggered, cleared)
+            if prev is not None and incident not in prev_resolved:
+                lines.append(_alert_line(alert, True))
     return lines, active, resolved
 
 
@@ -617,6 +683,10 @@ def main(argv=None):
     now = int(args.now) if args.now is not None else bm._now_epoch()
     receipt_dir = Path(args.receipt_dir)
     prev = load_state(receipt_dir)
+    if not args.dry_run:  # recovery commits; dry-run must never write
+        recovered = _recover_pending_state(receipt_dir)
+        if recovered is not None:
+            prev = recovered
     old_watermark = prev.get("event_watermark", 0) if prev else None
     buf = StringIO()
     try:
