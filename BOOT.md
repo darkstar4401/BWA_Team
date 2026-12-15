@@ -11,6 +11,19 @@
 - Accept valid positions from large imports within file and row safety limits. If processing reaches capacity, save valid positions, show which analytics are pending, and queue the remaining work. Do not silently truncate the portfolio to ten holdings.
 - Bound new work per account and across the service. Reuse shared data before scheduling new work. The numerical limits and any commercial holding cap remain open.
 
+### Unsupported assets and partial imports
+
+- On manual entry, block an unsupported asset, name the symbol and explain that BWA does not support it. Leave the portfolio unchanged.
+- On import, add every valid, supported row that meets the allocation rules. Reject unsupported rows individually. Exclude them from holdings, analytics and background processing. A symbol outside the benchmark can still be supported. A temporary data outage does not establish that an asset is unsupported.
+- Report the counts added and rejected, list every rejected symbol and give a reason per row. Let the owner download the rejected rows as a CSV with original input fields, source row numbers and rejection reasons. The owner can correct and retry those rows without resubmitting the successful ones.
+- Preserve explicit weights on accepted rows. Show the resulting allocation and cash balance under the usual allocation rules. Never scale up explicit weights to absorb a rejected position.
+
+**Acceptance tests**
+
+- Import 100 rows with 95 valid positions and five unsupported symbols. Save the 95, identify all five on screen and include exactly those five rows in the download. Correct and retry the five. Verify that all 100 positions are present once and the original 95 remain intact.
+- Import only unsupported rows into a populated portfolio. Report zero added, offer the full rejection file and leave the existing portfolio unchanged.
+- Import a supported position at 80% and an unsupported position at 20% into an empty portfolio. Show 80% invested and 20% cash. Preserve the rejected 20% weight in the download.
+
 ### Allocation and cash
 
 Preserve the weights the owner enters. Apply the same rules in the editor, imports, API, charts and simulated returns. Keep a new empty portfolio empty.
@@ -126,7 +139,7 @@ Produce one private daily summary per eligible, populated model portfolio. Use t
 | A completed daily bar arrives or the provider corrects history. | Update affected daily inputs and indicators once. When needed, update dependent returns, risk and benchmark metrics from the earliest affected point. Verify against a full calculation. | No routine replay of unchanged history or recomputation of unrelated assets. |
 | A provider returns partial data. | Keep the last good values, identify stale or missing inputs, and retry only the failed inputs. | No overwriting good values with empty results or marking missing data fresh. |
 
-**Open questions.** Set import and processing budgets from measured costs. Define handling for unsupported instruments. Confirm the daily summary cutoff, non-trading-day policy and thresholds for regime watches and rebalance reviews.
+**Open questions.** Set import and processing budgets from measured costs. Confirm the daily summary cutoff, non-trading-day policy and thresholds for regime watches and rebalance reviews.
 
 ## E02 · Subscription and Free Trial
 
