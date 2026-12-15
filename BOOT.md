@@ -13,7 +13,12 @@
 
 ### Allocation and cash
 
-Preserve the weights the owner enters. Apply the same rules in the editor, imports, API, charts and simulated returns. Reject totals over 100%. Keep a new empty portfolio empty.
+Preserve the weights the owner enters. Apply the same rules in the editor, imports, API, charts and simulated returns. Keep a new empty portfolio empty.
+
+1. Let the owner set, edit or clear a cash reserve from 0% through 100%. A blank reserve counts as 0%. Save the chosen reserve separately from the calculated cash total.
+2. Add reserved cash and explicitly assigned asset weights. Reject a combined total above 100% without changing the saved portfolio.
+3. Split the remainder equally among assets with blank weights. If no asset weight is blank, add the remainder to cash. Show reserved and residual amounts when they differ from total cash.
+4. Recalculate from the saved reserve and entered weights after each edit. Never count previously calculated residual cash a second time.
 
 | Input | Expected allocation |
 | --- | --- |
@@ -21,10 +26,12 @@ Preserve the weights the owner enters. Apply the same rules in the editor, impor
 | Apple 60%, Microsoft 20%, Tesla blank | Tesla receives the remaining 20%. Cash is 0%. |
 | Apple 60%, Microsoft and Tesla blank | Microsoft and Tesla receive 20% each. Cash is 0%. |
 | Apple 60%, Microsoft 40% | Preserve both weights. Cash is 0%. |
+| Cash reserve 30%, Apple and Microsoft blank | Apple 35%, Microsoft 35%, cash 30%. |
+| Cash reserve 10%, Apple 60%, Microsoft 20% | Cash totals 20% including the 10% reserve and 10% residual. Reopening and saving leaves the allocation unchanged. |
+| Change the preceding Microsoft weight to blank | Apple stays at 60%, Microsoft receives 30%, cash returns to the 10% reserve. |
+| Cash reserve 30%, Apple 60%, Microsoft 20% | Reject the 110% total and preserve the prior allocation. |
 
-Show cash separately in the allocation breakdown and include it in the portfolio total. Blank asset weights share the remaining allocation equally. When every asset has a weight, any unallocated balance stays in cash. For a period with Apple up 10%, Microsoft flat and cash unchanged, the 60/20/20 model returns 6%, not 7.5%. A cash balance alone must trigger zero equity price or technical indicator requests.
-
-**Open decision.** Can an owner explicitly reserve a cash percentage before the system distributes the remainder among assets with blank weights?
+Show cash separately in the allocation breakdown and include it in the portfolio total. For a period with Apple up 10%, Microsoft flat and cash unchanged, the 60/20/20 model returns 6%, not 7.5%. A cash balance alone must trigger zero equity price or technical indicator requests.
 
 ### Display and freshness
 
