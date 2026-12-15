@@ -36,15 +36,15 @@ Preserve the weights the owner enters. Apply the same rules in the editor, impor
 - A portfolio explicitly set to 100% cash retains its starting value and reports a 0% return over any simulation period. It requires no price, indicator or interest rate requests to calculate that return.
 - With 60% Apple, 20% Microsoft and 20% cash, a single period in which Apple rises 10% and Microsoft stays flat produces a 6% portfolio return. The cash portion earns no interest.
 
-### Daily and manual rebalancing
+### Manual rebalancing only
 
-The simulation rebalances automatically each day. The owner can edit target weights and choose **Rebalance now** at any time, including after a scheduled or manual rebalance on the same day. There is no once-per-day limit on manual actions. Each rebalance restores the latest saved target allocations, including cash. Between rebalances, weights can drift with prices. Show the same allocation policy in the performance history, position values and drift display. The simulation never places trades.
+Automatic rebalancing is out of scope. Apply the initial weights once when the simulation starts. Carry simulated units and the cash balance forward as prices change. Compute performance from the resulting values and show current weights alongside targets. Never reapply the original weights to each day’s returns.
 
-- Start with $50 in Apple and $50 in Microsoft. If Apple rises 20% and Microsoft stays flat, the model holds $60 and $50 before rebalancing. At the rebalance, each receives $55. The total remains $110 and the next period starts at 50/50.
-- Use the saved target weights and available prices. Refreshing the dashboard must neither add a rebalance nor repeat one already applied. A rebalance alone requires no new market data or indicator calculations when those inputs are current.
-- After a scheduled rebalance, let prices drift, run a manual rebalance, edit the targets and run another manual rebalance the same day. Both requests must succeed with their respective saved targets. Retrying the same request must not apply the event twice. With unchanged prices and targets, report that allocations are already on target and skip redundant calculations.
+Only an explicit **Rebalance now** action by the owner restores the saved targets, including cash. The owner can do this at any time, more than once per day. Editing targets updates the comparison without moving simulated holdings. The simulation never places trades.
 
-**Open decision.** Clarify whether “two checkpoints” means two scheduled rebalances each day or a rebalance at every second checkpoint. The manual action is independent of this schedule.
+- **No automatic reset.** Start with $50 in Apple and $50 in Microsoft. Apple rises 20% on day one while Microsoft stays flat. Carry $60 and $50 into day two, including after a refresh, market close or scheduled job. If Apple rises another 10% and Microsoft stays flat, the portfolio ends at $116. A $115.50 result fails this test because it implies a daily reset to 50/50.
+- **Explicit action.** In the same example, if the owner rebalances at the end of day one, each position starts day two at $55. The total after day two is $115.50. Preserve results before the action. Allow a second deliberate action on the same day and apply a retried request only once.
+- **Cash drift.** Start with $80 invested and $20 cash. If the investment rises to $100, cash stays at $20 until the owner rebalances. Do not replenish the cash percentage automatically.
 
 ### Display and freshness
 
@@ -62,7 +62,7 @@ The simulation rebalances automatically each day. The owner can edit target weig
 | Two portfolios request Apple concurrently with different other holdings. Repeat across workers with 100 equivalent requests. | Fetch and process each missing Apple input once per version. Apply each portfolio’s own weights. | No duplicate fetches or indicator calculations for matching inputs. No sharing of private results. |
 | A dashboard opens with changed quotes and current daily analytics. | Update simulated position values, total model value and allocation drift for that portfolio. | No rebuild of historical returns, daily risk, charts unrelated to the change or AI summaries. |
 | The owner presses refresh repeatedly with current inputs. | Check freshness and reuse valid results. If one input is stale, share its pending refresh and update only affected outputs. | No automatic full regeneration, duplicate jobs or new AI calls solely because refresh was pressed. |
-| The owner changes only target weights, keeping symbols fixed. | Update targets, drift and dependent recommendations immediately. Recalculate any target-based projections that depend on the edit. | No market data fetch or indicator rebuild when the underlying data is current. |
+| The owner changes only target weights, keeping symbols fixed. | Update targets, drift and dependent recommendations immediately. Recalculate any target-based projections that depend on the edit. | No rebalance or rewrite of prior performance. No market data fetch or indicator rebuild when the underlying data is current. |
 | The scheduled job runs with unchanged holdings. | Check market data freshness independently. With identical inputs, record the check and reuse results. | No portfolio recalculation merely because time elapsed. No skipped freshness check merely because symbols match. |
 | A completed daily bar arrives or the provider corrects history. | Update affected daily inputs and indicators once. When needed, update dependent returns, risk and benchmark metrics from the earliest affected point. Verify against a full calculation. | No routine replay of unchanged history or recomputation of unrelated assets. |
 | A provider returns partial data. | Keep the last good values, identify stale or missing inputs, and retry only the failed inputs. | No overwriting good values with empty results or marking missing data fresh. |
