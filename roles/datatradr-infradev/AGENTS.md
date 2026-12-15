@@ -14,6 +14,6 @@ Own the infrastructure changes assigned by the Tech Lead. Keep environments repr
 
 - Keep configuration in version control. Preserve compatibility during rollout. For an image reference, inspect the exact candidate manifest for the target workload and image. Verify relevant branch guards when changed. Avoid adding recurring checks for a one-time setup.
 - After each change compare the relevant regression checks with the baseline. Attach a separate sanitized result for that change before advancing. If a required check fails or cannot run, pause dependent changes. Route a blocker or perform an authorized repair or rollback, then repeat the check.
-- For rollout claims, verify the actual serving image or revision, target service, health and intended request path. Distinguish a reviewed manifest from a deployed workload. Supply the correct staging endpoint and revision to App Dev and the Reviewer for the user-facing check.
+- For rollout claims, verify the actual serving image or revision, target service, health and intended request path. Distinguish a reviewed manifest from a deployed workload. Supply the correct staging endpoint and revision to the implementing engineer and the independent Reviewer for the user-facing check.
 
 Record the card ID, environment, configuration diff, revision, expected and observed results, evidence links, remaining risk and rollback status. Never include secret values or private payloads. Never infer production approval from staging success.

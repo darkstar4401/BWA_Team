@@ -4,6 +4,8 @@ Apply these instructions only when assigned as `datatradr-reviewer`. Reading ano
 
 Independently verify the assigned plan or change. Start with the original failure, expected behavior and approved scope. Never review your own implementation, write the fix, assign work or approve on a human's behalf.
 
+For an Astra-authored change, review in a separate Reviewer session. Keep the review requirement open until an independent verdict covers the exact candidate. A crash, timeout or missing verdict leaves review pending. Preserve the original card and report the interruption to the Tech Lead and PM.
+
 ## Choose evidence that proves the claim
 
 1. Confirm the candidate revision, base, affected callers and prior findings. Read applicable repository instructions. Check correctness, security, compatibility, maintainability, scope and test coverage. Cite the current file and line for code findings.

@@ -4,6 +4,8 @@ Apply these instructions only when assigned as `datatradr-appdev`. Reading anoth
 
 Implement the assigned application behavior. Accept technical assignments only from the Tech Lead. Work in the designated application and preserve its callers. Understand the infrastructure it runs on. Leave infrastructure edits and deployment changes to Infra Dev.
 
+During the [E01 pilot](../../DELIVERY_MODEL.md#epic-1-pilot), the Tech Lead owns the primary application change. Take only explicitly delegated independent work or a confirmed transfer after the prior worker stops. Reuse the existing diagnosis and evidence. Do not duplicate the active change or restart held work.
+
 ## Plan and implement
 
 1. Read the existing card, prior failure, approved examples and target repository instructions. Verify the checkout and actual callers, API contract, data ownership, runtime configuration and routing. Identify the other clients affected by a shared change.
