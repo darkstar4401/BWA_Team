@@ -31,7 +31,10 @@ Preserve the weights the owner enters. Apply the same rules in the editor, impor
 | Change the preceding Microsoft weight to blank | Apple stays at 60%, Microsoft receives 30%, cash returns to the 10% reserve. |
 | Cash reserve 30%, Apple 60%, Microsoft 20% | Reject the 110% total and preserve the prior allocation. |
 
-Show cash separately in the allocation breakdown and include it in the portfolio total. For a period with Apple up 10%, Microsoft flat and cash unchanged, the 60/20/20 model returns 6%, not 7.5%. A cash balance alone must trigger zero equity price or technical indicator requests.
+**MVP cash return.** Both reserved and residual cash earn 0% interest throughout the simulation. Show total cash separately and include it in portfolio value. Cash contributes zero to the weighted return.
+
+- A portfolio explicitly set to 100% cash retains its starting value and reports a 0% return over any simulation period. It requires no price, indicator or interest rate requests to calculate that return.
+- With 60% Apple, 20% Microsoft and 20% cash, a single period in which Apple rises 10% and Microsoft stays flat produces a 6% portfolio return. The cash portion earns no interest.
 
 ### Display and freshness
 
