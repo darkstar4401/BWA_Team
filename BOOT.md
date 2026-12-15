@@ -36,14 +36,15 @@ Preserve the weights the owner enters. Apply the same rules in the editor, impor
 - A portfolio explicitly set to 100% cash retains its starting value and reports a 0% return over any simulation period. It requires no price, indicator or interest rate requests to calculate that return.
 - With 60% Apple, 20% Microsoft and 20% cash, a single period in which Apple rises 10% and Microsoft stays flat produces a 6% portfolio return. The cash portion earns no interest.
 
-### Automatic rebalancing
+### Daily and manual rebalancing
 
-The simulation automatically restores the model’s target allocations, including cash, at each rebalance. Between rebalances, weights can drift with prices. Show the same allocation policy in the performance history, position values and drift display. The simulation never places trades.
+The simulation rebalances automatically each day. The owner can edit target weights and choose **Rebalance now** at any time, including after a scheduled or manual rebalance on the same day. There is no once-per-day limit on manual actions. Each rebalance restores the latest saved target allocations, including cash. Between rebalances, weights can drift with prices. Show the same allocation policy in the performance history, position values and drift display. The simulation never places trades.
 
 - Start with $50 in Apple and $50 in Microsoft. If Apple rises 20% and Microsoft stays flat, the model holds $60 and $50 before rebalancing. At the rebalance, each receives $55. The total remains $110 and the next period starts at 50/50.
 - Use the saved target weights and available prices. Refreshing the dashboard must neither add a rebalance nor repeat one already applied. A rebalance alone requires no new market data or indicator calculations when those inputs are current.
+- After a scheduled rebalance, let prices drift, run a manual rebalance, edit the targets and run another manual rebalance the same day. Both requests must succeed with their respective saved targets. Retrying the same request must not apply the event twice. With unchanged prices and targets, report that allocations are already on target and skip redundant calculations.
 
-**Open decision.** Choose when the simulation restores target weights.
+**Open decision.** Clarify whether “two checkpoints” means two scheduled rebalances each day or a rebalance at every second checkpoint. The manual action is independent of this schedule.
 
 ### Display and freshness
 
