@@ -2,7 +2,7 @@
 
 ## E01 · User Journeys
 
-**In refinement.** A visitor explores the demo, creates an account, builds a portfolio, and monitors its performance and insights.
+**In refinement.** A visitor explores the demo, creates an account, builds a portfolio from symbols and weights, and reviews its simulated performance. Label historical returns as hypothetical and show the assumed starting value.
 
 ### Portfolio access and imports
 
@@ -15,7 +15,7 @@
 
 - Show available holdings and performance immediately. Load missing or stale sections asynchronously. Keep the last successful data visible with its generation time, a stale indicator when applicable, and a refresh control.
 - Check freshness after one hour during market hours and three hours outside market hours. An expired interval triggers a check. Only changed or missing inputs justify new calculations.
-- Share market inputs and asset metrics across portfolios when the instrument, feed, currency, time window, adjustment basis, data version and calculation parameters match. Batch missing inputs and combine concurrent requests across workers. Keep group measures such as market breadth scoped to the group. Keep holdings, transactions and account-specific results private.
+- Share market inputs and asset metrics across portfolios when the instrument, feed, currency, time window, adjustment basis, data version and calculation parameters match. Batch missing inputs and combine concurrent requests across workers. Keep group measures such as market breadth scoped to the group. Keep holdings and account-specific results private.
 
 ### Acceptance criteria for recalculation
 
@@ -25,9 +25,9 @@
 | --- | --- | --- |
 | Apple changes price six times while 10,000 dashboards holding it are closed. No alerts or other background features require valuation. | Update shared quotes according to their freshness policy. On the next open, use the latest eligible quote. | Zero portfolio valuations, history rebuilds, risk calculations, chart renders or AI summaries caused by those price changes. |
 | Two portfolios request Apple concurrently with different other holdings. Repeat across workers with 100 equivalent requests. | Fetch and process each missing Apple input once per version. Apply each portfolio’s own weights. | No duplicate fetches or indicator calculations for matching inputs. No sharing of private results. |
-| A dashboard opens with changed quotes and current daily analytics. | Update position values, total value, gains where cost basis is available, and allocation drift for that portfolio. | No rebuild of historical returns, daily risk, charts unrelated to the change or AI summaries. |
+| A dashboard opens with changed quotes and current daily analytics. | Update simulated position values, total model value and allocation drift for that portfolio. | No rebuild of historical returns, daily risk, charts unrelated to the change or AI summaries. |
 | The owner presses refresh repeatedly with current inputs. | Check freshness and reuse valid results. If one input is stale, share its pending refresh and update only affected outputs. | No automatic full regeneration, duplicate jobs or new AI calls solely because refresh was pressed. |
-| The owner changes only target weights, keeping symbols and quantities fixed. | Update targets, drift and dependent recommendations immediately. Recalculate any target-based projections that depend on the edit. | No market data fetch, indicator rebuild or rewrite of realized history. |
+| The owner changes only target weights, keeping symbols fixed. | Update targets, drift and dependent recommendations immediately. Recalculate any target-based projections that depend on the edit. | No market data fetch or indicator rebuild when the underlying data is current. |
 | The scheduled job runs with unchanged holdings. | Check market data freshness independently. With identical inputs, record the check and reuse results. | No portfolio recalculation merely because time elapsed. No skipped freshness check merely because symbols match. |
 | A completed daily bar arrives or the provider corrects history. | Update affected daily inputs and indicators once. When needed, update dependent returns, risk and benchmark metrics from the earliest affected point. Verify against a full calculation. | No routine replay of unchanged history or recomputation of unrelated assets. |
 | A provider returns partial data. | Keep the last good values, identify stale or missing inputs, and retry only the failed inputs. | No overwriting good values with empty results or marking missing data fresh. |
@@ -49,3 +49,7 @@ Support access is temporary and scoped to one account. An administrator can edit
 ## E04 · Admin Controls
 
 **To refine.** Administrators can manage application behavior and feature availability and monitor service health without a deployment for routine changes. Define the available controls, permissions, audit history and recovery behavior.
+
+## Future planning
+
+**Transaction-based performance tracking** is deferred. A future version could use dated purchases, sales and cash flows to reconstruct account performance, track cost basis and show realized gains. Transaction import and export formats remain undecided.
