@@ -13,6 +13,11 @@
 
 ### Unsupported assets and partial imports
 
+**Asset verification.** Resolve tickers and company names to a specific instrument before deciding whether BWA supports it. Reuse verified results across identical lookups. A company mention in a news story alone cannot establish a match to a particular security.
+
+- Check explicit symbols directly, including single-letter tickers. Use [spaCy entity extraction](https://github.com/darkstar4401/Newsletter_Backend/blob/main/utils/nlp_processor.py) to suggest candidates for names in text. Match against the [security master](https://github.com/darkstar4401/Newsletter_Backend/blob/main/docs/security_grounding.md) and check its freshness. Evaluate [Alpaca’s asset catalog](https://docs.alpaca.markets/us/reference/get-v2-assets-1) and [symbol or ID lookup](https://docs.alpaca.markets/us/reference/get-v2-assets-symbol_or_asset_id) for current verification. Confirm access with BWA’s credentials during implementation. Do not infer analytics coverage from trading eligibility alone.
+- Verify that F and Ford Motor Company common stock resolve to the same instrument. Exclude Ford debt from a common-stock match. If several eligible instruments remain, ask for a choice or return the row for clarification. Preserve the original input. Treat a lookup failure as retryable, separate from a confirmed unsupported asset.
+
 - On manual entry, block an unsupported asset, name the symbol and explain that BWA does not support it. Leave the portfolio unchanged.
 - On import, add every valid, supported row that meets the allocation rules. Reject unsupported rows individually. Exclude them from holdings, analytics and background processing. A symbol outside the benchmark can still be supported. A temporary data outage does not establish that an asset is unsupported.
 - Report the counts added and rejected, list every rejected symbol and give a reason per row. Let the owner download the rejected rows as a CSV with original input fields, source row numbers and rejection reasons. The owner can correct and retry those rows without resubmitting the successful ones.
@@ -88,7 +93,7 @@ The dashboard records [last login](https://github.com/darkstar4401/BWA_Stock_Das
 
 ### Daily AI portfolio summary
 
-Produce one private daily summary per eligible, populated model portfolio. Use the latest available prices and dated news. Apply the inactivity rules above. This is a scheduled use of the shared data. A quote change, page view or ordinary refresh alone never triggers another AI run.
+Produce one private AI summary per eligible, populated model portfolio after each US equity trading session closes. Use the completed session’s prices and dated news since the previous briefing. Skip weekends and full market holidays. Carry intervening news into the next trading day’s briefing. Use the existing [market calendar](https://github.com/darkstar4401/Newsletter_Backend/blob/main/utils/market_calendar.py) to handle early closes and verify session completion. Key the summary by portfolio and trading date. Apply the inactivity rules above. This is a scheduled use of the shared data. A quote change, page view or ordinary refresh alone never triggers another AI run.
 
 **Delivery phases**
 
@@ -118,6 +123,7 @@ Produce one private daily summary per eligible, populated model portfolio. Use t
 - Two portfolios hold the same asset at 24% with targets of 20% and 30%. Reuse identical asset evidence. Report 4 percentage points overweight in the first and 6 points underweight in the second. Never reuse the private conclusions across accounts.
 - If a position starts at 20% and rises 5% with no intervening rebalance, attribute +1 percentage point of portfolio return to it. Do not claim a headline caused the move solely because it appeared that day.
 - An indicator approaching a boundary produces a watch only. A confirmed crossing reports the prior and new regimes. Repeated daily runs for the same observation must not present an old transition as new.
+- Test regular and early closes. Before the session is complete, on weekends and on full holidays, generate zero new briefings. Once closing data is ready, generate one per eligible portfolio. If closing data is delayed, preserve the previous dated summary and retry without presenting old prices as today’s close.
 - Combine simultaneous requests for the same portfolio and reporting date. Reuse shared calculations, evaluate that day’s evidence and save one dated summary. Retrying a completed run or refreshing the dashboard adds zero AI calls. If generation fails, retain the last successful summary with its date and keep the calculated metrics available.
 
 ### Acceptance criteria for recalculation
@@ -139,7 +145,7 @@ Produce one private daily summary per eligible, populated model portfolio. Use t
 | A completed daily bar arrives or the provider corrects history. | Update affected daily inputs and indicators once. When needed, update dependent returns, risk and benchmark metrics from the earliest affected point. Verify against a full calculation. | No routine replay of unchanged history or recomputation of unrelated assets. |
 | A provider returns partial data. | Keep the last good values, identify stale or missing inputs, and retry only the failed inputs. | No overwriting good values with empty results or marking missing data fresh. |
 
-**Open questions.** Set import and processing budgets from measured costs. Confirm the daily summary cutoff, non-trading-day policy and thresholds for regime watches and rebalance reviews.
+**Open questions.** Set import and processing budgets from measured costs. Confirm thresholds for regime watches and rebalance reviews.
 
 ## E02 · Subscription and Free Trial
 
