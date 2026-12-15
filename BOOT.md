@@ -52,6 +52,19 @@ Only an explicit **Rebalance now** action by the owner restores the saved target
 - Check freshness after one hour during market hours and three hours outside market hours. An expired interval triggers a check. Only changed or missing inputs justify new calculations.
 - Share market inputs and asset metrics across portfolios when the instrument, feed, currency, time window, adjustment basis, data version and calculation parameters match. Batch missing inputs and combine concurrent requests across workers. Keep group measures such as market breadth scoped to the group. Keep holdings and account-specific results private.
 
+### Background analytics and inactivity
+
+Use the last successful sign-in time (`last_login`, UTC) to decide whether a free account is eligible for personalized background analytics. At 30 elapsed days without a sign-in, pause that work only. Preserve the portfolio, cached results and sign-in access. Leave the account’s `is_active` flag unchanged. Scheduled work and background syncs do not reset the clock.
+
+| Scenario | Expected result |
+| --- | --- |
+| A free user last signed in just under 30 days ago. | The account remains eligible under the normal freshness and change rules. |
+| Exactly 30 days have elapsed for a free user, even with a recent sync. | Schedule zero personalized background jobs for that account. Continue shared asset work needed by other eligible portfolios. |
+| The free user signs in again. | Resume eligibility immediately. Show saved results and asynchronously refresh missing or stale inputs. Reuse unchanged results. |
+| A paid subscription remains active after 30 or more days without a login. | Keep personalized background analytics eligible. The same rules against redundant work still apply. |
+
+The dashboard records [last login](https://github.com/darkstar4401/BWA_Stock_Dashboard/blob/main/app/auth/routes.py). The [hourly job](https://github.com/darkstar4401/Newsletter_Backend/blob/main/utils/personalized_watchlist_cache_service.py) currently selects recent sync snapshots. A recent sync cannot establish that a user signed in, and an old sync alone must not disqualify a paid subscriber.
+
 ### Acceptance criteria for recalculation
 
 **For each trigger, define what recalculates and what must remain idle.** Tests must assert both the result and the number of calls to each affected service, including zero calls where work is prohibited. Count background jobs as well as immediate calls.
@@ -67,7 +80,7 @@ Only an explicit **Rebalance now** action by the owner restores the saved target
 | A completed daily bar arrives or the provider corrects history. | Update affected daily inputs and indicators once. When needed, update dependent returns, risk and benchmark metrics from the earliest affected point. Verify against a full calculation. | No routine replay of unchanged history or recomputation of unrelated assets. |
 | A provider returns partial data. | Keep the last good values, identify stale or missing inputs, and retry only the failed inputs. | No overwriting good values with empty results or marking missing data fresh. |
 
-**Open questions.** Set import and processing budgets from measured costs. Define handling for unsupported instruments, inactive accounts and material changes that warrant a new AI summary.
+**Open questions.** Set import and processing budgets from measured costs. Define handling for unsupported instruments and material changes that warrant a new AI summary.
 
 ## E02 · Subscription and Free Trial
 
