@@ -103,6 +103,18 @@ Use the last successful sign-in time (`last_login`, UTC) to decide whether a fre
 
 The dashboard records [last login](https://github.com/darkstar4401/BWA_Stock_Dashboard/blob/main/app/auth/routes.py). The [hourly job](https://github.com/darkstar4401/Newsletter_Backend/blob/main/utils/personalized_watchlist_cache_service.py) currently selects recent sync snapshots. A recent sync cannot establish that a user signed in, and an old sync alone must not disqualify a paid subscriber.
 
+### MVP regime data
+
+Start with the per-asset observations and confirmed crossings already produced by the [graph calculations](https://github.com/darkstar4401/Newsletter_Backend/blob/main/utils/graphs.py) and [market dashboard](https://github.com/darkstar4401/Newsletter_Backend/blob/main/utils/market_dashboard_service.py). Inventory coverage and reuse these outputs before designing new signals.
+
+| Existing data | What to retain per instrument when available |
+| --- | --- |
+| Momentum snapshot | Observation date, current quadrant, X and Y coordinates, and the reference snapshot used for the label. A current quadrant alone cannot establish a crossing. |
+| Volatility snapshot | Observation date, current quadrant, normalized band width and its change. |
+| Recent volatility crossing | Symbol, event type, crossing date, prior regime, new regime, normalized width and change. Preserve distinct events and their original dates. |
+
+The current volatility summary uses a two-calendar-day lookback from its latest observation. Verify coverage across weekends, holidays and missing observations. Distinguish missing history from a valid observation with no recent event. Record gaps for later feature decisions. The MVP requires no new proximity, direction or prediction model.
+
 ### Daily AI portfolio summary
 
 Produce one private AI summary per eligible, populated model portfolio after each US equity trading session closes. Use the completed session’s prices and dated news since the previous briefing. Skip weekends and full market holidays. Carry intervening news into the next trading day’s briefing. Use the existing [market calendar](https://github.com/darkstar4401/Newsletter_Backend/blob/main/utils/market_calendar.py) to handle early closes and verify session completion. Key the summary by portfolio and trading date. Apply the inactivity rules above. This is a scheduled use of the shared data. A quote change, page view or ordinary refresh alone never triggers another AI run.
@@ -121,11 +133,11 @@ Produce one private AI summary per eligible, populated model portfolio after eac
 
 | Responsibility | Required behavior |
 | --- | --- |
-| Shared calculations | Compute price changes, momentum and volatility inputs once per matching data version. Record prior and current regimes, observation times and transition dates. Include the comparison universe when caching relative labels. A change in peer group alone is not evidence that an asset changed regime. |
+| Shared calculations | Compute price changes, momentum and volatility inputs once per matching data version. Record available regime snapshots and confirmed events using the [MVP regime data](#mvp-regime-data) fields. Include the comparison universe when caching relative labels. A change in peer group alone is not evidence that an asset changed regime. |
 | Portfolio calculations | Compute each holding’s contribution to the daily return using beginning-of-period exposure, accounting for any manual rebalance. Calculate current weight, target weight and drift in percentage points, including cash. Use the [rebalancing alert rule](#rebalancing-alerts) to flag holdings for review. |
 | Evidence | Attach dated, asset-specific news with source links. Separate verified events from possible explanations. Distinguish missing coverage from a search that returned no relevant news. |
 | AI explanation | Prioritize the holdings that mattered most. Explain what moved the portfolio, which positions are above or below target, why a manual rebalance might merit review, and what to monitor next. Use supplied numbers and evidence. Never change allocations or initiate a rebalance. |
-| Regime watch | Distinguish a confirmed transition from a signal approaching a defined boundary. Supply the indicator, distance, direction and threshold for a watch. Without a validated rule or sufficient data, omit the warning. |
+| Recent regime changes | Explain a confirmed crossing using its symbol, date, previous regime and new regime. Where only a current label exists, describe the current state without inferring a change or predicting one. |
 
 **Acceptance tests**
 
@@ -134,7 +146,8 @@ Produce one private AI summary per eligible, populated model portfolio after eac
 - With the same market snapshot and benchmark, a free portfolio and a paid portfolio holding Apple must show the same momentum regime for Apple. Adding an unrelated holding to either portfolio must leave Apple’s shared score and regime unchanged and generate no transition alert. The portfolio impact can differ with exposure.
 - Two portfolios hold the same asset at 24% with targets of 20% and 30%. Reuse identical asset evidence. Report 4 percentage points overweight in the first and 6 points underweight in the second. Never reuse the private conclusions across accounts.
 - If a position starts at 20% and rises 5% with no intervening rebalance, attribute +1 percentage point of portfolio return to it. Do not claim a headline caused the move solely because it appeared that day.
-- An indicator approaching a boundary produces a watch only. A confirmed crossing reports the prior and new regimes. Repeated daily runs for the same observation must not present an old transition as new.
+- The same volatility crossing appears in the transition list and the ticker facts. Count it once per symbol, regime type, date and transition. Preserve its date on replay. Never present an old event as new.
+- A current momentum label, missing history or a point near a boundary produces zero crossing claims and zero early warnings. No extra AI call or market-data fetch is needed to classify proximity.
 - Test regular and early closes. Before the session is complete, on weekends and on full holidays, generate zero new briefings. Once closing data is ready, generate one per eligible portfolio. If closing data is delayed, preserve the previous dated summary and retry without presenting old prices as today’s close.
 - Combine simultaneous requests for the same portfolio and reporting date. Reuse shared calculations, evaluate that day’s evidence and save one dated summary. Retrying a completed run or refreshing the dashboard adds zero AI calls. If generation fails, retain the last successful summary with its date and keep the calculated metrics available.
 
@@ -157,7 +170,7 @@ Produce one private AI summary per eligible, populated model portfolio after eac
 | A completed daily bar arrives or the provider corrects history. | Update affected daily inputs and indicators once. When needed, update dependent returns, risk and benchmark metrics from the earliest affected point. Verify against a full calculation. | No routine replay of unchanged history or recomputation of unrelated assets. |
 | A provider returns partial data. | Keep the last good values, identify stale or missing inputs, and retry only the failed inputs. | No overwriting good values with empty results or marking missing data fresh. |
 
-**Open questions.** Set import and processing budgets from measured costs. Confirm thresholds for regime watches.
+**Open questions.** Set import and processing budgets from measured costs. Review gaps in observed regime data before proposing additional features.
 
 ## E02 · Subscription and Free Trial
 
@@ -176,5 +189,7 @@ Support access is temporary and scoped to one account. An administrator can edit
 **To refine.** Administrators can manage application behavior and feature availability and monitor service health without a deployment for routine changes. Define the available controls, permissions, audit history and recovery behavior.
 
 ## Future planning
+
+**Regime early warnings.** Revisit proximity, direction and warning thresholds only after assessing the existing observations and confirmed transitions. No warning rule has been selected.
 
 **Transaction-based performance tracking** is deferred. A future version could use dated purchases, sales and cash flows to reconstruct account performance, track cost basis and show realized gains. Transaction import and export formats remain undecided.
