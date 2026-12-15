@@ -73,11 +73,11 @@ Produce one private daily summary per eligible, populated model portfolio. Use t
 
 1. Pass the current weights, targets, cash, price moves and calculated drift into the daily summary. Keep the arithmetic in code. Have the AI explain the supplied results and flag possible manual rebalancing.
 2. Reuse Substack news and evidence to explain the day’s moves in a private portfolio briefing.
-3. Apply the shared demo benchmark for relative regime analysis and test the same signals across eligible free and paid portfolios. Keep personal interpretation specific to each portfolio.
+3. Apply the full ETF_MAP benchmark for relative regime analysis and test the same signals across eligible free and paid portfolios. Keep personal interpretation specific to each portfolio.
 
-**Shared market reference.** Use the demo portfolio as BWA’s representative market universe for both free and paid users. Use the existing `ETF_MAP` configuration for reference symbols. Compute relative momentum boundaries from one agreed reference set per observation and reuse them across portfolios. Score holdings outside the reference set against the same boundaries without adding them to the reference set. Individual holdings, portfolio weights and subscription tiers must never shift these boundaries. Keep indicators with fixed thresholds on their existing formulas.
+**Shared market reference.** Use every symbol in [ETF_MAP](https://github.com/darkstar4401/Newsletter_Backend/blob/main/core/config.py) for the market benchmark, currently 28 including VIXY. Derive membership from the configuration. Use the descriptions to explain what each instrument represents. Compute each instrument’s coordinates from its own market data. For each observation, calculate relative momentum boundaries once from the complete reference set. Reuse those boundaries in the dashboard, newsletter, demo, user portfolios and AI summaries. Preserve existing fixed thresholds for indicators that do not use relative rankings.
 
-**Membership to confirm.** The [demo portfolio](https://github.com/darkstar4401/Newsletter_Backend/blob/main/utils/demo_portfolio_service.py) currently selects 10 of the 28 symbols in [ETF_MAP](https://github.com/darkstar4401/Newsletter_Backend/blob/main/core/config.py). Confirm whether the demo subset or the full map defines the shared boundaries. Keep benchmark membership independent of what a user holds.
+**Demo and portfolio display.** Show 10 demo holdings after calculating the full grid. Filtering visible points must preserve the reference boundaries, quadrant shading, labels and underlying coordinates. Measure holdings outside the reference set against those same boundaries without adding them to the benchmark. Subscription tier, holdings and allocations cannot move the cutoffs.
 
 **Research inputs.** Reuse the live [Substack research pipeline](https://github.com/darkstar4401/Newsletter_Backend/tree/main/SubstackAgent) for the portfolio workflow. Start from held symbols, deduplicate stories, map evidence to assets and check competing explanations. Replace the article-writing step for this workflow with a private portfolio summary. Keep private allocations out of shared research and public publishing. Do not rerun the entire article workflow per user.
 
@@ -91,6 +91,8 @@ Produce one private daily summary per eligible, populated model portfolio. Use t
 
 **Acceptance tests**
 
+- Given a complete snapshot, verify all 28 configured symbols, including VIXY, contribute to the reference grid. Use a fixture where the 10 visible holdings have different medians from the full set. Render the 10 and confirm the chart and AI still use the full set’s boundaries and classifications. Changing the visible subset must trigger zero benchmark recalculations.
+- If a reference symbol is missing, flag the incomplete data and retain the last complete benchmark with its timestamp when available. Never silently label a partial set as the full benchmark or infer a regime transition from missing data.
 - With the same market snapshot and benchmark, a free portfolio and a paid portfolio holding Apple must show the same momentum regime for Apple. Adding an unrelated holding to either portfolio must leave Apple’s shared score and regime unchanged and generate no transition alert. The portfolio impact can differ with exposure.
 - Two portfolios hold the same asset at 24% with targets of 20% and 30%. Reuse identical asset evidence. Report 4 percentage points overweight in the first and 6 points underweight in the second. Never reuse the private conclusions across accounts.
 - If a position starts at 20% and rises 5% with no intervening rebalance, attribute +1 percentage point of portfolio return to it. Do not claim a headline caused the move solely because it appeared that day.
@@ -112,7 +114,7 @@ Produce one private daily summary per eligible, populated model portfolio. Use t
 | A completed daily bar arrives or the provider corrects history. | Update affected daily inputs and indicators once. When needed, update dependent returns, risk and benchmark metrics from the earliest affected point. Verify against a full calculation. | No routine replay of unchanged history or recomputation of unrelated assets. |
 | A provider returns partial data. | Keep the last good values, identify stale or missing inputs, and retry only the failed inputs. | No overwriting good values with empty results or marking missing data fresh. |
 
-**Open questions.** Set import and processing budgets from measured costs. Define handling for unsupported instruments. Confirm the daily summary cutoff and non-trading-day policy, the exact demo benchmark membership, and the thresholds for regime watches and rebalance reviews.
+**Open questions.** Set import and processing budgets from measured costs. Define handling for unsupported instruments. Confirm the daily summary cutoff, non-trading-day policy and thresholds for regime watches and rebalance reviews.
 
 ## E02 · Subscription and Free Trial
 
