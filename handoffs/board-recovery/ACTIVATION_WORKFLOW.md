@@ -2,19 +2,21 @@
 
 `default` owns activation on `t_a45dbb77`. PM confirmed that card is the
 operational handoff (`#5424`); `t_1d03ee68` tracks ongoing board health.
-Merging the reporter does not activate it.
+The operator confirmed the four-hour switch. The two delivery matches came
+from the short test schedule, not the first recurring run (`t_a352dc4c #5431`).
 
-## Implementation status · 2026-12-14 22:30 CST
+## Implementation status · 2026-12-14 22:34 CST
 
 | Scope | State | Kanban evidence or next proof |
 |---|---|---|
-| Interim four-hour snapshot | live | PM switch `t_6f84827c #5353`; preflight `t_a45dbb77 #5421` |
-| PM receipt watcher | live | PM wiring and smoke checks `t_54b9900c #5377`; `t_1d03ee68 #5378` |
-| Integrated reporter (source only) | done | `t_9d178a78`; independent PASS `t_596a8f54`, run 3534 |
+| Interim seven-state snapshot | done | PM switch `t_6f84827c #5353`; superseded and backed up `t_a45dbb77 #5430` |
+| PM receipt watcher | live | PM checks `t_54b9900c #5377`; unchanged `t_a45dbb77 #5430` |
+| TODO flow, dwell, assignment, WIP and rate-limit checks (source) | done | `t_9d178a78`; independent PASS `t_596a8f54`, run 3534 |
 | Human merge and separate activation approval | done | `t_a45dbb77 #5421, #5419` |
-| Test cadence and two receipt-to-room matches | in-progress | Manual smoke passed; test job saved, matches unverified (`t_a352dc4c #5427`) |
-| Integrated recurring switch | pending | `t_a45dbb77`: need both matches and next-run readback |
-| Pilot handoff | pending | `t_ce9c42a3 #5372`: trigger recorded, not a launch |
+| Test cadence and two receipt-to-room matches | done | `t_a45dbb77 #5428`, attachment 993: 2/2 delivered, test job finished |
+| Integrated four-hour job | live | `t_a45dbb77 #5430`: installed hash and schedule verified |
+| First post-switch four-hour receipt and delivery | pending | `t_a352dc4c #5431`: next run scheduled, not observed |
+| Pilot handoff | done | `t_a45dbb77 #5430`, `t_ce9c42a3 #5429`: pilot still scheduled, not started |
 | Wider coverage and weekly review | pending | `t_1d03ee68` §§3, 5 and `#5341`: Reviewer checkpoint Dec 21 |
 
 Refresh the date, state and evidence from the card threads at each step.
@@ -33,8 +35,8 @@ action or deferral, owner, expected effect and recheck date (`t_1d03ee68` §5).
 - **Integrated checks** (`t_1d03ee68` §2). Reconcile opening TODO + entries −
   exits = closing TODO. Cite entries and exits once by event ID, even at zero net
   change. Show exit reasons, new intake vs re-entry and creator vs assignee.
-  Flag missing assignments and work in progress (WIP)
-  above two. Measure uninterrupted TODO time from the latest entry, not creation:
+  Flag missing assignments and work in progress (WIP) above two.
+  Measure uninterrupted TODO time from the latest entry, not creation:
   request a wait reason at 24h, owner disposition instead at 48h. Three consecutive
   rate-limited runs for one task/profile trigger an alert. Only verified completion
   clears it, even across profiles. Report each new resolution once.
@@ -52,19 +54,26 @@ action or deferral, owner, expected effect and recheck date (`t_1d03ee68` §5).
    `main`, not staging, is the integration target (`t_1d03ee68 #5415`).
 3. The human separately approved activation in PM chat at 18:17 CST on Dec 14
    (`t_a45dbb77 #5419`). Record every gate and configuration change there.
-4. Test the merged bytes with `board_monitor.py`. The operator reported 139 tests
-   run (one skipped), a manual smoke test and temporary BA job `aac871cbc474`
-   (`board_recovery_integrated_8249452.py`, every minute, two runs;
-   `t_a45dbb77 #5426`, `t_a352dc4c #5427`). Manual runs do not count.
+4. Test the merged reporter with `board_monitor.py`. The operator reported a
+   passing local suite (139 tests, one skipped) and manual smoke test, then set
+   BA job `aac871cbc474` to a one-minute interval with a two-run limit
+   (`board_recovery_integrated_8249452.py`; `t_a45dbb77 #5426`, `t_a352dc4c #5427`).
+   Manual runs do not count.
 5. Match **two consecutive unattended** UTC receipts under `handoffs/board-recovery/`
    individually to observed PM-directed posts in the BWA Team room specified on
-   `t_a45dbb77`. Record both filenames and room event references. If either match
-   is missing, keep the interim job in place.
-6. Only then switch the existing BA job to the merged entrypoint. Read back the
-   installed revision, job ID, schedule, destination and next run on `t_a45dbb77`.
+   `t_a45dbb77`. Keep the interim job if either match is missing. The operator
+   matched content after normalizing transport newlines (`#5428`):
+   `20261215T043113.541694Z.txt` → room sequence 1204;
+   `20261215T043313.539429Z.txt` → 1208.
+6. Only then switch the existing BA job. The operator replaced the script and
+   updated the prompt, retaining the PM room and 240-minute interval. Readback
+   (`t_a45dbb77 #5430`): `ce65d2f72f51` active, no-agent `board_recovery_check.py`,
+   next `2026-12-14T23:46:18.617752-06:00`. Installed SHA-256 matched the tested
+   file: `41e29d8bcf0328a487455b1764c273cb6d8c19e581511fee9b24637dbb769aed`.
 7. Once coverage is confirmed, record the handoff on both `t_a45dbb77` and
    `t_ce9c42a3`. Do not start the two-week cumulative dwell and premature intake
-   pilot. Tech Lead owns launch after activation completes; PM confirms on the tracker.
+   pilot. Tech Lead owns launch after activation; PM confirms on the tracker
+   (`t_ce9c42a3 #5372`).
 
 ## Operating limits and rollback
 
@@ -76,11 +85,12 @@ read-only snapshot and publishes UTC receipts atomically. Never advance the
 checkpoint on a failed read. Missing baseline or history means unknown, not healthy
 (`t_596a8f54 #5404`, `t_1d03ee68` §§1–2, `t_a45dbb77 #5407`).
 
-For an authorized rollback, verify the selected script's SHA-256 before restoring
-the BA job. Check the script target, 240-minute interval and next run; record
-the readback on `t_a45dbb77` (recovery points: `#5361`, `#5421`).
+For an authorized rollback, verify the selected backup's SHA-256 and restore it
+as the BA profile's `scripts/board_recovery_check.py`. Check the hash, prompt,
+target, cadence and next run. Record the readback on `t_a45dbb77` (backup
+evidence: `#5421`, `#5430`).
 
-- **Expanded interim:** `t_6f84827c` attachment 938, `608b55722d492763327e4184413e5670462856ae7a2c9ec2e171d8796f937ba3`.
+- **Expanded interim:** `board_recovery_check.py.interim.608b5572.bak`, `608b55722d492763327e4184413e5670462856ae7a2c9ec2e171d8796f937ba3`.
 - **Original four states only:** `board_recovery_check.py.bak.20261214`, `6a07b64f1180485dfc3a824fbdc4a9645ba9db5ee1959282abb07e5eef1bed71`.
 
 ## Sources
