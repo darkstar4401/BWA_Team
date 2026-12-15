@@ -6,6 +6,14 @@
 
 **Success means a user or operator can complete the agreed journey on the intended system.** A first working journey demonstrates progress. The epic stays open until every required outcome has evidence. Track production release separately from staging acceptance.
 
+## Status — pending work
+
+This is a draft. Three items remain before the model can be evaluated; none is satisfied by merging this PR.
+
+1. **Live Hermes permissions (pending).** The six `roles/datatradr-*/AGENTS.md` files are versioned templates; no profile loads them yet. "Using profile instructions" (README) states the requirement, but the fresh-session loader check, the working-directory context-file wiring, and the Tech Lead toolset change (terminal edit + test + browser verification within approved scope) are not yet applied. Repository edits alone do not install profiles or grant tools.
+2. **Orchestration fixes (pending, independent of this document).** The dominant rework is dispatch machinery re-opening human-gated cards, not handoff overhead: `t_564f4f05` blocked correctly 495 times (missing authority) and was re-promoted 494 times (493 `block_loop_detected`), one of 539 board-wide block-loops and 15,477 `respawn_guarded`. The "never use a decomposer to bypass approval" rule is a prompt; runtime enforcement that the dispatcher honors human/authority holds is a separate fix. Reviewer worker crashes (9 of 13 runs on `t_3002c1d2` ended `managed_worker_failed`) and Z.AI concurrency=1 contention are likewise runtime, not addressed by role prompts.
+3. **Pilot execution (pending).** "Epic 1 pilot" defines the journeys, modes A/B/C, the reversible default-off setting and the measurement contract, but no journey has been run or measured. Until the pilot executes and a weekly review compares modes A/B/C on elapsed time to verified functionality, human interventions, first-pass acceptance and cost, the autonomous lane remains unverified.
+
 ## Why this design
 
 | Approach | What it solves | Cost or failure mode |
