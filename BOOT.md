@@ -64,6 +64,18 @@ Only an explicit **Rebalance now** action by the owner restores the saved target
 - **Explicit action.** In the same example, if the owner rebalances at the end of day one, each position starts day two at $55. The total after day two is $115.50. Preserve results before the action. Allow a second deliberate action on the same day and apply a retried request only once.
 - **Cash drift.** Start with $80 invested and $20 cash. If the investment rises to $100, cash stays at $20 until the owner rebalances. Do not replenish the cash percentage automatically.
 
+### Rebalancing alerts
+
+Compute drift as current weight minus target weight in percentage points. Flag an overweight position when drift exceeds +3 points and an underweight position when drift falls below −3 points. Apply the same test regardless of whether the position gained or lost value. Compare before rounding for display.
+
+Use this rule in the dashboard and the after-close briefing. Show the target, current weight, direction and size of each breach. Only the owner can initiate a rebalance.
+
+| Target | Current weight | Expected review flag |
+| --- | --- | --- |
+| 20% | 23.01% | Overweight |
+| 20% | 23%, 20% or 17% | None |
+| 20% | 16.99% | Underweight, including when the return is negative |
+
 ### Display and freshness
 
 - Show available holdings and performance immediately. Load missing or stale sections asynchronously. Keep the last successful data visible with its generation time, a stale indicator when applicable, and a refresh control.
@@ -110,7 +122,7 @@ Produce one private AI summary per eligible, populated model portfolio after eac
 | Responsibility | Required behavior |
 | --- | --- |
 | Shared calculations | Compute price changes, momentum and volatility inputs once per matching data version. Record prior and current regimes, observation times and transition dates. Include the comparison universe when caching relative labels. A change in peer group alone is not evidence that an asset changed regime. |
-| Portfolio calculations | Compute each holding’s contribution to the daily return using beginning-of-period exposure, accounting for any manual rebalance. Calculate current weight, target weight and drift in percentage points, including cash. Apply explicit rules to flag holdings for review. |
+| Portfolio calculations | Compute each holding’s contribution to the daily return using beginning-of-period exposure, accounting for any manual rebalance. Calculate current weight, target weight and drift in percentage points, including cash. Use the [rebalancing alert rule](#rebalancing-alerts) to flag holdings for review. |
 | Evidence | Attach dated, asset-specific news with source links. Separate verified events from possible explanations. Distinguish missing coverage from a search that returned no relevant news. |
 | AI explanation | Prioritize the holdings that mattered most. Explain what moved the portfolio, which positions are above or below target, why a manual rebalance might merit review, and what to monitor next. Use supplied numbers and evidence. Never change allocations or initiate a rebalance. |
 | Regime watch | Distinguish a confirmed transition from a signal approaching a defined boundary. Supply the indicator, distance, direction and threshold for a watch. Without a validated rule or sufficient data, omit the warning. |
@@ -145,7 +157,7 @@ Produce one private AI summary per eligible, populated model portfolio after eac
 | A completed daily bar arrives or the provider corrects history. | Update affected daily inputs and indicators once. When needed, update dependent returns, risk and benchmark metrics from the earliest affected point. Verify against a full calculation. | No routine replay of unchanged history or recomputation of unrelated assets. |
 | A provider returns partial data. | Keep the last good values, identify stale or missing inputs, and retry only the failed inputs. | No overwriting good values with empty results or marking missing data fresh. |
 
-**Open questions.** Set import and processing budgets from measured costs. Confirm thresholds for regime watches and rebalance reviews.
+**Open questions.** Set import and processing budgets from measured costs. Confirm thresholds for regime watches.
 
 ## E02 · Subscription and Free Trial
 
