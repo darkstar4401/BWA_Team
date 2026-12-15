@@ -11,6 +11,21 @@
 - Accept valid positions from large imports within file and row safety limits. If processing reaches capacity, save valid positions, show which analytics are pending, and queue the remaining work. Do not silently truncate the portfolio to ten holdings.
 - Bound new work per account and across the service. Reuse shared data before scheduling new work. The numerical limits and any commercial holding cap remain open.
 
+### Allocation and cash
+
+Preserve the weights the owner enters. Apply the same rules in the editor, imports, API, charts and simulated returns. Reject totals over 100%. Keep a new empty portfolio empty.
+
+| Input | Expected allocation |
+| --- | --- |
+| Apple 60%, Microsoft 20% | Apple 60%, Microsoft 20%, cash 20%. Never rescale the stocks to 75% and 25%. |
+| Apple 60%, Microsoft 20%, Tesla blank | Tesla receives the remaining 20%. Cash is 0%. |
+| Apple 60%, Microsoft and Tesla blank | Microsoft and Tesla receive 20% each. Cash is 0%. |
+| Apple 60%, Microsoft 40% | Preserve both weights. Cash is 0%. |
+
+Show cash separately in the allocation breakdown and include it in the portfolio total. Blank asset weights share the remaining allocation equally. When every asset has a weight, any unallocated balance stays in cash. For a period with Apple up 10%, Microsoft flat and cash unchanged, the 60/20/20 model returns 6%, not 7.5%. A cash balance alone must trigger zero equity price or technical indicator requests.
+
+**Open decision.** Can an owner explicitly reserve a cash percentage before the system distributes the remainder among assets with blank weights?
+
 ### Display and freshness
 
 - Show available holdings and performance immediately. Load missing or stale sections asynchronously. Keep the last successful data visible with its generation time, a stale indicator when applicable, and a refresh control.
