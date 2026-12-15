@@ -18,6 +18,8 @@ Snapshot of installed profile defaults, verified 2026-12-11. “None” means th
 
 ## Orchestration
 
+See the [delivery model and tuning guide](DELIVERY_MODEL.md) for the design decision, earlier approaches and suggested weekly measures.
+
 Start a planned epic with the [PM handover](PROMPTS.md#deliver-or-resume-an-epic). Each assignment carries the profile name, BWA_Team revision and the matching instructions below. Use the target application's own repository guidance as well.
 
 | Profile instructions | Owns | Hands off |
