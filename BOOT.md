@@ -65,6 +65,27 @@ Use the last successful sign-in time (`last_login`, UTC) to decide whether a fre
 
 The dashboard records [last login](https://github.com/darkstar4401/BWA_Stock_Dashboard/blob/main/app/auth/routes.py). The [hourly job](https://github.com/darkstar4401/Newsletter_Backend/blob/main/utils/personalized_watchlist_cache_service.py) currently selects recent sync snapshots. A recent sync cannot establish that a user signed in, and an old sync alone must not disqualify a paid subscriber.
 
+### Daily AI portfolio summary
+
+Produce one private daily summary per eligible, populated model portfolio. Use the latest available prices and dated news. Apply the inactivity rules above. This is a scheduled use of the shared data. A quote change, page view or ordinary refresh alone never triggers another AI run.
+
+**Research inputs.** Reuse the live [Substack research pipeline](https://github.com/darkstar4401/Newsletter_Backend/tree/main/SubstackAgent) for the portfolio workflow. Start from held symbols, deduplicate stories, map evidence to assets and check competing explanations. Replace the article-writing step for this workflow with a private portfolio summary. Keep private allocations out of shared research and public publishing. Do not rerun the entire article workflow per user.
+
+| Responsibility | Required behavior |
+| --- | --- |
+| Shared calculations | Compute price changes, momentum and volatility inputs once per matching data version. Record prior and current regimes, observation times and transition dates. Include the comparison universe when caching relative labels. A change in peer group alone is not evidence that an asset changed regime. |
+| Portfolio calculations | Compute each holding’s contribution to the daily return using beginning-of-period exposure, accounting for any manual rebalance. Calculate current weight, target weight and drift in percentage points, including cash. Apply explicit rules to flag holdings for review. |
+| Evidence | Attach dated, asset-specific news with source links. Separate verified events from possible explanations. Distinguish missing coverage from a search that returned no relevant news. |
+| AI explanation | Prioritize the holdings that mattered most. Explain what moved the portfolio, which positions are above or below target, why a manual rebalance might merit review, and what to monitor next. Use supplied numbers and evidence. Never change allocations or initiate a rebalance. |
+| Regime watch | Distinguish a confirmed transition from a signal approaching a defined boundary. Supply the indicator, distance, direction and threshold for a watch. Without a validated rule or sufficient data, omit the warning. |
+
+**Acceptance tests**
+
+- Two portfolios hold the same asset at 24% with targets of 20% and 30%. Reuse identical asset evidence. Report 4 percentage points overweight in the first and 6 points underweight in the second. Never reuse the private conclusions across accounts.
+- If a position starts at 20% and rises 5% with no intervening rebalance, attribute +1 percentage point of portfolio return to it. Do not claim a headline caused the move solely because it appeared that day.
+- An indicator approaching a boundary produces a watch only. A confirmed crossing reports the prior and new regimes. Repeated daily runs for the same observation must not present an old transition as new.
+- Combine simultaneous requests for the same portfolio and reporting date. Reuse shared calculations, evaluate that day’s evidence and save one dated summary. Retrying a completed run or refreshing the dashboard adds zero AI calls. If generation fails, retain the last successful summary with its date and keep the calculated metrics available.
+
 ### Acceptance criteria for recalculation
 
 **For each trigger, define what recalculates and what must remain idle.** Tests must assert both the result and the number of calls to each affected service, including zero calls where work is prohibited. Count background jobs as well as immediate calls.
@@ -80,7 +101,7 @@ The dashboard records [last login](https://github.com/darkstar4401/BWA_Stock_Das
 | A completed daily bar arrives or the provider corrects history. | Update affected daily inputs and indicators once. When needed, update dependent returns, risk and benchmark metrics from the earliest affected point. Verify against a full calculation. | No routine replay of unchanged history or recomputation of unrelated assets. |
 | A provider returns partial data. | Keep the last good values, identify stale or missing inputs, and retry only the failed inputs. | No overwriting good values with empty results or marking missing data fresh. |
 
-**Open questions.** Set import and processing budgets from measured costs. Define handling for unsupported instruments and material changes that warrant a new AI summary.
+**Open questions.** Set import and processing budgets from measured costs. Define handling for unsupported instruments. Confirm the daily summary cutoff and non-trading-day policy, the comparison universe for relative momentum, and the thresholds for regime watches and rebalance reviews.
 
 ## E02 · Subscription and Free Trial
 
