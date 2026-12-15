@@ -6,10 +6,12 @@
 
 ### Portfolio access and imports
 
-- Guests see demo data only. A new free account starts with one empty portfolio. Paid accounts can have multiple portfolios.
+- Guests see demo data only. For the MVP, portfolio count is the only feature difference between plans. Free users start with one empty portfolio and can manage one. Paid users can create and manage multiple portfolios.
+- Every eligible portfolio has the same supported assets, imports, allocation tools, manual rebalancing, alerts, refresh controls, analytics and after-close AI briefing. The [inactivity rule](#background-analytics-and-inactivity) governs background processing separately.
+- **Acceptance test.** Import the same 12 supported holdings into one portfolio on each plan, within shared safety limits. Verify all 12 are retained and both active accounts have the same controls, calculated results for identical inputs and briefing eligibility. Attempt to create a second portfolio. Only the paid account can do so. The free account keeps its first portfolio intact.
 - Owners can add, edit, import, and remove their own positions. Enforce ownership on the server. See E03 for temporary support access.
 - Accept valid positions from large imports within file and row safety limits. If processing reaches capacity, save valid positions, show which analytics are pending, and queue the remaining work. Do not silently truncate the portfolio to ten holdings.
-- Bound new work per account and across the service. Reuse shared data before scheduling new work. The numerical limits and any commercial holding cap remain open.
+- Bound new work per account and across the service. Reuse shared data before scheduling new work. Apply the same technical safeguards to both plans. There is no plan-based holding cap in the MVP.
 
 ### Unsupported assets and partial imports
 
@@ -174,7 +176,7 @@ Produce one private AI summary per eligible, populated model portfolio after eac
 
 ## E02 · Subscription and Free Trial
 
-**To refine.** A user starts a trial, subscribes, receives premium access, and can manage or change plans. Define trial eligibility, expiry, cancellation and downgrade behavior, including how existing portfolios remain accessible when the account returns to the free tier.
+**To refine.** A user starts a trial, subscribes and can manage or change plans. Paid access allows multiple portfolios. Keep the same per-portfolio features defined in E01. Define trial eligibility, expiry, cancellation and downgrade behavior, including how existing portfolios remain accessible when the account returns to the free tier.
 
 ## E03 · Admin Journeys
 
