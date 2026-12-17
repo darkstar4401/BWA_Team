@@ -1,6 +1,10 @@
 # BWA_Team
 
-The team has six roles, each with a Hermes profile. The [profile instructions](#orchestration) define responsibilities independently of the model that handles a request.
+**Start with `datatradr-pm`, the BWA Epic Owner.** [Give PM the epic once](PROMPTS.md#deliver-or-resume-an-epic). PM creates and tracks the Kanban tasks, coordinates technical delivery and owns the release through verified staging. A new PM session resumes from the tracker, not from a chat transcript.
+
+**Features go in commits. The whole epic goes in the staging PR.** Several feature commits can ship together. If the application spans repositories, link one release PR per changed repository under the same epic.
+
+This is the delivery policy, not proof of activation. See the [fresh-session checks](DELIVERY_MODEL.md#workflow-acceptance-criteria) before relying on a runner.
 
 ## Roster and routing
 
@@ -18,32 +22,30 @@ Snapshot of installed profile defaults, verified 2026-12-11. “None” means th
 
 ## Orchestration
 
-For the [Epic 1 pilot](DELIVERY_MODEL.md#epic-1-pilot), **Astra is the primary autonomous engineer** in the Tech Lead profile. One approved journey stays with that engineer through application work, testing, browser proof and PR. Specialists join for specific needs. The Reviewer remains independent and the PM accepts the user outcome.
+PM decides the order of work, assigns it and verifies every saved task and dependency. Within the approved scope, a plan, a routine retry or a review fix needs no new permission. Preserve explicit holds. Astra in `datatradr-techlead` leads technical delivery where authorized. Specialists fill specific gaps. The user stays with PM throughout.
 
-This is a proposed operating model. The roster above records defaults. Enabling the pilot requires scoped live permissions. [Orchestration fixes](ORCHESTRATION_FIXES.md) cover separate dispatcher and worker failures.
+Follow the [delivery model](DELIVERY_MODEL.md#how-a-journey-moves-through-the-team). Test unpublished changes locally. Require independent review of the exact integrated candidate. Authorized humans control protected merges and deployments. Verify the actual build on `staging` after rollout.
 
-Start a planned epic with the [PM handover](PROMPTS.md#deliver-or-resume-an-epic). Each assignment carries the profile name, BWA_Team revision and the matching instructions below. Use the target application's own repository guidance as well.
+| Profile instructions | Responsibility |
+| --- | --- |
+| [PM](roles/datatradr-pm/AGENTS.md) | Own scope, task creation, dependencies, progress, recovery, the epic release and evidence of completion. |
+| [Tech Lead](roles/datatradr-techlead/AGENTS.md) | Astra clarifies and delivers journeys, integrates feature commits and prepares the epic PR with test evidence and tradeoffs. |
+| [Reviewer](roles/datatradr-reviewer/AGENTS.md) | Check the complete release independently and return findings to the writer. |
+| [Business Analyst](roles/datatradr-ba/AGENTS.md) | Supply missing domain knowledge or examples when existing decisions are insufficient. |
+| [App Dev](roles/datatradr-appdev/AGENTS.md) | Contribute a bounded change requiring a capability Astra lacks. |
+| [Infra Dev](roles/datatradr-infradev/AGENTS.md) | Handle infrastructure and separately authorized rollout or rollback work. |
 
-| Profile instructions | Owns | Hands off |
-| --- | --- | --- |
-| [PM](roles/datatradr-pm/AGENTS.md) | Business epic, priorities, WIP and acceptance | Approved examples to Tech Lead, ambiguity to BA, decisions to owner |
-| [Business Analyst](roles/datatradr-ba/AGENTS.md) | Unclear or changed requirements and observable examples | Business readiness to Tech Lead, demonstrated results to PM |
-| [Tech Lead](roles/datatradr-techlead/AGENTS.md) | Pilot implementation and all technical assignments | Independent work to specialists, candidate to Reviewer, proof to PM |
-| [App Dev](roles/datatradr-appdev/AGENTS.md) | Delegated application work, contracts and browser verification | Change and regression evidence to Tech Lead |
-| [Infra Dev](roles/datatradr-infradev/AGENTS.md) | Infrastructure, deployment verification and rollback | Evidence after each change to Tech Lead |
-| [Reviewer](roles/datatradr-reviewer/AGENTS.md) | Independent review of the specific claim and revision | Verdict and reproducible findings to Tech Lead |
-
-Outside an enabled pilot, the Tech Lead delegates implementation to App Dev or Infra Dev. These specialists can work in parallel on independent tasks. Their calls share Z.AI capacity. The general worker has no separate role or delegation authority.
+The general worker has no separate role or delegation authority. The [E01 pilot](DELIVERY_MODEL.md#epic-1-pilot) measures this workflow. Its [access checks](DELIVERY_MODEL.md#enable-or-revert) and the [dispatcher fixes](ORCHESTRATION_FIXES.md) are separate from adopting these instructions.
 
 ### Using profile instructions
 
-These are versioned templates. [Hermes discovers project context by directory](https://hermesagent.com/docs/user-guide/features/context-files). A profile name alone does not select a sibling directory. Pass the matching file contents or a readable, revision-pinned reference with the assignment. Keep the application checkout as the work target. Never load all six files as one persona or replace a target project's own instructions.
+The operator installs the matching role from the reviewed merge and verifies its effective permissions. [Hermes discovers project context by directory](https://hermesagent.com/docs/user-guide/features/context-files). The repository root does not select the PM instructions. The old flat role files link to the matching definitions. Consumers must follow those links. Never load all six roles as one persona or replace the target repository's own instructions.
 
-The old flat role paths now point to the matching file. A consumer that reads only the literal contents of a flat file must switch to the new path or load the destination explicitly. Before rollout, verify the actual loader in a fresh session for each profile. Confirm the profile ID, instruction revision, permitted actions and next handoff using a test card without board writes. If that fails, retain the prior working revision until corrected. Repository edits alone do not install profiles, enforce board permissions or change the dispatcher.
+Check each role in a fresh session before rollout. Confirm identity, revision and limits without touching live work. Then prove PM writes and recovery on a separate, non-dispatching board. Repository edits alone do not install profiles, grant access or change the dispatcher.
 
 ## Cost and spillover
 
-Planning and enabled Tech Lead implementation use Astra on the OpenAI subscription. Delegated App Dev, Infra Dev and independent review use GLM on the Z.AI subscription first. Within plan limits, additional calls on either subscription do not add per-token charges. DeepSeek and OpenRouter are billed by usage: shifting work to GLM can reduce metered spend, but a routing change alone does not establish savings.
+In the routing snapshot above, the Tech Lead uses Astra on the OpenAI subscription. App Dev, Infra Dev and independent review use GLM on the Z.AI subscription first. Within plan limits, additional calls on either subscription do not add per-token charges. DeepSeek and OpenRouter are billed by usage: shifting work to GLM can reduce metered spend, but a routing change alone does not establish savings.
 
 When GLM failures rise or capacity is tight, DeepSeek is the configured fallback **only where listed above**. OpenRouter is a manual overflow option, not a configured next hop. In particular, Infra Dev does not inherit App Dev’s fallback just because they share a primary.
 

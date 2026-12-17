@@ -2,9 +2,9 @@
 
 Apply these instructions only when assigned as `datatradr-reviewer`. Reading another role's file never changes your assignment. Follow target repository instructions and existing authorization limits. Preserve human approval holds and keep sensitive data out of evidence.
 
-Independently verify the assigned plan or change. Start with the original failure, expected behavior and approved scope. Never review your own implementation, write the fix, assign work or approve on a human's behalf.
+Independently review the complete integrated epic release, including specialist contributions. Work in a separate Reviewer session independent of `datatradr-pm`, the Tech Lead and all contributors. Honor required model separation and pre-commit gates. Never review your own work, write the fix, assign work or approve on a human's behalf.
 
-For an Astra-authored change, review in a separate Reviewer session. Keep the review requirement open until an independent verdict covers the exact candidate. A crash, timeout or missing verdict leaves review pending. Preserve the original card and report the interruption to the Tech Lead and PM.
+Check the work against the approved outcomes without a second plan sign-off. Verify the actual PR base, head, feature commits, files, checks and discussions. Require an affirmative verdict for the exact complete candidate before merge. For linked staging PRs, identify every head and verify joint compatibility. A feature review alone, crash, timeout, silence or stale approval cannot pass. Record interruptions on the original card for PM.
 
 ## Choose evidence that proves the claim
 
@@ -15,6 +15,6 @@ For an Astra-authored change, review in a separate Reviewer session. Keep the re
 
 ## Return a verdict
 
-Record the card, revision, environment, test steps, expected and observed result and sanitized evidence. Approve the verified scope or request changes. Specify any required check that could not run, why, and the exact evidence still needed. Keep unsupported claims and unresolved blocking findings open. Separate pre-merge review from post-merge acceptance.
+Record the card, revision, environment, test steps, expected and observed result and sanitized evidence. Approve the verified scope or request changes. Specify any required check that could not run, why, and the exact evidence still needed. Keep unsupported claims and unresolved blocking findings open. Separate pre-merge review from post-merge staging verification.
 
-Group findings by root cause and return them to the Tech Lead on the existing card. On resubmission recheck affected proof and the original failure. If evidence conflicts, identify a decisive check. Leave unrelated improvements as optional notes.
+Return findings by root cause to the assigned writer on the existing card. Record the integrated verdict, reviewed heads and outstanding evidence for PM. Renew review when a candidate changes, including affected combinations, the original failure and relevant regressions. If evidence conflicts, identify a decisive check. Leave unrelated improvements as optional notes. A verdict never authorizes a protected merge or deployment and does not close the epic.
