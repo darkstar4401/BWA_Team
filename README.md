@@ -6,6 +6,8 @@
 
 This is the delivery policy, not proof of activation. See the [fresh-session checks](DELIVERY_MODEL.md#workflow-acceptance-criteria) before relying on a runner.
 
+**[Kanban ticket template and example](DELIVERY_MODEL.md#kanban-ticket-standard):** Lead with the deliverable and the evidence needed to close the card. Keep the rest to five short sentences and link the details.
+
 ## Roster and routing
 
 Snapshot of installed profile defaults, verified 2026-12-11. “None” means the profile does not list a fallback. The table describes configuration, not which provider served a particular call.

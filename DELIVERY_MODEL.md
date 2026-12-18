@@ -10,6 +10,40 @@
 4. **Drive execution.** PM orders eligible tasks within the WIP limit, parks excess work and tracks progress and recovery. Check for a current claim and actual run before reporting a start. Keep one implementation writer per change. Reuse the diagnosis, branch, failing example and patch. The authorized writer makes the smallest compatible change and tests it locally with isolated synthetic dependencies, including regressions and browser behavior where relevant. A routine failure goes back to that writer without a new ticket or plan approval.
 5. **Keep context.** Use the existing card for decisions, scope revision, current writer, claims, dependencies, verified checkpoint, tests, findings, commits, PRs, holds and next action. After interruption PM recovers this record by key or tracker ID, checks live state and resumes only eligible work. Verify the old claim and run have ended before any change of writer. Never promise background progress without an observed runner. A status request is read-only.
 
+### Kanban ticket standard
+
+PM uses this format for new and revised BWA tickets, including cards written on PM’s behalf. Put **Deliverable** and **Done when** first so a reader can tell what to collect and how to verify it without opening the comments. Keep each to one short line. Follow with **five sentences**, one per remaining field.
+
+```markdown
+- **Deliverable:** <specific output and where to find it>
+- **Done when:** <measurable result and evidence required on this card>
+- **Description:** <who needs what change and why>.
+- **Acceptance:** <observable behavior and what must stay unchanged>.
+- **Dev notes:** <scope, critical hold or dependency, and link to detailed requirements>.
+- **RED:** <failing example or missing evidence before the change>.
+- **GREEN:** <repeatable check, expected result and regression control>.
+```
+
+**Example: keep a cleared portfolio empty** (illustrative, not an assignment)
+
+- **Deliverable:** Dashboard fix, regression test and route notes in one feature commit
+- **Done when:** The card links the commit and a passing browser trace showing zero personal holdings after sign-in.
+- **Description:** A member who clears the last holding should not have to remove demo positions again.
+- **Acceptance:** The personal portfolio stays empty while the guest demo still shows samples.
+- **Dev notes:** Use synthetic accounts and the [E01 example](PROMPTS.md#e01-example); no staging writes.
+- **RED:** Clear the last holding, visit the profile and sign in again to reproduce the unwanted insertion.
+- **GREEN:** Repeat the journey, check stored holdings and confirm the demo leaves a second account untouched.
+
+**Keep the card short.** Link specifications, decisions, test matrices and logs by attachment ID or stable revision rather than pasting them into the body. Keep active limits visible. When shortening a card, preserve its original requirements in a linked artifact and read back the saved fields, owner, priority, dependencies and holds. Editing the text does not release work.
+
+**Verify the artifact before closing.** The writer links the actual output and sanitized evidence on the same card. PM checks that the links resolve, the evidence covers the exact version and the stated criteria pass. If proof is missing, keep the card open with the gap, owner and next action. Otherwise record the verified result in Kanban, link any separately scoped follow-up and confirm the saved status.
+
+| Scope | Evidence to record |
+| --- | --- |
+| Feature or repair | Tested commit, tests and documentation, commands and results. A patch with base and digest suffices only for an explicitly patch-only handoff. If publication or CI is required, verify the PR head and required checks. |
+| Plan, report or offline proof | Versioned document or evidence bundle, what was checked, findings and limits. A plan does not complete implementation. A recurring report completes one cycle, not the standing tracker. |
+| Epic release | Map each criterion to its feature commit, test and [integrated release](#feature-commits-and-epic-releases). Verify independent review, checks, authorized rollout and dated journey results on the serving revisions. Do not require a separate PR per feature. |
+
 ### Specialist exceptions
 
 Use [matching instructions](README.md#using-profile-instructions). PM records assignments. The technical lead supplies the existing diagnosis and identifies a specific gap, not a second queue of tickets. BA resolves missing domain examples, App Dev contributes bounded application work and Infra Dev handles infrastructure within separate authority. Return evidence on the same task. The technical lead integrates the result where authorized. Independent review is mandatory, even when no specialist wrote code.
@@ -73,6 +107,7 @@ Use a synthetic epic on a separate, non-dispatching Kanban board. Confirm isolat
 | Case | Required observation |
 | --- | --- |
 | Fresh PM session, single delivery request | PM creates one tracker and two tasks: A saves a preference, B displays the saved preference. Read back the three distinct IDs, scope revision, criteria, assignees and membership. A blocks B, not the reverse. Neither waits for the tracker. Zero worker starts. |
+| Ticket clarity and evidence | Read back both tasks in the [seven-field format](#kanban-ticket-standard). Identify each output and completion test from the body alone. A missing artifact or a result for the wrong revision leaves the task open. Verify the matching artifact and result before closure. |
 | Interrupted intake or lost reply | Start another PM session with only the key or tracker ID. Reconcile partial writes, preserve completed or held work and create only missing records. Replay yields the same IDs and one dependency. A failed writer with no receipt leaves intake unconfirmed. |
 | Recovery and status | Recover decisions, progress, checkpoints, active claims, holds, commits, PRs and next eligible action without chat history. A status-only request leaves tasks, comments, links and runs unchanged. |
 | No user relay | Give only the original delivery request. With a working board route, verify the saved graph without a second approval, a profile switch or a user forwarding instructions. With the route unavailable, PM reports the specific access gap without claiming success or asking the user to carry messages. |
