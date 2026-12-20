@@ -1,6 +1,6 @@
 # BWA_Team
 
-**One autonomous agent per application repository.** Assign an approved epic to the affected repository agents using the [shared epic prompt](PROMPTS.md#deliver-or-resume-an-epic). Each owns its repository's contribution from scope discovery through verified staging, including work discovered during implementation. Repository agents replace the former PM, BA, Tech Lead, App Dev, Infra Dev and Reviewer profiles; they do not sit above or beside that role chain.
+**One autonomous agent per application repository.** Assign a separate epic to each participating repository agent using the [repository epic prompt](PROMPTS.md#deliver-or-resume-an-epic). Each owns its repository's contribution from scope discovery through verified staging, including work discovered during implementation. Repository agents replace the former PM, BA, Tech Lead, App Dev, Infra Dev and Reviewer profiles; they do not sit above or beside that role chain.
 
 ## Roster
 
@@ -15,7 +15,7 @@ All profiles use [the same Repository Agent instructions](roles/REPOSITORY_AGENT
 
 The approved product outcomes are in [BOOT.md](BOOT.md); use the approved pinned revision of the epic, not an assumed new scope. Each agent independently plans, creates and executes the necessary stories and subtasks, fixes defects, tests, documents, prepares its release and verifies outcomes. No internal handovers, mandatory specialist assignments, routine approvals or separate status stream.
 
-Use one shared epic tracker and the existing project records. A cross-repository dependency is a specific interface or result, not a transfer of ownership. The agents coordinate compatible contracts and releases directly; there is no central PM. [Features go in commits; the epic goes in integrated staging PRs](DELIVERY_MODEL.md#feature-commits-and-epic-releases), one per changed application repository. Required independent review is a verification capability, not a permanent role or a handover. Preserve explicit protected release decisions and evidence requirements.
+Use `User Journey #X - Dashboard` and `User Journey #X - Backend` for the respective epics. Only the [scheduled completion story](HYBRID_AGENT_KANBAN_WORKFLOW.md#scheduled-completion-story) titled `User Journey #X` represents full delivery. A cross-repository dependency is a specific interface or result, not a transfer of ownership. The agents coordinate compatible contracts and releases directly; there is no central PM. [Features go in commits; the epic goes in integrated staging PRs](DELIVERY_MODEL.md#feature-commits-and-epic-releases), one per changed application repository. Required independent review is a verification capability, not a permanent role or a handover. Preserve explicit protected release decisions and evidence requirements.
 
 See the [canonical Kanban workflow](HYBRID_AGENT_KANBAN_WORKFLOW.md), [delivery model](DELIVERY_MODEL.md), [E01 pilot](DELIVERY_MODEL.md#epic-1-pilot), and [orchestration reliability findings](ORCHESTRATION_FIXES.md). The latter and legacy board-recovery/routing artifacts are retained for continuity; they do not define the active roster.
 

@@ -6,9 +6,9 @@
 
 1. **Establish scope.** Resolve the approved product revision, actors, examples, invariants, exclusions, priority and target. Respect the repository boundary. Include all newly discovered work necessary to deliver the approved outcome; record separate product outcomes outside the epic. Reconcile existing cards, branches, commits, PRs and evidence before creating new work.
 2. **Plan and execute directly.** The repository agent creates the missing stories and subtasks, sequences them, investigates, implements, tests and fixes within its repository. A delivery assignment authorizes ordinary in-scope work. No required BA analysis, Tech Lead plan, App Dev assignment, Infra Dev handoff, or user reapproval. Do not manufacture work if a criterion already passes: prove it and move on.
-3. **Use one tracker.** Search all states by epic key and behavior. Reuse the shared tracker and cards, with each implementation task owned by its repository agent. Record the deliverable, observable acceptance evidence, repository, prerequisite and next action; create only missing work. Link actual prerequisite to dependent, not the open tracker to its own tasks. Verify saved IDs, scope and dependency direction. If a write fails, reconcile partial results before retrying; report missing authority or unconfirmed writes honestly.
-4. **Coordinate dependencies, never hand off ownership.** If a criterion needs work in another repository, record the exact API/data contract, expected behavior, counterpart ownership, compatible revisions and joint test on the epic. Continue unaffected work. Each agent implements and verifies its own side; neither becomes an epic manager or transfers its implementation responsibility. Keep one active writer for each change and reconcile existing claims and runs before continuation.
-5. **Recover forward.** Use the existing tracker, source revision, scope, decisions, claims, checkpoint, tests, commits and PRs; update the same records. Retry routine failures, correct review findings, and retest without asking permission again. Verify actual work and runner state before reporting progress. Status-only requests are read-only.
+3. **Use one epic per participating repository.** Search all states by journey ID, repository and behavior. Reuse the corresponding suffixed epic and cards, with each implementation task owned by its repository agent. Record the deliverable, observable acceptance evidence, repository, prerequisite and next action; create only missing work. Link actual prerequisite to dependent, not the open epic to its own tasks. Keep intake non-dispatching until readback confirms IDs, owner, scope, dependency direction, holds and eligibility. If a write fails, reconcile partial results before retrying; report missing authority or unconfirmed writes honestly.
+4. **Coordinate dependencies, never hand off ownership.** If a criterion needs work in another repository, record the exact API/data contract, expected behavior, counterpart ownership, compatible revisions and joint test on your epic and link the counterpart epic. Continue unaffected work. Each agent implements and verifies its own side; neither becomes an epic manager or transfers its implementation responsibility. Keep one active writer for each change and reconcile existing claims and runs before continuation.
+5. **Recover forward.** Use the repository epic, source revision, scope, decisions, claims, checkpoint, tests, commits and PRs; update the same records. Retry routine failures, correct review findings, and retest without asking permission again. Verify actual work and runner state before reporting progress. Status-only requests are read-only.
 
 ### Kanban ticket standard
 
@@ -42,7 +42,8 @@ Before closing, the owning agent links the output and sanitized proof on the car
 | --- | --- |
 | Feature or repair | Tested commit, tests, docs, commands and results. For explicit patch-only work, include patch, base and digest. Verify PR head and checks when required. |
 | Plan, report or offline proof | Versioned artifact, checks, findings and limits. A plan closes only planning. A recurring report closes one cycle only. |
-| Epic release | Map each criterion to its commit, test and [integrated release](#feature-commits-and-epic-releases). Verify required independent review and checks, authorized rollout and dated journey results on the actual serving revisions. |
+| Repository epic release | Map each criterion to its commit, test and [integrated release](#feature-commits-and-epic-releases). Verify required independent review and checks, authorized rollout and dated journey results on the actual serving revisions. |
+| Scheduled completion story | Link all required closed repository epics, their results and revision-matched full journey proof. Follow the [completion rules](HYBRID_AGENT_KANBAN_WORKFLOW.md#scheduled-completion-story). |
 
 ### Decisions and holds
 
@@ -50,13 +51,13 @@ Agents settle implementation tradeoffs, sequencing, retries and discovered in-sc
 
 ## Feature commits and epic releases
 
-The published PR is the release source of truth, with the shared tracker mapping each criterion to a task and proof.
+Each published PR is the source of truth for its repository release. Map each criterion to a task and proof on that repository's epic. Use the [record names](HYBRID_AGENT_KANBAN_WORKFLOW.md#records-for-one-journey) to distinguish epics from the completion story.
 
 - Reproduce a defect with a failing check or establish a passing baseline, implement the smallest compatible change, and run focused and affected regressions. Include negative cases, state persistence, access and error behavior, browser journeys when relevant, and documentation/memory-bank updates. Keep meaningful feature commits; test unpublished changes locally.
-- Prepare one coordinated whole-epic integrated staging PR per changed application repository; link all PRs, compatible heads, rollout order, joint tests, risks, unresolved checks and rollback. Do not silently close or retarget older PRs. BWA Team policy changes use the Team repository's own integration branch.
+- Prepare one coordinated integrated staging PR per changed application repository; link all PRs, compatible heads, rollout order, joint tests, risks, unresolved checks and rollback. Do not silently close or retarget older PRs. BWA Team policy changes use the Team repository's own integration branch.
 - For E01 and any repository or epic requiring independent review, obtain an affirmative independent verdict on the exact integrated candidate and affected combination. Review is a verification capability, not a standing role or transfer of ownership. The repository agent fixes findings, repeats affected tests and renews review as needed; no contributor approves their own work.
 - Respect protected human merge and deployment decisions where required. Record merge and rollout separately. Verify the actual serving revisions using authorized isolated test data, not just a successful build or page load. Test the complete applicable journey on the intended staging build.
-- Mark a repository's outcomes complete only with revision-matched proof. A participating repository owner may reconcile the shared tracker when every required outcome across all repositories is proven, the necessary reviews/checks are current and no applicable hold remains. Close once and read back; partial delivery never closes the entire epic. Production remains separate.
+- Each agent closes its own epic once its assigned criteria, release proof, required checks and reviews are current and applicable holds are clear. Confirm the saved state. Only the future scheduled task records full journey completion on the unsuffixed story. Production remains separate.
 
 ## Runtime scope
 
@@ -76,7 +77,7 @@ The new model replaces the previous roles instead of adding another layer. It is
 
 ## Epic 1 pilot
 
-[E01](BOOT.md#e01--user-journeys) remains the product source; preserve its approved pinned revision and tracker. The following illustrates how repo ownership works, not a new assignment or a replacement for seven workstreams.
+[E01](BOOT.md#e01--user-journeys) remains the product source; preserve its approved pinned revision and prior evidence. The following illustrates how repo ownership works, not a new assignment or a replacement for seven workstreams.
 
 | Journey | Repository ownership and joint proof |
 | --- | --- |
@@ -89,7 +90,7 @@ Reconcile work already completed for E01 and retain current valid evidence. Unfi
 
 ### Enable or revert
 
-Operator-managed after the reviewed merge. Capture prior setup and approved repo roster; load each new profile with both its shared and repository-specific instructions, confirm identity, permissions and target repository in fresh sessions. Map existing active tasks to their appropriate repository owners without losing IDs, holds, evidence or checkpoints; reconcile active claims before changing ownership. Cross-repo cards may retain their scope as shared records with concrete repo-owned tasks. Remove legacy dispatch/routing references, including previously installed board-recovery jobs and role-based watchers, before relying on the new profiles. Legacy read-only scripts and historical runbooks in handoffs/ are retained unchanged for continuity, not new role definitions.
+Operator-managed after the reviewed merge. Capture prior setup and approved repo roster; load each new profile with both its shared and repository-specific instructions, confirm identity, permissions and target repository in fresh sessions. Map existing active tasks to their appropriate repository owners without losing IDs, holds, evidence or checkpoints; reconcile active claims before changing ownership. Preserve prior cross-repository records as history and link their evidence to the appropriate repository epics. Reconcile existing IDs before creating any replacement record. Remove legacy dispatch/routing references, including previously installed board-recovery jobs and role-based watchers, before relying on the new profiles. Legacy read-only scripts and historical runbooks in handoffs/ are retained unchanged for continuity, not new role definitions.
 
 These are acceptance considerations for operator deployment, not changes made by this PR. Preserve unrelated jobs and settings; rollback restores verified configuration without rewriting evidence.
 
@@ -100,17 +101,18 @@ Use an isolated non-dispatching board and synthetic epic. These are expected res
 | Case | Required observation |
 | --- | --- |
 | Single-repo delivery | One repository agent plans, creates missing tasks, writes and tests its own code, records meaningful commits, opens one integrated PR and verifies the serving result; zero mandatory functional role handovers. |
-| Resume or lost write response | Recover from key or tracker, reconcile partial writes, preserve existing evidence and claims; no duplicated task, dependency, implementation or approval. |
+| Resume or lost write response | Recover from journey ID plus repository or repository epic ID, reconcile partial writes, preserve existing evidence and claims; no duplicated task, dependency, implementation or approval. |
 | Newly discovered task | Necessary in-repo work is created and executed without owner approval; separate product outcome is recorded separately. |
-| Cross-repo dependency | Each repo agent owns its change, documents exact contract/expected result on one tracker and continues unaffected work. One linked PR per changed repository; keep criterion open for wrong serving revision or incompatible pair. |
+| Cross-repo dependency | Each repo agent owns its change, documents exact contract/expected result on its own epic and links the counterpart epic, then continues unaffected work. One linked PR per changed repository; keep criterion open for wrong serving revision or incompatible pair. |
 | Ordinary failure/review finding | Same repo owner investigates and fixes, reruns affected checks; no reassignment or second plan. Review remains independent where required. |
 | Existing holds and missing access | Affected action stays pending; other eligible work proceeds. Confirm no duplicate claims or launch through retry or decomposition. |
-| Status and complete evidence | Read-only status does not mutate work. Close the shared epic once all criteria, required review and observed correct serving revisions are proven; missing proof keeps it open. |
+| Status and complete evidence | Status requests are read-only. Each agent closes only its proven epic. A missing required epic, stale build or absent joint proof keeps the completion story open. |
+| Scheduled reconciliation | With both required epics closed and joint proof current, close one unsuffixed story. Repeat without duplication. Reopen the same story if an epic reopens or evidence becomes invalid. |
 | Legacy role retirement | Fresh sessions load only applicable repo-agent instructions; no active dispatch target or required handoff names a retired profile. |
 
 ### Measure the pilot
 
-Use historic run history and the existing tracker/brief, not a new reporting stream. Compare matched journeys from the role-chain and repository-owned models using the same starting revision, scope and acceptance standard. Keep replay evidence separate from real deliveries. Record actual provider/model, instruction revision, assignment and first action times, blocked intervals and causes, review verdict, merge/rollout, verified demonstration, human interventions, retries, token/cost evidence if available and seven-day reopens. Keep the original start through retries and include unfinished work and unknown data.
+Use historic run history and the repository epics, completion story and existing brief, not a new reporting stream. Compare matched journeys from the role-chain and repository-owned models using the same starting revision, scope and acceptance standard. Keep replay evidence separate from real deliveries. Record actual provider/model, instruction revision, assignment and first action times, blocked intervals and causes, review verdict, merge/rollout, verified demonstration, human interventions, retries, token/cost evidence if available and seven-day reopens. Keep the original start through retries and include unfinished work and unknown data.
 
 The pilot succeeds if comparable verified delivery improves without more human intervention, weakened verification, duplicate work or regressions. One success or a lower message count does not establish improvement.
 
