@@ -22,13 +22,18 @@ Create an epic only for a participating repository. Derive the expected reposito
 
 ## Work on the same card
 
+Apply [acceptance-driven TDD](DELIVERY_MODEL.md#acceptance-driven-tdd) on the feature card. RED and GREEN record evidence. Neither field requires a new test or separate task.
+
 | Situation | Repository agent action |
 | --- | --- |
-| Behavior already passes | Record the baseline, revision and repeatable check. Verify the remaining criteria before closing. |
-| A check fails | Capture the failing case, make the smallest compatible fix and rerun focused and affected regression tests. Record commands, results and remaining gaps. |
+| Behavior already passes | If there was no prior failure, mark RED as N/A. Link the passing check and revision under GREEN. Move to the next criterion. |
+| Feature is missing or a defect is observed | Reuse the failing check or establish one minimal failing example. Start implementation immediately. |
+| Required behavior fails a check | Fix the implementation and rerun that check. Refactor only for correctness, compatibility or maintainability. |
+| Only optional test coverage is missing | Create no task. Defer speculative cases unless explicitly required or justified by material risk. |
+| Required behavior passes after a fix | Run affected regressions and mandatory checks, verify the applicable journey and record the results. Stop adding tests, commit and advance the card. |
 | Another repository is needed | Record both owners, the contract, compatible revisions and a joint test on your epic and link the counterpart epic. Each agent implements its side and continues independent work. |
 | Access, scope or a protected action blocks progress | Record the exact decision or permission needed, affected work and next action. Preserve holds and continue eligible work. |
-| Evidence is missing, stale or inaccessible | Keep the affected item open. Record the gap, owner and next action, then replace or reverify the proof. |
+| Evidence is missing, stale or inaccessible | Keep the criterion open, record the gap and reverify with an existing check where possible. Treat a confirmed behavior failure as RED. |
 
 ## Close only the scope proven
 

@@ -10,6 +10,17 @@
 4. **Coordinate dependencies, never hand off ownership.** If a criterion needs work in another repository, record the exact API/data contract, expected behavior, counterpart ownership, compatible revisions and joint test on your epic and link the counterpart epic. Continue unaffected work. Each agent implements and verifies its own side; neither becomes an epic manager or transfers its implementation responsibility. Keep one active writer for each change and reconcile existing claims and runs before continuation.
 5. **Recover forward.** Use the repository epic, source revision, scope, decisions, claims, checkpoint, tests, commits and PRs; update the same records. Retry routine failures, correct review findings, and retest without asking permission again. Verify actual work and runner state before reporting progress. Status-only requests are read-only.
 
+### Acceptance-driven TDD
+
+Work on one required behavior at a time. Reuse revision-matched evidence when it proves the criterion. If proof is missing, run the smallest relevant existing check first. A passing result advances the card without a new test or code change.
+
+1. **RED.** For a missing feature or observed defect, reuse the failing acceptance check or reproduce the gap with one minimal example. Confirm it fails for the expected reason. An unavailable environment or missing artifact does not establish a product defect.
+2. **GREEN.** Once the gap is established, implement the smallest compatible change immediately. Rerun the same check. If it still fails, correct the implementation before broadening tests.
+3. **Refactor only as needed** for correctness, compatibility or maintainability. Repeat affected checks after changes.
+4. **Deliver.** Run affected regressions and mandatory checks, verify the applicable journey and record results. Stop expanding tests once acceptance and required checks pass. Commit the change and advance to the next unmet criterion or release step.
+
+Defer hypothetical cases unless an explicit requirement or a concrete material risk warrants a focused check. Reuse existing tests before adding one. Do not create work for coverage alone, duplicate tests, build speculative suites or introduce test infrastructure without a demonstrated need. Preserve all required security, financial correctness, data integrity and repository checks, including approved E01 assertions about service calls and work that must stay idle.
+
 ### Kanban ticket standard
 
 The repository agent uses these seven fields on new or revised cards. Keep the first two to one line each and the rest to one sentence each.
@@ -20,19 +31,19 @@ The repository agent uses these seven fields on new or revised cards. Keep the f
 - **Description:** <who needs the change and why>.
 - **Acceptance:** <observable behavior and what must stay unchanged>.
 - **Dev notes:** <repository, scope, prerequisites, holds, next action and spec link>.
-- **RED:** <failure, missing proof or verified passing baseline>.
-- **GREEN:** <repeatable check, expected result and regression control>.
+- **RED:** <observed gap, or mark N/A with the passing baseline or evidence still needed>.
+- **GREEN:** <repeatable acceptance check and expected result, linking existing proof when sufficient>.
 ```
 
 **Example — cleared portfolio**
 
-- **Deliverable:** Dashboard commit with the fix, regression test and route notes
+- **Deliverable:** Dashboard fix and route notes in one commit with linked verification
 - **Done when:** Card links the tested commit and passing browser trace showing zero personal holdings after sign-in.
 - **Description:** Members should never have to remove demo holdings after clearing their portfolio.
 - **Acceptance:** Personal holdings stay empty while guests still see samples.
 - **Dev notes:** In Dashboard, run the [E01](#epic-1-pilot) journey locally with synthetic accounts and no staging writes.
-- **RED:** Clear the last holding and sign back in to reproduce demo insertion.
-- **GREEN:** Repeat, verify zero stored holdings and confirm the guest demo leaves a second account untouched.
+- **RED:** After clearing the last holding and signing back in, the existing browser check finds demo positions in the personal portfolio.
+- **GREEN:** Rerun that check and verify zero saved holdings, visible guest samples and an untouched second account.
 
 Keep holds visible. When shortening a card, link the original requirements at a stable revision and read back the fields, owner, priority, dependencies and holds.
 
@@ -40,9 +51,9 @@ Before closing, the owning agent links the output and sanitized proof on the car
 
 | Scope | Required evidence |
 | --- | --- |
-| Feature or repair | Tested commit, tests, docs, commands and results. For explicit patch-only work, include patch, base and digest. Verify PR head and checks when required. |
+| Feature or repair | Link the tested revision, checks run, commands, results and required docs. Identify the change commit when code changed. Existing checks count. For explicit patch-only work, include patch, base and digest. Verify PR head and checks when required. |
 | Plan, report or offline proof | Versioned artifact, checks, findings and limits. A plan closes only planning. A recurring report closes one cycle only. |
-| Repository epic release | Map each criterion to its commit, test and [integrated release](#feature-commits-and-epic-releases). Verify required independent review and checks, authorized rollout and dated journey results on the actual serving revisions. |
+| Repository epic release | Map each criterion to its verified revision, acceptance evidence and [integrated release](#feature-commits-and-epic-releases). Verify required independent review and checks, authorized rollout and dated journey results on the actual serving revisions. |
 | Scheduled completion story | Link all required closed repository epics, their results and revision-matched full journey proof. Follow the [completion rules](HYBRID_AGENT_KANBAN_WORKFLOW.md#scheduled-completion-story). |
 
 ### Decisions and holds
@@ -53,7 +64,7 @@ Agents settle implementation tradeoffs, sequencing, retries and discovered in-sc
 
 Each published PR is the source of truth for its repository release. Map each criterion to a task and proof on that repository's epic. Use the [record names](HYBRID_AGENT_KANBAN_WORKFLOW.md#records-for-one-journey) to distinguish epics from the completion story.
 
-- Reproduce a defect with a failing check or establish a passing baseline, implement the smallest compatible change, and run focused and affected regressions. Include negative cases, state persistence, access and error behavior, browser journeys when relevant, and documentation/memory-bank updates. Keep meaningful feature commits; test unpublished changes locally.
+- Apply [acceptance-driven TDD](#acceptance-driven-tdd). Test unpublished changes locally and include required documentation and memory-bank updates in meaningful feature commits. Reuse current proof for criteria that already pass.
 - Prepare one coordinated integrated staging PR per changed application repository; link all PRs, compatible heads, rollout order, joint tests, risks, unresolved checks and rollback. Do not silently close or retarget older PRs. BWA Team policy changes use the Team repository's own integration branch.
 - For E01 and any repository or epic requiring independent review, obtain an affirmative independent verdict on the exact integrated candidate and affected combination. Review is a verification capability, not a standing role or transfer of ownership. The repository agent fixes findings, repeats affected tests and renews review as needed; no contributor approves their own work.
 - Respect protected human merge and deployment decisions where required. Record merge and rollout separately. Verify the actual serving revisions using authorized isolated test data, not just a successful build or page load. Test the complete applicable journey on the intended staging build.
@@ -101,6 +112,9 @@ Use an isolated non-dispatching board and synthetic epic. These are expected res
 | Case | Required observation |
 | --- | --- |
 | Single-repo delivery | One repository agent plans, creates missing tasks, writes and tests its own code, records meaningful commits, opens one integrated PR and verifies the serving result; zero mandatory functional role handovers. |
+| Existing failure | An existing check reproduces the gap. Implementation follows immediately and the agent reruns that check without creating a duplicate. |
+| Passing behavior or missing proof | Reuse current proof or verify the behavior first. A passing result advances the criterion without a test-only task. |
+| Missing feature | One failing acceptance example leads directly to implementation. Verify affected behavior and mandatory checks before advancing. |
 | Resume or lost write response | Recover from journey ID plus repository or repository epic ID, reconcile partial writes, preserve existing evidence and claims; no duplicated task, dependency, implementation or approval. |
 | Newly discovered task | Necessary in-repo work is created and executed without owner approval; separate product outcome is recorded separately. |
 | Cross-repo dependency | Each repo agent owns its change, documents exact contract/expected result on its own epic and links the counterpart epic, then continues unaffected work. One linked PR per changed repository; keep criterion open for wrong serving revision or incompatible pair. |
@@ -122,14 +136,18 @@ Use existing Kanban history, dispatch receipts, PRs, deployment evidence and dem
 
 | Measure | How to count |
 | --- | --- |
-| Verified coverage | Currently passing required criteria / all criteria at approved revision; show additions, removals, reopenings and missing proof. |
+| Acceptance criteria completed (primary) | Count verified required criteria against the approved total. Track scope changes, missing proof and reopens. Test counts and code coverage earn no delivery credit. |
+| Verified journeys | Count distinct journeys with current end-to-end evidence, once across participating repositories. |
+| Time to first working feature | Repository assignment to first verified feature. Minimize elapsed time and include the age of unfinished work. |
+| RED to GREEN | First confirmed failure to the same check passing. Minimize elapsed time, including retries. Exclude passing baselines. |
+| Unnecessary testing | Track duplicate tests and coverage-only tasks without a required outcome or demonstrated risk. Target zero for both. |
 | Time to first working journey | Original epic assignment to verified end-to-end behavior; include elapsed age for unfinished epics. |
 | Repeat approvals | Prompts to reconfirm unchanged outcomes, plans or routine actions; exclude genuine protected actions and required independent review. Target zero. |
 | Start delay | Assignment to first owner action; median, sample size and oldest unstarted item; distinguish capacity from decisions. |
 | Internal handovers | Required transfers between functional roles on ready work. Target zero. Cross-repo contract coordination and independent checks are not ownership transfers. |
 | Integration delay | Last necessary merge to verified behavior on intended serving builds; include open waits. |
 | Duplicate starts | Additional runs for the same criterion/root cause while an active run or usable fix exists; investigate each. |
-| Reopened outcomes | Criteria verified in a week that reopen within seven days for defects or missing proof; exclude approved scope changes. |
+| Reopened outcomes | Criteria verified in a week that reopen within seven days for defects or missing proof; exclude approved scope changes. Minimize defect reopens. |
 
 Record evidence, sample sizes, elapsed UTC time and missing data; never improve a metric by dropping failures or splitting criteria. Compare like-for-like, with runtime incidents separated from workflow delays.
 
