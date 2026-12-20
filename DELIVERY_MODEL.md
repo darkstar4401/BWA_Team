@@ -10,6 +10,40 @@
 4. **Coordinate dependencies, never hand off ownership.** If a criterion needs work in another repository, record the exact API/data contract, expected behavior, counterpart ownership, compatible revisions and joint test on the epic. Continue unaffected work. Each agent implements and verifies its own side; neither becomes an epic manager or transfers its implementation responsibility. Keep one active writer for each change and reconcile existing claims and runs before continuation.
 5. **Recover forward.** Use the existing tracker, source revision, scope, decisions, claims, checkpoint, tests, commits and PRs; update the same records. Retry routine failures, correct review findings, and retest without asking permission again. Verify actual work and runner state before reporting progress. Status-only requests are read-only.
 
+### Kanban ticket standard
+
+The repository agent uses these seven fields on new or revised cards. Keep the first two to one line each and the rest to one sentence each.
+
+```markdown
+- **Deliverable:** <output and location>
+- **Done when:** <measurable result and proof required on this card>
+- **Description:** <who needs the change and why>.
+- **Acceptance:** <observable behavior and what must stay unchanged>.
+- **Dev notes:** <repository, scope, prerequisites, holds, next action and spec link>.
+- **RED:** <failure, missing proof or verified passing baseline>.
+- **GREEN:** <repeatable check, expected result and regression control>.
+```
+
+**Example — cleared portfolio**
+
+- **Deliverable:** Dashboard commit with the fix, regression test and route notes
+- **Done when:** Card links the tested commit and passing browser trace showing zero personal holdings after sign-in.
+- **Description:** Members should never have to remove demo holdings after clearing their portfolio.
+- **Acceptance:** Personal holdings stay empty while guests still see samples.
+- **Dev notes:** In Dashboard, run the [E01](#epic-1-pilot) journey locally with synthetic accounts and no staging writes.
+- **RED:** Clear the last holding and sign back in to reproduce demo insertion.
+- **GREEN:** Repeat, verify zero stored holdings and confirm the guest demo leaves a second account untouched.
+
+Keep holds visible. When shortening a card, link the original requirements at a stable revision and read back the fields, owner, priority, dependencies and holds.
+
+Before closing, the owning agent links the output and sanitized proof on the card, opens the links and checks every criterion against the exact revision. Missing, broken or stale proof keeps the card open with the gap, owner and next action. Record the result and read back the saved status.
+
+| Scope | Required evidence |
+| --- | --- |
+| Feature or repair | Tested commit, tests, docs, commands and results. For explicit patch-only work, include patch, base and digest. Verify PR head and checks when required. |
+| Plan, report or offline proof | Versioned artifact, checks, findings and limits. A plan closes only planning. A recurring report closes one cycle only. |
+| Epic release | Map each criterion to its commit, test and [integrated release](#feature-commits-and-epic-releases). Verify required independent review and checks, authorized rollout and dated journey results on the actual serving revisions. |
+
 ### Decisions and holds
 
 Agents settle implementation tradeoffs, sequencing, retries and discovered in-scope tasks. Surface only the concrete decision required when an outcome changes, necessary access is unavailable, or a genuinely protected action is pending. Continue independent work. Existing holds and repository rules persist; a new policy or task does not release them. No user relay, separate queue of routine approvals or second management stream.
