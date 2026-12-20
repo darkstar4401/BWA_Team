@@ -2,27 +2,25 @@
 
 ## Deliver or resume an epic
 
-Start a new session with **`datatradr-pm`**. Once the [PM profile](roles/datatradr-pm/AGENTS.md) is installed and [verified](DELIVERY_MODEL.md#workflow-acceptance-criteria), the user needs only the epic request. PM handles the board and the team.
+Use the applicable [repository agent](README.md#roster). A single approved delivery instruction per participating repository covers the ordinary work needed to deliver that repository's portion, including newly discovered stories. The agents use the same epic key and tracker; no user relay or functional-role handoff.
 
 **Start**
 
-> Own and deliver BWA epic `<key and name>` from `<approved scope or link>` through verified staging. `<Limits or exceptions, if any.>`
+> Own and deliver the portion of BWA epic `<key and name>` in your repository, from `<approved pinned scope or link>` through verified staging. Reconcile existing tracker `<ID if known>`. `<Limits or exceptions, if any.>`
 
-**Resume in a new session**
+**Resume**
 
-> Resume BWA epic `<key or tracker ID>`. Recover the existing work from Kanban and continue the next eligible task.
+> Resume BWA epic `<key or tracker ID>` in your repository. Reconcile the existing work and continue the next eligible action.
 
 **Status only**
 
-> Where is BWA epic `<key or tracker ID>`? Show verified outcomes, current work, release status, blockers and next action. Do not change anything.
+> Where is BWA epic `<key or tracker ID>` for your repository? Show verified outcomes, open work, concrete cross-repository dependencies, release status and next action. Do not change anything.
 
-A delivery instruction covers ordinary in-scope work. PM creates or reuses one tracker and its tasks using its authorized board access or a verified automatic writer, verifies the saved IDs and follows the work to completion. No second approval of plans, individual features or routine continuation. If a board request fails, distinguish unconfirmed work from saved tasks. Check for partial results before retrying. A status request never starts or changes work.
-
-[Feature commits and epic releases](DELIVERY_MODEL.md#feature-commits-and-epic-releases) apply to application work. Multiple feature commits can share one whole-epic PR into `staging`. For multiple repositories, link one such PR per changed repository as a single release. Test locally before merge. Keep independent review and protected human merge and deployment decisions. Verify the running staging build after rollout.
+Resolve routine questions, implement and verify directly; no second approval of plans, features or ordinary continuation. Report only meaningful exceptions using the established tracker and brief. Agents coordinating a cross-repository contract record both owners and compatible revisions on the same epic. See [delivery](DELIVERY_MODEL.md#feature-commits-and-epic-releases).
 
 ## Epic-specific prompts
 
-Use the shared prompt above. Add the following instructions only for the selected epic.
+Use the shared prompt above. Add the following only for the selected epic:
 
 | Epic | Prompt |
 | --- | --- |
@@ -33,6 +31,6 @@ Use the shared prompt above. Add the following instructions only for the selecte
 
 ## E01 example
 
-Example outcome for [E01](BOOT.md#e01--user-journeys), if approved. This example does not authorize starting or resuming work. Preserve existing assignments, evidence, checkpoints and holds.
+Example from [E01](BOOT.md#e01--user-journeys), not authorization to start or resume work. Preserve the approved scope, existing cards, evidence and holds.
 
-> A signed-in user who clears their last holding must still have an empty personal portfolio after visiting the profile, refreshing and signing in again. Show add and import controls. Opening the guest demo must show sample positions without inserting any into the personal portfolio. Preserve other users' holdings. Verify the [pilot safeguards](DELIVERY_MODEL.md#enable-or-revert) and record the local result, staging evidence, independent verdict, elapsed time and any human interventions on the same card. Keep other E01 criteria visible and separate from this result.
+> A signed-in user who clears their last holding must still have an empty personal portfolio after visiting the profile, refreshing and signing in again. Show add and import controls. Opening the guest demo must not insert sample positions into a personal portfolio. Preserve other users' holdings. Each repository agent owns the implementation and tests within its repository; verify the joint journey on the intended serving revisions before closing the criterion. Record local, staging and required independent review evidence, elapsed time and human interventions on the same tracker.
