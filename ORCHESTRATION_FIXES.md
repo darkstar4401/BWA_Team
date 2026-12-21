@@ -1,6 +1,6 @@
 # Orchestration reliability fixes
 
-**Status — proposed runtime work, separate from the repository-agent policy.** These historical observations remain relevant to the [Epic 1 pilot](DELIVERY_MODEL.md#epic-1-pilot), but the old role names and routing describe the earlier installed system, not the new roster. This document changes no running process. The operator owns runtime work; repository agents can proceed with unaffected, authorized delivery.
+**Status — proposed runtime work.** These findings describe the earlier installed system. The [delivery model](DELIVERY_MODEL.md) defines current ownership. The operator manages runtime changes separately. Repository agents continue unaffected, authorized delivery.
 
 ## Evidence and ownership
 
@@ -34,4 +34,3 @@ The [board monitor](handoffs/board-recovery/board_monitor.py) and [recovery repo
 Attach the installed revision, redacted event trace, before-and-after fixture results and recovery decision to the relevant incident. Compare launches while held, repeat promotions per unchanged gate, worker failures per review attempt and time to a valid verdict. Report missing data as unknown. Keep these measures separate from application delivery time while retaining actual waits in the user journey.
 
 Test in isolation before any authorized rollout. If eligible work stalls, duplicate execution resumes or a review gate opens incorrectly, stop the affected automation, preserve pending holds and verdicts, restore the last safe configuration and replay the failing case before re-enabling it.
-

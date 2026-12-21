@@ -8,9 +8,9 @@ Use the [shared instructions](roles/REPOSITORY_AGENT.md) for authority and the [
 
 | Type | Example title | Responsibility |
 | --- | --- | --- |
-| Epic | `User Journey #7 - Dashboard` | Dashboard Agent owns Dashboard tasks, PR and verified results. |
-| Epic | `User Journey #7 - Backend` | Newsletter Backend Agent owns Backend tasks, PR and verified results. |
-| Story | `User Journey #7` | A future scheduled task consolidates the closed epics and records full journey completion. |
+| Epic | `User Journey #X - Dashboard` | Dashboard Agent owns Dashboard tasks, PR and verified results. |
+| Epic | `User Journey #X - Backend` | Newsletter Backend Agent owns Backend tasks, PR and verified results. |
+| Story | `User Journey #X` | A future scheduled task consolidates the closed epics and records full journey completion. |
 
 Create an epic only for a participating repository. Derive the expected repositories from approved scope, never from whichever cards happen to be closed. The scheduled task links each required epic as a prerequisite of the story. Repository work never waits for the story.
 
@@ -21,6 +21,8 @@ Create an epic only for a participating repository. Derive the expected reposito
 3. Create only missing work in your own epic. Keep new cards non-dispatching until the readback below confirms eligibility, including holds. Put **Deliverable** and **Done when** first. Link each prerequisite to its dependent and verify the saved IDs, owner, scope, holds and dependency direction. After an uncertain write, read back before retrying.
 
 ## Work on the same card
+
+Use the approved outcome to decide what to change. If a card names one file or technique, follow the evidence to any other necessary changes in the owned repository. Record discoveries and results on the card as you go. Preserve explicit constraints and holds.
 
 Apply [acceptance-driven TDD](DELIVERY_MODEL.md#acceptance-driven-tdd) on the feature card. RED and GREEN record evidence. Neither field requires a new test or separate task.
 
@@ -39,7 +41,7 @@ Apply [acceptance-driven TDD](DELIVERY_MODEL.md#acceptance-driven-tdd) on the fe
 
 The owning agent opens the linked output and sanitized evidence, checks the exact revision against each criterion and reads back the saved result. A tested feature commit can complete a feature card while its release remains open. A plan covers planning alone. A recurring report covers one cycle.
 
-Follow the [integrated release rules](DELIVERY_MODEL.md#feature-commits-and-epic-releases). Prepare one integrated staging PR per changed application repository. For E01 and wherever required, obtain affirmative independent review of the exact candidate and affected revision combination. After a change, repeat affected checks and renew required review. Contributors cannot approve their own work.
+Follow the [integrated release rules](DELIVERY_MODEL.md#feature-commits-and-epic-releases). Prepare one integrated staging PR per changed application repository. When required by the approved scope or repository, obtain affirmative independent review of the exact candidate and affected revision combination. After a change, repeat affected checks and renew required review. Contributors cannot approve their own work.
 
 Record authorized merge and rollout separately. Each agent closes only its own epic after verifying its assigned criteria on the intended serving revision, required checks and reviews, and absence of applicable holds. Read back the result. Preserve joint requirements wherever they apply. An unrelated open item in another repository does not block local closure.
 
@@ -51,6 +53,6 @@ Use the seven fields. In **Description**, summarize what each closed epic delive
 
 Close the story only after every expected epic is closed, all required reviews and checks are current, the full journey passes on the intended serving revisions and no applicable hold remains. Read back the saved status. If a required epic reopens or proof becomes invalid, reopen the same story and record the gap. A repeat run with unchanged evidence makes no duplicate or status change.
 
-**Example.** Dashboard has verified its empty state, but Backend still serves the old import behavior. Record Dashboard's result and keep the story open. After Backend closes, verify the combined result against the reviewed builds before reporting completion.
+**Example.** If one repository has verified its changes while another still serves an older build, record the verified result and keep the story open until both epics close and the combined journey passes on the reviewed builds.
 
 This policy defines the future task. Scheduling and activation remain separate operator work.

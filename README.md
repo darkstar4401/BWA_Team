@@ -17,7 +17,7 @@ The approved product outcomes are in [BOOT.md](BOOT.md); use the approved pinned
 
 Use `User Journey #X - Dashboard` and `User Journey #X - Backend` for the respective epics. Only the [scheduled completion story](HYBRID_AGENT_KANBAN_WORKFLOW.md#scheduled-completion-story) titled `User Journey #X` represents full delivery. A cross-repository dependency is a specific interface or result, not a transfer of ownership. The agents coordinate compatible contracts and releases directly; there is no central PM. [Features go in commits; the epic goes in integrated staging PRs](DELIVERY_MODEL.md#feature-commits-and-epic-releases), one per changed application repository. Required independent review is a verification capability, not a permanent role or a handover. Preserve explicit protected release decisions and evidence requirements.
 
-See the [canonical Kanban workflow](HYBRID_AGENT_KANBAN_WORKFLOW.md), [delivery model](DELIVERY_MODEL.md), [E01 pilot](DELIVERY_MODEL.md#epic-1-pilot), and [orchestration reliability findings](ORCHESTRATION_FIXES.md). The latter and legacy board-recovery/routing artifacts are retained for continuity; they do not define the active roster.
+See the [canonical Kanban workflow](HYBRID_AGENT_KANBAN_WORKFLOW.md), [delivery model](DELIVERY_MODEL.md), and [orchestration reliability findings](ORCHESTRATION_FIXES.md). The latter and legacy board-recovery/routing artifacts are retained for continuity; they do not define the active roster.
 
 ## Using profile instructions
 

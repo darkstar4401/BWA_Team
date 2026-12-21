@@ -16,21 +16,6 @@ Use the applicable [repository agent](README.md#roster). A single approved deliv
 
 > Where is BWA epic `<repository epic ID or suffixed title>` for your repository? Show verified outcomes, open work, concrete cross-repository dependencies, release status and next action. Do not change anything.
 
+For start and resume requests, describe the outcome, observable acceptance criteria and explicit constraints. Let the agent choose and adapt the implementation, including necessary work omitted from existing task descriptions. Keep product details in the linked scope.
+
 Resolve routine questions, implement and verify directly; no second approval of plans, features or ordinary continuation. Report only meaningful exceptions using the repository epic and brief. Agents coordinating a cross-repository contract record both owners and compatible revisions on their respective epics and cross-link them. See [delivery](DELIVERY_MODEL.md#feature-commits-and-epic-releases).
-
-## Epic-specific prompts
-
-Use the shared prompt above. Add the following only for the selected epic:
-
-| Epic | Prompt |
-| --- | --- |
-| E01 · User Journeys | [Example criterion](#e01-example) |
-| E02 · Subscription and Free Trial | Pending |
-| E03 · Admin Journeys | Pending |
-| E04 · Admin Controls | Pending |
-
-## E01 example
-
-Example from [E01](BOOT.md#e01--user-journeys), not authorization to start or resume work. Preserve the approved scope, existing cards, evidence and holds.
-
-> A signed-in user who clears their last holding must still have an empty personal portfolio after visiting the profile, refreshing and signing in again. Show add and import controls. Opening the guest demo must not insert sample positions into a personal portfolio. Preserve other users' holdings. Each repository agent owns the implementation and tests within its repository; verify the joint journey on the intended serving revisions before closing the criterion. Record local, staging and required independent review evidence, elapsed time and human interventions on your repository epic.

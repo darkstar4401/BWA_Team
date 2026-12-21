@@ -15,35 +15,37 @@
 Work on one required behavior at a time. Reuse revision-matched evidence when it proves the criterion. If proof is missing, run the smallest relevant existing check first. A passing result advances the card without a new test or code change.
 
 1. **RED.** For a missing feature or observed defect, reuse the failing acceptance check or reproduce the gap with one minimal example. Confirm it fails for the expected reason. An unavailable environment or missing artifact does not establish a product defect.
-2. **GREEN.** Once the gap is established, implement the smallest compatible change immediately. Rerun the same check. If it still fails, correct the implementation before broadening tests.
+2. **GREEN.** Implement the required behavior as soon as the gap is clear. Follow affected dependencies and rerun the same check. If it still fails, correct the implementation before broadening tests.
 3. **Refactor only as needed** for correctness, compatibility or maintainability. Repeat affected checks after changes.
 4. **Deliver.** Run affected regressions and mandatory checks, verify the applicable journey and record results. Stop expanding tests once acceptance and required checks pass. Commit the change and advance to the next unmet criterion or release step.
 
-Defer hypothetical cases unless an explicit requirement or a concrete material risk warrants a focused check. Reuse existing tests before adding one. Do not create work for coverage alone, duplicate tests, build speculative suites or introduce test infrastructure without a demonstrated need. Preserve all required security, financial correctness, data integrity and repository checks, including approved E01 assertions about service calls and work that must stay idle.
+Defer hypothetical cases unless an explicit requirement or a concrete material risk warrants a focused check. Reuse existing tests before adding one. Do not create work for coverage alone, duplicate tests, build speculative suites or introduce test infrastructure without a demonstrated need. Preserve all required security, financial correctness, data integrity and repository checks and all assertions required by the approved scope.
 
 ### Kanban ticket standard
 
-The repository agent uses these seven fields on new or revised cards. Keep the first two to one line each and the rest to one sentence each.
+Use these seven fields on new or revised cards. Keep them concise and link the approved requirements.
+
+The approved outcome and explicit constraints govern delivery. Describe observable results and proof. Treat suggested files, steps, examples and checks as starting points. When discovery reveals additional work needed for the outcome, implement it in the owned repository and update the card with the changes and evidence. No separate approval or prerequisite rewrite is needed. Respect explicit exclusions, holds, repository rules and protected actions.
 
 ```markdown
-- **Deliverable:** <output and location>
+- **Deliverable:** <outcome and responsible repository>
 - **Done when:** <measurable result and proof required on this card>
-- **Description:** <who needs the change and why>.
+- **Description:** <who needs the outcome and why>
 - **Acceptance:** <observable behavior and what must stay unchanged>.
-- **Dev notes:** <repository, scope, prerequisites, holds, next action and spec link>.
+- **Dev notes:** <approved source, actual constraints, dependencies, holds and useful leads>
 - **RED:** <observed gap, or mark N/A with the passing baseline or evidence still needed>.
 - **GREEN:** <repeatable acceptance check and expected result, linking existing proof when sufficient>.
 ```
 
-**Example — cleared portfolio**
+**Example — retry after a temporary failure**
 
-- **Deliverable:** Dashboard fix and route notes in one commit with linked verification
-- **Done when:** Card links the tested commit and passing browser trace showing zero personal holdings after sign-in.
-- **Description:** Members should never have to remove demo holdings after clearing their portfolio.
-- **Acceptance:** Personal holdings stay empty while guests still see samples.
-- **Dev notes:** In Dashboard, run the [E01](#epic-1-pilot) journey locally with synthetic accounts and no staging writes.
-- **RED:** After clearing the last holding and signing back in, the existing browser check finds demo positions in the personal portfolio.
-- **GREEN:** Rerun that check and verify zero saved holdings, visible guest samples and an untouched second account.
+- **Deliverable:** Dashboard users can retry a failed request without losing their input.
+- **Done when:** Link the tested revision and evidence of a successful retry with the original input.
+- **Description:** Users need to recover from a temporary failure without repeating their work.
+- **Acceptance:** A failed request preserves the input and a retry produces one saved result.
+- **Dev notes:** Link the approved recovery requirement. The request handler is one place to investigate.
+- **RED:** The current check shows the form clears after the first failure.
+- **GREEN:** Repeat the failure and retry, then verify the original input and a single saved result.
 
 Keep holds visible. When shortening a card, link the original requirements at a stable revision and read back the fields, owner, priority, dependencies and holds.
 
@@ -66,7 +68,7 @@ Each published PR is the source of truth for its repository release. Map each cr
 
 - Apply [acceptance-driven TDD](#acceptance-driven-tdd). Test unpublished changes locally and include required documentation and memory-bank updates in meaningful feature commits. Reuse current proof for criteria that already pass.
 - Prepare one coordinated integrated staging PR per changed application repository; link all PRs, compatible heads, rollout order, joint tests, risks, unresolved checks and rollback. Do not silently close or retarget older PRs. BWA Team policy changes use the Team repository's own integration branch.
-- For E01 and any repository or epic requiring independent review, obtain an affirmative independent verdict on the exact integrated candidate and affected combination. Review is a verification capability, not a standing role or transfer of ownership. The repository agent fixes findings, repeats affected tests and renews review as needed; no contributor approves their own work.
+- When the approved scope or repository requires independent review, obtain an affirmative independent verdict on the exact integrated candidate and affected combination. Review is a verification capability, not a standing role or transfer of ownership. The repository agent fixes findings, repeats affected tests and renews review as needed; no contributor approves their own work.
 - Respect protected human merge and deployment decisions where required. Record merge and rollout separately. Verify the actual serving revisions using authorized isolated test data, not just a successful build or page load. Test the complete applicable journey on the intended staging build.
 - Each agent closes its own epic once its assigned criteria, release proof, required checks and reviews are current and applicable holds are clear. Confirm the saved state. Only the future scheduled task records full journey completion on the unsuffixed story. Production remains separate.
 
@@ -81,23 +83,10 @@ These are versioned repository definitions, not installed runtime state. Deploym
 | [Flat role files](https://github.com/darkstar4401/BWA_Team/tree/e1a815f30d5367eb71ad928730e04047221b8e6d/roles) | Familiar role boundaries | Unclear recovery and delivery ownership. |
 | [Functional delegation, PR #5](https://github.com/darkstar4401/BWA_Team/pull/5) | Defined business and technical responsibilities | Technical work waits on a Tech Lead handover. |
 | [PM epic ownership, PR #11](https://github.com/darkstar4401/BWA_Team/pull/11) | One user request, durable tracker and recovery | Assignments and approvals still flow through separate profiles. |
-| [Hybrid Astra, PR #12](https://github.com/darkstar4401/BWA_Team/pull/12) | Autonomous implementation in an enabled E01 lane | Role chain remains the default elsewhere. |
+| [Hybrid Astra, PR #12](https://github.com/darkstar4401/BWA_Team/pull/12) | Autonomous implementation in selected workstreams | Role chain remains the default elsewhere. |
 | **Repository-agent ownership** | One agent carries all necessary capabilities and delivers its repository's epic contribution | Cross-repository contracts and integrated proof still require coordination; these are concrete dependencies, not internal handovers. |
 
 The new model replaces the previous roles instead of adding another layer. It is designed to reduce waiting, repeated investigation, duplicate starts and user intervention; measure those effects rather than assume improvement. [Prior orchestration findings](ORCHESTRATION_FIXES.md) concern actual scheduler/reviewer failures, not a validated estimate of handover cost.
-
-## Epic 1 pilot
-
-[E01](BOOT.md#e01--user-journeys) remains the product source; preserve its approved pinned revision and prior evidence. The following illustrates how repo ownership works, not a new assignment or a replacement for seven workstreams.
-
-| Journey | Repository ownership and joint proof |
-| --- | --- |
-| Empty portfolio/demo isolation | Dashboard owns user-visible empty state, identity and local behavior; Backend owns its API/data and demo isolation. Verify new account, clear, remove last holding, refresh, sign-in and guest demo without personal inserts. |
-| Partial import and persistence | Each owns its parser/API/UI/persistence slice. Verify 95 valid and five rejected rows, exported five, correction and retry into 100 unique rows without losing saved positions. |
-| Calculations and briefing | Backend owns deterministic simulation, shared market facts, eligibility and dated summary. Dashboard renders and refreshes the selected portfolio faithfully. Verify one briefing per eligible populated portfolio/session, no refresh-triggered AI generation, correct drift/cash, freshness and actual owning portfolio. |
-| Integrated editor and reports | Test real user interactions and served API revisions; verify saved state and report identity agree for the same selected portfolio and owner. |
-
-Reconcile work already completed for E01 and retain current valid evidence. Unfinished requirements and pending release proof remain open; existing holds are not changed by this policy.
 
 ### Enable or revert
 
@@ -114,6 +103,7 @@ Use an isolated non-dispatching board and synthetic epic. These are expected res
 | Single-repo delivery | One repository agent plans, creates missing tasks, writes and tests its own code, records meaningful commits, opens one integrated PR and verifies the serving result; zero mandatory functional role handovers. |
 | Existing failure | An existing check reproduces the gap. Implementation follows immediately and the agent reruns that check without creating a duplicate. |
 | Passing behavior or missing proof | Reuse current proof or verify the behavior first. A passing result advances the criterion without a test-only task. |
+| Unlisted dependency | A card suggests one file, but the fix also requires a shared component in the same repository. The agent changes both, verifies affected callers and records the evidence without waiting for a revised assignment. |
 | Missing feature | One failing acceptance example leads directly to implementation. Verify affected behavior and mandatory checks before advancing. |
 | Resume or lost write response | Recover from journey ID plus repository or repository epic ID, reconcile partial writes, preserve existing evidence and claims; no duplicated task, dependency, implementation or approval. |
 | Newly discovered task | Necessary in-repo work is created and executed without owner approval; separate product outcome is recorded separately. |
