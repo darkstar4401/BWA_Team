@@ -1,6 +1,6 @@
 # Orchestration reliability fixes
 
-**Status — proposed runtime work.** These changes are separate from the [Epic 1 pilot](DELIVERY_MODEL.md#epic-1-pilot). This document changes no running process. The pilot can proceed on unaffected, authorized work while these issues are investigated.
+**Status — proposed runtime work.** These findings describe the earlier installed system. The [delivery model](DELIVERY_MODEL.md) defines current ownership. The operator manages runtime changes separately. Repository agents continue unaffected, authorized delivery.
 
 ## Evidence and ownership
 
@@ -24,10 +24,10 @@ The [board monitor](handoffs/board-recovery/board_monitor.py) and [recovery repo
 ## 2. Recover reviewer failures without losing review
 
 - Correlate the failed run, candidate commit, checkout, worker exit, provider outcome and last durable step. Distinguish process failure, missing output, rate limiting and a real review decision. Redact credentials and private payloads. Do not assume a provider caused a worker crash.
-- Leave review pending on a crash, timeout or empty response. Reuse the card and preserve the candidate. Retry transient faults only within the existing bounded retry policy, after checking active workers and holds. If no safe retry policy exists or attempts are exhausted, surface one actionable blocker to the PM and runtime owner.
+- Leave review pending on a crash, timeout or empty response. Reuse the card and preserve the candidate. Retry transient faults only within the existing bounded retry policy, after checking active workers and holds. If no safe retry policy exists or attempts are exhausted, surface one actionable blocker to the accountable repository agent and runtime owner.
 - Require an independent verdict for the exact candidate. Ignore late results for stale commits and prevent duplicate workers from closing the same review.
 
-**Replay before rollout.** Inject a crash, timeout, empty output, rate limit and stale verdict. Verify no false acceptance, no duplicate assignment and no unbounded retry. Resume a permitted transient failure with one reviewer and prove that only a valid independent verdict advances review. Confirm that a genuine request for changes returns to the original implementer.
+**Replay before rollout.** Inject a crash, timeout, empty output, rate limit and stale verdict. Verify no false acceptance, no duplicate assignment and no unbounded retry. Resume a permitted transient failure with one independent check and prove that only a valid independent verdict advances review. Confirm that a genuine request for changes is corrected by the original repository owner.
 
 ## Verification and rollback
 
