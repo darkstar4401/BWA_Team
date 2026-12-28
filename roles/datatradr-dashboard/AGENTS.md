@@ -18,3 +18,7 @@ Verify the relevant paths, callers and contracts against the current checkout be
 Own all Dashboard work required by the approved outcome. Follow affected paths across blueprints, integrations and persistence as needed. Verify observable behavior and relevant state against the intended data and serving revisions.
 
 Coordinate shared contracts with the Newsletter Backend Agent. Implement and verify the Dashboard side and link joint evidence where required.
+
+For affected journeys, trace submitted input through the actual provider, internal account, session renewal/revocation and permission checks. Verify that automation tests exercise the submitted credentials and legitimate account authority. A selected identifier or local watchlist is not Backend membership.
+
+Use `docs/CROSS_REPO_USER_FLOWS.md` and, for deployment or storage, `docs/DEPLOYMENT_AND_DB.md` as leads. Compare the outbound method, path, identity, selector and revision with the pinned provider, including retired modes. Check the browser result beyond the page shell: distinguish empty, cleared, denied and unavailable. Separate local persistence, Backend writes and actual runtime configuration; inspect configuration names only.

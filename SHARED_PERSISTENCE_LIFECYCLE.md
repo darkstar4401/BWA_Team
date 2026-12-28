@@ -67,10 +67,12 @@ below. This document installs neither that path nor unattended migration.
   evidence, not self-approval of protected operations.
 - **Dashboard repository owner:** independently challenges necessity, duplication,
   reuse and consumer compatibility; owns its local persistence and caller changes.
-- **Default governance:** coordinates the agreed boundaries and enforces gates;
-  does not take either repository's implementation ownership.
-- **Authorized protected operator:** executes only the user-approved target and
-  scope. Source ownership, a merged PR, or a passing test is not live-write consent.
+- **Default:** helps reconcile shared evidence without a mandatory handoff.
+- **Release authority (bwa-rb01 decision #381):** human-reviewed merge to
+  `staging` or `main` and deployment through the normal branch pipeline authorize
+  that release's reviewed versioned migrations. No separate routine migration
+  signoff or operator hold. This does not authorize feature-branch deployment,
+  ad hoc live writes, provisioning, broader grants or bypassing recovery checks.
 
 Before adding a table, column, index, function or persistence mechanism, establish
 the requirement and inventory existing capabilities. Prefer reuse/extension;
@@ -94,7 +96,11 @@ Reuse the [canonical executable migration and runbook][model-runbook] and
    roles/grants and runtime compatibility. Establish readiness before the release
    window, then repeat the target preflight at execution. Staging PostgreSQL 15
    and reported synthetic PostgreSQL 16 proof are not identical-runtime evidence.
-3. **Authorize and fence the exact target.** Confirm trusted destination/schema
+3. **Validate and fence the exact target.** Check release revision, branch,
+   destination, effective access and supported source schema before mutation.
+   A recognized pending upgrade is not a target-schema failure. Stop on mixed
+   or unsupported state. Skip already applied changes, not validation.
+   For legacy upgrades confirm trusted destination/schema
    and verified principal-to-legacy-book bindings, including marker-only owners.
    Never infer bindings from UI names, normalized names, preferences or symbols.
    Drain/fence old readers and writers; keep incompatible writers excluded after
@@ -106,14 +112,15 @@ Reuse the [canonical executable migration and runbook][model-runbook] and
    and binding evidence. Prove restore into an approved clean isolated destination
    using existing roles/grants before live migration. Backup creation is not
    restore proof. Publish only sanitized receipts, never data or credentials.
-5. **Prepare bindings, upgrade, verify.** Use the same explicit approved target for
+5. **Run pending release migrations, then verify.** For legacy binding preparation
+   and upgrade, use the same explicit approved target for
    both operations. Restore only verified mappings through the authorized channel.
    The upgrade's transaction/advisory and table locks do not replace operational
    fencing. Reconcile the categories below, unchanged row IDs/weights/timestamps,
    isolation, schema and restricted-role grants; run the exact compatibility
    preflight. Missing evidence or incompatible catalogs stops the operation.
-6. **Deploy separately through the existing CircleCI path.** Only after authorized
-   migration acceptance and a passing preflight, release the approved deployment.
+6. **Continue the same CircleCI deployment.** Stop on any migration or validation
+   failure. Only after strict target preflight passes may the application roll out.
    Verify intended serving revision, image/source identity, endpoints and safe
    runtime checks. Keep old incompatible writers fenced until the new release or
    approved recovery is verified. Do not bypass preflight or deploy unchanged

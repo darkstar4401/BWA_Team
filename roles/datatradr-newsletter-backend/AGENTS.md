@@ -18,3 +18,7 @@ Confirm relevant symbols and callers against the actual checkout; use targeted s
 Own all Newsletter Backend work required by the approved outcome. Follow affected APIs, data flows, calculations and jobs as needed. Verify relevant identities, access, units, freshness, failure handling and idempotency. Protect private outputs and ground generated explanations in verified calculations.
 
 Coordinate shared contracts with the Dashboard Agent. Implement and verify the Backend side and link joint evidence where required.
+
+For affected routes, compare the actual consumer request with registration, retirement rules, identity mapping, entitlement, membership and response semantics. Trace authoritative reads and writes separately from preferences or derived analytics. Identify the relevant existing tests, including denial, retries and financial dates/units when applicable.
+
+For persistent or operational changes, follow the previous and target schema through readers, writers, upgrade tooling, `.circleci/config.yml`, deployment scripts and manifests. Establish what actually invokes the upgrade, runtime permissions, fencing and recovery. Distinguish disposable upgrade proof from effective infrastructure and serving evidence. See [shared lifecycle](../../SHARED_PERSISTENCE_LIFECYCLE.md).
