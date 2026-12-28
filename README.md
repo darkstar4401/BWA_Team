@@ -21,6 +21,8 @@ See the [canonical Kanban workflow](HYBRID_AGENT_KANBAN_WORKFLOW.md), [delivery 
 
 For the source-backed Dashboard/Backend data paths, database ownership and migration/recovery gates, see [Shared persistence and controlled database lifecycle](SHARED_PERSISTENCE_LIFECYCLE.md). It distinguishes current behavior from the target lifecycle; it does not install automation or authorize a release.
 
+For the shared agent room, copy the [workshop purpose and shared facts](WORKSHOP.md). This reference links product scope, repository indexes and handoffs without introducing another approval chain or granting live-operation authority.
+
 ## Using profile instructions
 
 The checked-in definitions are the desired role policy, not proof of installed profiles. Each new profile must load the complete shared instructions and its own AGENTS.md, plus its target repository context. Do not load other repository profiles as one persona. The repository root alone selects no agent.
