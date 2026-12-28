@@ -19,6 +19,8 @@ Use `User Journey #X - Dashboard` and `User Journey #X - Backend` for the respec
 
 See the [canonical Kanban workflow](HYBRID_AGENT_KANBAN_WORKFLOW.md), [delivery model](DELIVERY_MODEL.md), and [orchestration reliability findings](ORCHESTRATION_FIXES.md). The latter and legacy board-recovery/routing artifacts are retained for continuity; they do not define the active roster.
 
+For the source-backed Dashboard/Backend data paths, database ownership and migration/recovery gates, see [Shared persistence and controlled database lifecycle](SHARED_PERSISTENCE_LIFECYCLE.md). It distinguishes current behavior from the target lifecycle; it does not install automation or authorize a release.
+
 ## Using profile instructions
 
 The checked-in definitions are the desired role policy, not proof of installed profiles. Each new profile must load the complete shared instructions and its own AGENTS.md, plus its target repository context. Do not load other repository profiles as one persona. The repository root alone selects no agent.
