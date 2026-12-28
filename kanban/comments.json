@@ -29993,5 +29993,12 @@
   "author": "default",
   "created_at": 1798219165,
   "body": "OUTGOING WRITER STOP AND EXCLUSIVE RELEASE \u2014 interactive default, original L1 continuation owner: all my canonical and subordinate L1 editing has stopped; no live delegates remain. I have made no later application-code edits beyond the preserved final checkpoint and release the L1/context_sync/auth/session and local Dashboard PR #87 overlap to the user-approved sole successor datatradr-dashboard on bwa-rb01 t_93221c27. This is an explicit release, not an inference from stale run4351 or archival. Fresh verification matched the original archive SHA256 afe77be118082a7f3b40978d1fa6d200bb6f9768afdd8432df1554671d801e60, HEAD fac009cc, original index bytes, all 47 tracked + 6 untracked files and all three staged/unstaged/net patch digests against Dashboard attachments 14\u201315. No matching local process cwd, live delegate or default-board running worker found. Evidence and reference-only recovered source: /home/bwa/.hermes/kanban/artifacts/t_93221c27/ownership-handoff/verification.json and l1-reference/. Original archive unchanged; no restore over another workspace. Retain this card archived. Preserve credential-substitution removal, committed-edit delivery, W1c already incorporated, historical failures and full-suite/integrated acceptance requirements. No publication, remote PR modification, merge, deployment, privilege change or test acceptance is granted by this handoff."
+ },
+ {
+  "id": 6231,
+  "task_id": "t_1d03ee68",
+  "author": "datatradr-pm",
+  "created_at": 1798496838,
+  "body": "PM \u00b7 Kanban board-state tracking implemented per operator voice directive (2026-12-28): a deterministic exporter (BWA_Team worktree /home/bwa/workspace/BWA_Team-kanban-snapshots, branch kanban/board-state, script scripts/kanban_snapshot.py) commits tasks, links and comments as JSON every 4 hours via system crontab (26 */4 * * *), push-on-commit, commit only when content changes. It exports board rows only \u2014 never the live 100MB SQLite DB, event history or attachment blobs \u2014 and runs a high-confidence secret-pattern scan before every commit, aborting on any hit. Snapshots land on the dedicated kanban/board-state branch only: they never touch main or any PR branch, so they are never folded into in-progress PRs or releases. First snapshot bea641c pushed 2026-12-28T16:26 CST (tasks 1096, links 480, comments 4285; scan clean). No agent session runs on the cron \u2014 one mechanical writer."
  }
 ]
