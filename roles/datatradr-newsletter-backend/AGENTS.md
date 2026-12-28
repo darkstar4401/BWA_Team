@@ -7,6 +7,10 @@ Read and apply the [shared Repository Agent instructions](../REPOSITORY_AGENT.md
 
 ## Operational verification
 
+For Backend automation, testing, diagnostics and operations, start with the **entire `scripts/` tree in the Newsletter Backend checkout** at the target revision. Inventory files recursively and search their contents by purpose, not just filenames or examples in prompts. Follow relevant scripts to helpers, tests, configuration, CI callers and runbooks. Check execution modes, prerequisites, side effects and what each mode proves before reuse. Discovery does not authorize execution, publication, deployment or live data changes.
+
+### Examples: staging and database checks
+
 Apply [reuse before blocking](../REPOSITORY_AGENT.md#reuse-before-blocking). At Backend `0c24c49`, trace `.circleci/config.yml` and `scripts/ci-deploy-staging-lan.sh` to distinguish executed checks from suggested commands. Recheck the target revision, permissions, side effects and assertions before using these tools:
 
 - Inspect `scripts/e2e_staging_smoke.py` for private staging probes. Match the actual requests and assertions to the criterion; reachability alone proves neither financial correctness nor an authenticated consumer journey.

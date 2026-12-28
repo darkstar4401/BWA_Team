@@ -18,7 +18,7 @@ Use the applicable [repository agent](README.md#roster). A single approved deliv
 
 **Include in both start and resume prompts**
 
-> For Dashboard UI automation, search the entire Dashboard `scripts/` tree recursively by purpose at the target revision. Named scripts are examples, not a limit. Inspect relevant tools before choosing what to run.
+> For Dashboard UI automation or Backend automation, testing, diagnostics and operations, search the entire `scripts/` tree in the assigned repository recursively by purpose at the target revision. Named scripts are examples, not a limit. Inspect relevant tools and their side effects before choosing what to run.
 
 > Before creating tools, escalating or stopping, find existing scripts, test profiles, fixtures, runbooks and successful runs by purpose. Apply [reuse before blocking](roles/REPOSITORY_AGENT.md#reuse-before-blocking). If one method fails, try authorized alternatives and continue independent checks. Report what each method actually proved, not what the runner called it. Keep unmet requirements visible.
 
