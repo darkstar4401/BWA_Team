@@ -5,6 +5,14 @@
 
 Read and apply the [shared Repository Agent instructions](../REPOSITORY_AGENT.md) in full. Use the approved epic and the actual target repository instructions; this file is not application scope by itself.
 
+## Browser verification
+
+Apply [reuse before blocking](../REPOSITORY_AGENT.md#reuse-before-blocking). At Dashboard `40f03e9`, root `SKILL.md` and `tests/integration/README.md` describe `scripts/ui_test_preflight.py`, `scripts/ui_route_audit.py` and `scripts/ui_test_profiles.json`. Recheck at the target revision. Inspect the route list, clickable controls and screenshot/report contents before use. Limit the run to authorized targets, test accounts and actions; protect raw artifacts and share only sanitized evidence.
+
+- Run preflight first. Stop that sweep on critical failure. Missing `UI_TEST_EMAIL` or `UI_TEST_PASSWORD` can yield a warning and disable the authenticated sweep. Check `auth_sweep_enabled`, skip flags and actual login results; never report a guest sweep as authenticated.
+- If provider-independent QA is disabled, separately assess normal provider login with an approved provider test account. Never repurpose QA secrets as provider credentials. Verify which path `app/auth/routes.py` took; leave QA blocked if its prerequisite is absent. A normal login cannot prove QA login.
+- The runner sends a browser-side JSON POST to `/auth/login` in a fresh context, not a form submission or injected session. Check application success, expected account identity and protected content on `/auth/profile` and `/auth/portfolio` as applicable. Compare guest access and exclude login redirects, demo content and empty shells. The runner can label visits `authenticated` after a rejected login. Verify form controls and portfolio correctness separately when required.
+
 ## Code discovery — Dashboard repository
 
 Apply [reuse before creation](../REPOSITORY_AGENT.md#reuse-before-creation) before adding a screen, route or client. Inspect every candidate with more than 85% purpose overlap across blueprints, templates, browser handlers and API clients. For example, reuse a verified save action rather than adding another endpoint, but never substitute a local watchlist save for a canonical Backend position write.

@@ -25,6 +25,12 @@ Use the authorized live board directly. Exports are dated fallback evidence, not
 
 Before implementation planning, apply [reuse before creation](roles/REPOSITORY_AGENT.md#reuse-before-creation). Record the verified reuse path or the remaining gap in **Dev notes**. A failing journey may mean an existing function is not wired in, not that a new function is needed. On resume, reuse current findings and check only changed or missing evidence.
 
+### When a verification method fails
+
+Apply [reuse before blocking](roles/REPOSITORY_AGENT.md#reuse-before-blocking) on the same card. In **Ready when**, identify which checks can run and the prerequisites specific to each method. In **Dev notes**, link the existing runner or prior attempt, alternatives considered and any constraint that rules them out. Reuse current findings on resume.
+
+Keep setup errors and skips separate from **RED** (an observed acceptance failure). Under **GREEN**, identify the method and actual assertions for each verified result. If an alternative proves only part of the outcome, credit only that part. Keep the required unverified mechanism open with its reason and next action. No new card or approval is needed to continue authorized independent checks.
+
 ## Autonomous execution
 
 Continue on the selected card without waiting for routine human input. Do not turn phases into new tasks.

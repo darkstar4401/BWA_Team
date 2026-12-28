@@ -113,6 +113,8 @@ Use an isolated non-dispatching board and synthetic epic. These are expected res
 | --- | --- |
 | Single-repo delivery | One repository agent plans on the canonical card, writes and tests its own code, records meaningful commits, opens one integrated PR and verifies the serving result; zero mandatory functional role handovers. |
 | Existing failure | Use the existing failing check to locate the gap, inspect reusable behavior, then correct the gap and rerun the same check. |
+| QA disabled, provider available | Discover the Dashboard preflight, Playwright audit and route profile. With authorized credentials, verify provider login, account identity and protected content. Credit only observed results. Keep provider-independent QA blocked and form interaction unverified by a browser POST alone. |
+| Misleading audit report | Replay a guest-only sweep with missing credentials and a rejected login followed by routes labeled authenticated. Neither proves authenticated access. Mark a skipped check NOT RUN, record any actual acceptance failure as FAIL, and identify which missing prerequisite blocks a retry. |
 | Passing behavior or missing proof | Reuse current proof or verify the behavior first. A passing result advances the criterion without a test-only task. |
 | Unlisted dependency | A card suggests one file, but the fix also requires a shared component in the same repository. The agent changes both, verifies affected callers and records the evidence without waiting for a revised assignment. |
 | Different name, same purpose | A differently named service covers more than 85% of the purpose. Inspect its callers and contract. If it already meets the requirement, connect it rather than writing a duplicate. |
@@ -160,6 +162,14 @@ Use existing Kanban history, dispatch receipts, PRs, deployment evidence and dem
 | Reopened outcomes | Criteria verified in a week that reopen within seven days for defects or missing proof; exclude approved scope changes. Minimize defect reopens. |
 
 Record evidence, sample sizes, elapsed UTC time and missing data; never improve a metric by dropping failures or splitting criteria. Compare like-for-like, with runtime incidents separated from workflow delays.
+
+In the same pilot, sample assignments that needed verification or recovery. Count each assignment once per measure, citing the original run and available tool at that revision:
+
+- **Missed capability**, **avoidable blocker**, **duplicate implementation**: a suitable tool was overlooked, an authorized alternative could have avoided stopping, or a replacement duplicated usable behavior, respectively.
+- **Successful repurposing**, **partial verification recovered**: an existing tool established a different required result, or an independent criterion was verified despite another blocked check.
+- **Misclassified evidence**: a claimed result exceeded the assertions or used the wrong mechanism. Check skips and failures as well as passes.
+
+Report counts over assessable assignments and unknowns alongside effort and verified outcomes. Do not reward reuse that weakens proof.
 
 ## Maintain and tune
 

@@ -5,6 +5,13 @@
 
 Read and apply the [shared Repository Agent instructions](../REPOSITORY_AGENT.md) in full. Use the approved epic and the actual target repository instructions; this file is not application scope by itself.
 
+## Operational verification
+
+Apply [reuse before blocking](../REPOSITORY_AGENT.md#reuse-before-blocking). At Backend `0c24c49`, trace `.circleci/config.yml` and `scripts/ci-deploy-staging-lan.sh` to distinguish executed checks from suggested commands. Recheck the target revision, permissions, side effects and assertions before using these tools:
+
+- Inspect `scripts/e2e_staging_smoke.py` for private staging probes. Match the actual requests and assertions to the criterion; reachability alone proves neither financial correctness nor an authenticated consumer journey.
+- `scripts/preflight_staging_portfolio_db.py` checks compatibility read-only. It does not run `scripts/upgrade_portfolio_model.py`. A failed release gate stops rollout, not authorized isolated verification. Inspect `tests/integration/test_portfolio_import_postgres.py` and `tests/integration/test_portfolio_state_postgres.py` for reusable checks on disposable databases. Keep rehearsal, live upgrade and serving proof separate.
+
 ## Code discovery — Newsletter Backend repository
 
 Apply [reuse before creation](../REPOSITORY_AGENT.md#reuse-before-creation) before adding an endpoint, calculation, job or store. Inspect every candidate with more than 85% purpose overlap, following route aliases to shared services and data owners. For example, reuse an existing calculation only after checking units, dates and rounding; extend the shared function where compatible rather than copying its formula.

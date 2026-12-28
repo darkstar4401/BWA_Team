@@ -14,7 +14,11 @@ Use the applicable [repository agent](README.md#roster). A single approved deliv
 
 > Resume `<board/task ID or repository epic>`. Retrieve current decisions, dependencies, holds, attempts and evidence beyond any clipped preview. Verify ownership, WIP and changed revisions. Recheck affected readiness only and continue the next eligible action from the verified checkpoint.
 
-> Recover the reuse decision from Dev notes. Recheck changed assumptions and complete any missing reuse search before adding functionality.
+> Recover the reuse decision and prior verification attempts from Dev notes. Recheck changed assumptions and complete any missing reuse search before adding functionality or carrying forward a blocker.
+
+**Include in both start and resume prompts**
+
+> Before creating tools, escalating or stopping, find existing scripts, test profiles, fixtures, runbooks and successful runs by purpose. Apply [reuse before blocking](roles/REPOSITORY_AGENT.md#reuse-before-blocking). If one method fails, try authorized alternatives and continue independent checks. Report what each method actually proved, not what the runner called it. Keep unmet requirements visible.
 
 Follow [start or resume](HYBRID_AGENT_KANBAN_WORKFLOW.md#start-or-resume), [reuse before creation](roles/REPOSITORY_AGENT.md#reuse-before-creation) and [autonomous execution](HYBRID_AGENT_KANBAN_WORKFLOW.md#autonomous-execution). Do not request routine exports or reconstruct the entire project.
 
