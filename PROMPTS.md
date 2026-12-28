@@ -8,11 +8,15 @@ Use the applicable [repository agent](README.md#roster). A single approved deliv
 
 > Own and deliver repository epic `<journey name> - <Dashboard or Backend>` from `<approved pinned scope or link>` through verified staging. Reconcile `<board/task ID if known>` using authorized Kanban lookups. Select relevant code, infrastructure, data and contract references at the actual revisions. Record existing behavior, remaining discovery and **Ready when** on the canonical card. Execute the next eligible activity without routine approval. `<Limits or exceptions, if any.>`
 
+> Assume the capability may already exist, even for a new system. Search by purpose before planning. Inspect every candidate with more than 85% purpose overlap. Reuse verified behavior first; add only the missing behavior after documenting why configuration, composition and extension cannot meet the need.
+
 **Resume**
 
 > Resume `<board/task ID or repository epic>`. Retrieve current decisions, dependencies, holds, attempts and evidence beyond any clipped preview. Verify ownership, WIP and changed revisions. Recheck affected readiness only and continue the next eligible action from the verified checkpoint.
 
-Follow [start or resume](HYBRID_AGENT_KANBAN_WORKFLOW.md#start-or-resume) and [autonomous execution](HYBRID_AGENT_KANBAN_WORKFLOW.md#autonomous-execution). Do not request routine exports or reconstruct the entire project.
+> Recover the reuse decision from Dev notes. Recheck changed assumptions and complete any missing reuse search before adding functionality.
+
+Follow [start or resume](HYBRID_AGENT_KANBAN_WORKFLOW.md#start-or-resume), [reuse before creation](roles/REPOSITORY_AGENT.md#reuse-before-creation) and [autonomous execution](HYBRID_AGENT_KANBAN_WORKFLOW.md#autonomous-execution). Do not request routine exports or reconstruct the entire project.
 
 **Status only**
 

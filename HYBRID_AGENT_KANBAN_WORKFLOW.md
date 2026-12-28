@@ -23,6 +23,8 @@ Use the authorized live board directly. Exports are dated fallback evidence, not
 3. **Inspect.** Use [index-first discovery](roles/REPOSITORY_AGENT.md#index-first-code-discovery). Trace only the relevant journey from actor to result. Compare actual caller and handler at named revisions: method, identity, authorization, payload, errors and retry. Identify authoritative storage and any transition from the previous installation through deployment and recovery. Link the counterpart epic, owners, compatible pair or known conflict, and joint check. A source comparison is not runtime proof.
 4. **Check readiness.** Record the established facts, references, remaining question and next check under **Ready when** and **Dev notes**. Separate implementation dependencies from integration and live gates. A `done` or `archived` parent can satisfy scheduling without proving the result. Verify the required behavior; never revive archived work automatically. Keep intake non-dispatching until readback confirms IDs, owner, scope, holds, prerequisite direction and next eligible activity. Reconcile uncertain writes before retrying. Recheck affected assumptions after a merge, decision, failed check or changed dependency.
 
+Before implementation planning, apply [reuse before creation](roles/REPOSITORY_AGENT.md#reuse-before-creation). Record the verified reuse path or the remaining gap in **Dev notes**. A failing journey may mean an existing function is not wired in, not that a new function is needed. On resume, reuse current findings and check only changed or missing evidence.
+
 ## Autonomous execution
 
 Continue on the selected card without waiting for routine human input. Do not turn phases into new tasks.

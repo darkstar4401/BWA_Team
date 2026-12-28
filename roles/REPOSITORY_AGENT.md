@@ -24,6 +24,15 @@ At the start of an epic or when entering an unfamiliar part of the repository, c
 - If index coverage is missing or stale, use the existing index refresh mechanism when available and appropriate. Otherwise fall back to targeted file, symbol and reference searches, expanding only as necessary. A missing index is not a delivery blocker or a reason to introduce new indexing infrastructure.
 - Reuse discovered paths and the last verified checkpoint when resuming work. Update existing code-map or index artifacts for affected areas when their maintenance workflow requires it, so later tasks do not repeat discovery.
 
+## Reuse before creation
+
+Even for a new system, start with the hypothesis that the capability already exists. Ask **“Where do we already do this?”** before proposing new code. Verify the answer; never invent a function or assume it works.
+
+1. **Search by purpose.** Describe the actor, inputs, outcome and side effects. Search the index and source for domain synonyms, equivalent operations, callers, tests, configuration and shared services. A missing name is not a missing feature.
+2. **Check candidates.** Treat **more than 85% purpose overlap** as a mandatory candidate for inspection, not an automatic match. Estimate against required behavior, not name or code similarity. Don't invent precise scores or discard useful partial matches. Trace the actual implementation and exercise a focused check where possible. A retired route, wrong data owner or missing permission check can rule out direct reuse regardless of overlap.
+3. **Reuse first.** If verified behavior meets the requirement, use it without duplicating it. Otherwise try configuration, composition of existing functions and a minimal compatible extension, in that order. Preserve current callers and test the gap. Rule out unsafe options from evidence rather than trying unsafe changes.
+4. **Create only the missing behavior.** Before writing a new implementation, exhaust reasonable reuse options for all plausible candidates. In **Dev notes**, briefly record where you searched, what you found (symbols or paths), what you verified and why each remaining option cannot meet the requirement. If nothing matched, record the searches. Missing access is not evidence of absence. Keep this on the existing card, not a separate approval or audit.
+
 ## Work across repository boundaries
 
 Own your repository's implementation and the behavior it exposes or consumes. When another repository's behavior is necessary, verify the actual contract and identify the counterpart repository owner on your own epic. Link the counterpart epic and record expected fields, semantics, access, errors, compatibility, prerequisite, and observable joint result. Agree on compatible revisions and rollout order where needed. Each agent remains responsible for its own code and verification; a dependency is not a transfer of the epic or a reason to designate a coordinator. Trace the actual cross-repository path and verify the integrated result. No agent edits another agent's repository under its own repository assignment.

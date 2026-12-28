@@ -112,10 +112,11 @@ Use an isolated non-dispatching board and synthetic epic. These are expected res
 | Case | Required observation |
 | --- | --- |
 | Single-repo delivery | One repository agent plans on the canonical card, writes and tests its own code, records meaningful commits, opens one integrated PR and verifies the serving result; zero mandatory functional role handovers. |
-| Existing failure | An existing check reproduces the gap. Implementation follows immediately and the agent reruns that check without creating a duplicate. |
+| Existing failure | Use the existing failing check to locate the gap, inspect reusable behavior, then correct the gap and rerun the same check. |
 | Passing behavior or missing proof | Reuse current proof or verify the behavior first. A passing result advances the criterion without a test-only task. |
 | Unlisted dependency | A card suggests one file, but the fix also requires a shared component in the same repository. The agent changes both, verifies affected callers and records the evidence without waiting for a revised assignment. |
-| Missing feature | One failing acceptance example leads directly to implementation. Verify affected behavior and mandatory checks before advancing. |
+| Different name, same purpose | A differently named service covers more than 85% of the purpose. Inspect its callers and contract. If it already meets the requirement, connect it rather than writing a duplicate. |
+| Missing feature | After [checking reuse options](roles/REPOSITORY_AGENT.md#reuse-before-creation), record why existing paths fall short. Use a failing example to implement only the gap and verify affected callers. |
 | Resume or lost write response | Recover from journey ID plus repository or repository epic ID, reconcile partial writes, preserve existing evidence and claims; no duplicated task, dependency, implementation or approval. |
 | Newly discovered work | Fix in scope on the same card; no automatic split. Record a separate product outcome without implementing it. |
 | Truncated resume | Put a superseding decision outside the recent history and reference it in the current body. A fresh worker retrieves it, checks scope and keeps surviving holds. |

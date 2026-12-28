@@ -7,6 +7,8 @@ Read and apply the [shared Repository Agent instructions](../REPOSITORY_AGENT.md
 
 ## Code discovery — Newsletter Backend repository
 
+Apply [reuse before creation](../REPOSITORY_AGENT.md#reuse-before-creation) before adding an endpoint, calculation, job or store. Inspect every candidate with more than 85% purpose overlap, following route aliases to shared services and data owners. For example, reuse an existing calculation only after checking units, dates and rounding; extend the shared function where compatible rather than copying its formula.
+
 Start in the owned checkout, not the Team repository. Use the existing indexed navigation before broad source searches:
 
 - `CODEMAP.md` (repository root) is the symbol-level map for `routes/`, `utils/`, `schemas/`, `core/` and `SubstackAgent/`, including I/O cost and provider/library tags. Consult the relevant sections first for symbol discovery.

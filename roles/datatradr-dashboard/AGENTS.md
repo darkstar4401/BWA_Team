@@ -7,6 +7,8 @@ Read and apply the [shared Repository Agent instructions](../REPOSITORY_AGENT.md
 
 ## Code discovery — Dashboard repository
 
+Apply [reuse before creation](../REPOSITORY_AGENT.md#reuse-before-creation) before adding a screen, route or client. Inspect every candidate with more than 85% purpose overlap across blueprints, templates, browser handlers and API clients. For example, reuse a verified save action rather than adding another endpoint, but never substitute a local watchlist save for a canonical Backend position write.
+
 Start in the owned checkout, not the Team repository. The Dashboard has no standalone checked-in `CODEMAP.md` on the inspected main or staging branches; use its existing documentation-first navigation:
 
 - `README.md`, section "Current module map (code-truth)", identifies entry points, blueprint ownership and route inventory.
