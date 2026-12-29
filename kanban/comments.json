@@ -3099,5 +3099,12 @@
   "author": "default",
   "created_at": 1798535040,
   "body": "Authorized follow-up: update the existing BWA_Team scripts/kanban_snapshot.py itself, owned/executed by default. Minimal scope: pin snapshot input to active bwa-rb01 board and derive manifest source_db from the same source to prevent metadata drift. Reuse dedicated clean BWA_Team-kanban-snapshots worktree; operational target kanban/board-state per repository snapshot convention, no application/main/staging changes. Acceptance: execute existing script normally with no override, verify remote task/body and manifest identity, check unchanged run is a no-op. Existing scanner and export behavior preserved. Missing prior coverage: wrong default source and hardcoded metadata. No unrelated script redesign."
+ },
+ {
+  "id": 444,
+  "task_id": "t_586d94ea",
+  "author": "default",
+  "created_at": 1798535118,
+  "body": "Snapshot follow-up VERIFIED: BWA_Team kanban/board-state commit 6c3b6ac992ba58e6f831692751eab80f88b8ea69 updates scripts/kanban_snapshot.py to bwa-rb01 read-only source and derives manifest source_db from DB_PATH; README updated. Normal execution committed/pushed; repeat returned no board changes, exit 0. Fetched remote source, manifest, target task body and all manifest counts verified; worktree clean. Live crontab directly invokes this exact modified file using /usr/bin/python3 at 26 */4 * * *; executed that exact scheduled command manually, exit 0/no changes. No second installed copy or scheduler change needed. Future cron firing not yet observed. Staging application acceptance remains pending."
  }
 ]
