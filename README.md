@@ -25,6 +25,8 @@ For the shared agent room, copy the [workshop purpose and shared facts](WORKSHOP
 
 The [approved continuous MVP delivery, incident recovery and scope control instructions](CONTINUOUS_MVP_DELIVERY.md) define one ongoing responsibility, not a new backlog or an activated scheduler.
 
+Use the [automation inventory](AUTOMATION_INVENTORY.md) to discover existing verification and monitoring candidates, their safety boundaries and dated runtime evidence. Recheck the target revision and execution receipts; an inventory entry is not proof that a tool is installed, safe to run or successfully scheduled.
+
 ## Using profile instructions
 
 The checked-in definitions are the desired role policy, not proof of installed profiles. Each new profile must load the complete shared instructions and its own AGENTS.md, plus its target repository context. Do not load other repository profiles as one persona. The repository root alone selects no agent.
