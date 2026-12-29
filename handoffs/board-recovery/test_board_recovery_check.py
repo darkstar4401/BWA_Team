@@ -21,7 +21,7 @@ Covered acceptance criteria:
      exactly once, net zero. Retry (no new events) does not double count.
      Missing baseline -> unknown (baseline established). Incomplete history
      -> unknown. Failed read must not advance the checkpoint.
-  2. Preserved shape — PM-only mention with dynamic fields, status snapshot
+  2. Preserved shape — Hermes-only mention with dynamic fields, status snapshot
      (todo count included), verbatim safety instructions, atomic UTC
      receipts carrying the event watermark, fail-closed reads.
   3. Reused reviewed logic — TODO dwell 24h/48h/unknown aging, rate-limit
@@ -265,8 +265,10 @@ class TodoFlowTests(FixtureBase):
         self.assertEqual(code, 0)
         self.assertEqual(out.count("event 20"), 0)
         self.assertEqual(out.count("event 21"), 0)
-        self.assertIn("opening 2 + entries 0 - exits 0 = closing 2", out)
-        self.assertIn("net 0", out)
+        self.assertEqual(out, "")  # unchanged is silent; retain local flow proof
+        receipt = self.receipts()[-1].read_text()
+        self.assertIn("opening 2 + entries 0 - exits 0 = closing 2", receipt)
+        self.assertIn("net 0", receipt)
         state = json.loads(state_path(self.receipt_dir).read_text())
         self.assertEqual(state["event_watermark"], 21)
 
@@ -349,7 +351,7 @@ class ReceiptTests(FixtureBase):
         first = self.receipts()
         self.assertEqual(len(first), 1)
         content = first[0].read_text()
-        self.assertIn("@datatradr-pm", content)
+        self.assertIn("@hermes", content)
         self.assertIn("Event watermark: 12", content)
         self.add_events([event(20, "t_b", "status", {"status": "todo"},
                                created_at=NOW - 3600)],
@@ -410,14 +412,14 @@ class PreservedShapeTests(FixtureBase):
         code, out = invoke(self.db, self.receipt_dir)
         self.assertEqual(code, 0)
         self.assertTrue(out.startswith(
-            "@datatradr-pm — Four-hour board recovery check (default board). "))
+            "@hermes — Four-hour board recovery check (bwa-rb01). "))
         self.assertIn("running: 0 (none)", out)
         self.assertIn("ready: 1 (t_b)", out)
         self.assertIn("blocked: 0 (none)", out)
         self.assertIn("triage: 0 (none)", out)
         self.assertIn("todo: 2 (t_a, t_c)", out)
-        self.assertIn("Orchestrator: reread each candidate before acting.", out)
-        self.assertIn("Preserve single-writer ownership.", out)
+        self.assertIn("Read-only observation, not authorization.", out)
+        self.assertIn("Preserve single-writer ownership,", out)
 
 
 class DwellReuseTests(FixtureBase):
@@ -433,7 +435,7 @@ class DwellReuseTests(FixtureBase):
         db = self._todo_card("t_1", 24 * 3600)
         code, out = invoke(db, self.receipt_dir)
         self.assertEqual(code, 0)
-        self.assertIn("must record the wait reason", out)
+        self.assertIn("wait-reason threshold reached", out)
         self.assertIn("source event 10", out)
 
     def test_under_24h_stays_silent(self):
@@ -447,7 +449,7 @@ class DwellReuseTests(FixtureBase):
         db = self._todo_card("t_3", 48 * 3600)
         code, out = invoke(db, self.receipt_dir)
         self.assertEqual(code, 0)
-        self.assertIn("must dispose of the card", out)
+        self.assertIn("disposition threshold reached (no automatic action)", out)
 
     def test_unknown_entry_age_is_informational(self):
         db = make_db(
@@ -552,7 +554,7 @@ class WipTests(FixtureBase):
                                  for i, r in enumerate(rows)])
         code, out = invoke(db, self.receipt_dir)
         self.assertEqual(code, 0)
-        self.assertIn("WIP (default board):", out)
+        self.assertIn("WIP (bwa-rb01):", out)
         self.assertIn("3 running", out)
         self.assertIn(">2", out)
 
@@ -563,7 +565,7 @@ class WipTests(FixtureBase):
                                  for i, r in enumerate(rows)])
         code, out = invoke(db, self.receipt_dir)
         self.assertEqual(code, 0)
-        self.assertNotIn("WIP (default board):", out)
+        self.assertNotIn("WIP (bwa-rb01):", out)
 
 
 # --------------------------------------------------------------------------
@@ -571,7 +573,7 @@ class WipTests(FixtureBase):
 # --------------------------------------------------------------------------
 
 class DynamicMentionRoutingTests(FixtureBase):
-    """Finding 1: board-derived values render inert single-line (PM only)."""
+    """Finding 1: board-derived values render inert single-line (Hermes only)."""
 
     def test_board_derived_handles_render_inert_single_line(self):
         invoke(self.db, self.receipt_dir)  # baseline
@@ -593,9 +595,9 @@ class DynamicMentionRoutingTests(FixtureBase):
         con.close()
         code, out = invoke(self.db, self.receipt_dir)
         self.assertEqual(code, 0)
-        # The only mention token left is the literal PM prefix.
+        # The only mention token left is the literal Hermes prefix.
         self.assertEqual(out.count("@"), 1)
-        self.assertIn("@datatradr-pm", out)
+        self.assertIn("@hermes", out)
         # Creator handle, hold handle and newline group handle are de-fanged.
         self.assertIn("(at)datatradr-appdev", out)
         self.assertIn("waiting for (at)datatradr-ba", out)
@@ -740,7 +742,8 @@ class CitationUniquenessTests(FixtureBase):
         self.assertEqual(out.count("event 21"), 1)
         # Retry: no flow recount of the window (dwell may retain aging refs).
         code, retry = invoke(self.db, self.receipt_dir)
-        self.assertIn("entries 0 - exits 0", retry)
+        self.assertEqual(retry, "")
+        self.assertIn("entries 0 - exits 0", self.receipts()[-1].read_text())
 
     def test_24h_aging_window_event_cited_once(self):
         self._window(86400)

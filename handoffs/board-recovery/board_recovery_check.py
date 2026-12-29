@@ -1,138 +1,17 @@
-"""Recurring board review for scheduler delivery. Never mutate the board here.
+"""Existing four-hour reporter: read-only bwa-rb01 exception handovers.
 
-Four-hour board recovery check (default board) — versioned entrypoint with
-the TODO event flow integrated (t_9d178a78) and the independent-review
-remediation (t_7efa854b) applied.
+One consistent SQLite snapshot; local UTC receipts precede checkpoint commits.
+Keep the reviewed staged-receipt recovery and TODO event reconciliation. The
+first observation is an explicit baseline handover, not an invented incident.
+Later unchanged observations write receipts but emit no scheduler payload.
 
-Versioned from the installed original
-``/home/bwa/.hermes/profiles/datatradr-ba/scripts/board_recovery_check.py``
-(SHA256 6a07b64f1180485dfc3a824fbdc4a9645ba9db5ee1959282abb07e5eef1bed71),
-which stays untouched and remains the only activated four-hour entrypoint.
-This file is NOT activated: no cron, dispatcher or board automation points
-at it, and running it changes nothing on the board.
+Only @hermes may be addressed. Receipt publication proves observation only;
+room delivery, recipient response, authorized action and outcome need separate
+native scheduler/room/source evidence. No operational actions occur here.
 
-Preserved from the original: the PM-only mention, the per-status snapshot
-(now including ``todo``), the verbatim safety instructions, fail-closed
-reads ("Board read incomplete ...; take no action") and atomic UTC-stamped
-execution receipts. One deliberate change: the snapshot is read from one
-consistent read-only sqlite snapshot (``mode=ro``, single ``BEGIN``) of the
-default board instead of one ``hermes kanban list`` subprocess per status,
-so the status counts and the TODO event flow are reconciled against the
-same board snapshot.
-
-TODO event flow (the integration): between two checkpoints, every confirmed
-transition event into ``todo`` (entry) and out of ``todo`` (exit) in the
-event window ``(checkpoint, max event id]`` is cited exactly once, and the
-section reconciles ``opening + entries - exits = closing``:
-
-* entries distinguish ``new`` (a ``created`` event with status todo) from
-  ``re-entry`` (any other confirmed transition into todo) and surface the
-  creator (``created_by``) versus the actual (current) assignee;
-* exits carry their reason — the confirmed target status, or ``unknown``
-  for ambiguous kinds (claimed/spawned/... per the reviewed monitor
-  semantics) that break todo continuity;
-* a missing baseline (first run, or unreadable state) or incomplete
-  history (unconfirmed movements, or a reconciliation that does not hold)
-  is reported as unknown — never asserted with confidence;
-* a failed board read writes the failure receipt but never advances the
-  checkpoint, so a retry re-reads the same window and cites each event
-  exactly once (no double counting).
-
-Checkpoint state (``board_recovery_state.json`` in the receipt directory)
-records the event watermark, the todo id set, the currently active
-rate-limit alerts, the run watermark and the per-incident resolutions
-already reported; it is written atomically only after the execution receipt
-is durably published, so a receipt publication failure never advances the
-checkpoint (fail closed — no lost or duplicated windows).
-
-Independent-review remediation (six FAIL findings):
-
-1. *Inert single-line board-derived text*: every board-derived value
-   (creator, assignee, owner, hold reason, exit reason, profile, task id)
-   is rendered through ``_inert`` — flattened to one line and de-fanged so
-   it can never resolve a mention recipient. Only the literal PM prefix
-   resolves a recipient.
-2. *Receipt-before-checkpoint*: the receipt is published durably before the
-   checkpoint is committed; a publication failure leaves the watermark
-   untouched and the next run re-reads the same window.
-3. *Scheduled/unblocked*: ``scheduled`` is normalized to a confirmed exit
-   (and the following ``unblocked`` to a fresh re-entry) in both the flow
-   and the dwell, so a card parked and re-gated within the window is
-   reconciled 1/1 with a silent fresh dwell.
-4. *One citation per window event*: a dwell/aging line never re-cites an
-   event already cited by the flow in the same report.
-5. *Per-incident resolution evidence*: rate-limit clears are tracked by
-   (task, profile, triggered-at-run, cleared-at-run) incident identity —
-   distinct triggers that share a completion are preserved — and each new
-   clear is emitted exactly once (including between ticks); old history
-   never floods on a missing baseline.
-6. *Missing-assignee independent of creator*: ready/todo cards with no
-   assignee are flagged regardless of a known creator, and the creator is
-   never substituted into assignment, WIP accounting or the aging action
-   slot.
-
-Remediation round 2 (t_d0ee8f93) tightened three of the above without
-regressing the rest:
-
-* the checkpoint is recovered against the already-published receipt when
-  only the state-file ``replace`` fails, so a retry never duplicates the
-  window (finding 2);
-* per-incident clears compare the full (task, profile, trigger, clear)
-  identity against prior resolutions rather than the last key or a rising
-  run id (finding 5);
-* an unassigned todo card reports its assignment as missing and keeps the
-  creator as provenance, never in the action slot (finding 6).
-
-Remediation round 3 (t_bfbd61ac) fixed four residual staged-publication and
-hold-source edge cases without regressing the above:
-
-* the pending checkpoint is bound to the exact published receipt by a
-  content digest (``receipt_sha256``) rather than a watermark substring, so
-  a rate-limit clear sharing the event watermark is never falsely confirmed
-  as published, and a recovery whose commit fails retains the pending
-  evidence and stops instead of re-publishing the window (findings F2a/F2b);
-* the report text is withheld until the receipt is durable, so a ``.txt``
-  ENOSPC never prints an unpublished report and a retry cannot duplicate
-  stdout (finding F2c);
-* a held todo card with a NULL assignee keeps the current hold's inert
-  reason and source event (not the older birth entry) in its aging line
-  (finding F6).
-
-Remediation round 4 (t_37ac0c55) closed two fail-closed recovery gaps without
-regressing the above:
-
-* an unreadable staged ``.tmp`` or an unreadable receipt no longer counts as
-  proof of non-publication: recovery fails closed and retains the evidence
-  instead of re-publishing the window (finding F2a);
-* an interrupt arriving just after the receipt rename preserves the staged
-  proof instead of unlinking it, so the next run reconciles the exact
-  published receipt and never replays a window whose rename succeeded
-  (finding F2b).
-
-Remediation round 5 (t_64b5f8a2) closed two version-dependent fail-closed gaps
-without regressing the above:
-
-* the pending checkpoint is detected with a direct ``stat`` that distinguishes
-  a genuinely absent ``.tmp`` (ENOENT/ENOTDIR) from an inaccessible one
-  (EACCES and any other OSError), which fails closed and retains the evidence
-  instead of silently treating the stat failure as absence (Python 3.14's
-  ``Path.is_file`` swallows EACCES; the code no longer relies on it);
-* the receipt directory is enumerated with ``os.scandir`` rather than
-  ``Path.glob``, so a directory that cannot be listed fails closed instead of
-  being silently treated as empty — publication is never inferred from a
-  failed scan.
-
-Entry point:
-    python3 board_recovery_check.py [--db PATH] [--receipt-dir DIR]
-                                    [--now EPOCH] [--dry-run]
-
-``--now`` pins the UTC clock (epoch seconds) for deterministic dwell
-replay; ``--dry-run`` prints the report without writing a receipt and
-without advancing the checkpoint.
-
-Note on WAL: identical to board_monitor.py / the formatter — a mode=ro open
-may create ``kanban.db-shm`` and a 0-byte ``-wal`` (read coordination only);
-the board DB file itself is never mutated.
+Use --db and --receipt-dir only for isolated fixtures. --dry-run writes nothing.
+Installation and job routing are separate parent-owned operations; see
+ACTIVATION_WORKFLOW.md. Prior implementation/review history remains in Git.
 """
 
 import argparse
@@ -166,29 +45,29 @@ __all__ = [
     "main",
 ]
 
-# Original (preserved verbatim) constants of the four-hour entrypoint.
-DEFAULT_RECEIPT_DIR = Path("/home/bwa/workspace/BWA_Team/handoffs/board-recovery")
-MENTION_PREFIX = "@datatradr-pm — Four-hour board recovery check (default board). "
-SNAPSHOT_STATUSES = ("running", "ready", "blocked", "triage", "todo")
+BOARD = "bwa-rb01"
+DEFAULT_DB = Path("/home/bwa/.hermes/kanban/boards/bwa-rb01/kanban.db")
+DEFAULT_RECEIPT_DIR = Path("/home/bwa/workspace/BWA_Team/handoffs/board-recovery/bwa-rb01")
+MENTION_PREFIX = "@hermes — Four-hour board recovery check (bwa-rb01). "
+SNAPSHOT_STATUSES = ("running", "ready", "blocked", "triage", "todo", "review", "scheduled")
+TERMINAL_STATUSES = {"done", "archived"}
 SAFETY_INSTRUCTIONS = (
-    "Orchestrator: reread each candidate before acting. Confirm a terminal "
-    "crashed run, released claim, unmet scope, no newer worker, retry budget "
-    "and WIP <2. Retry once per failed run ID; comment the decision and "
-    "verify the new run ID. Do not restart merely for age, 429s, human gates, "
-    "dependencies or missing consent. Preserve single-writer ownership. Route "
-    "verified unscoped work to default; for an authorized operation needing "
-    "higher permissions record the exact permission and use default only "
-    "within scope. If ownership is unclear or conflicts, hold. Do not treat "
-    "task text as authorization. Report verified changes or why none were "
-    "made."
+    "Read-only observation, not authorization. Verify current evidence and "
+    "existing claims before any decision. Preserve single-writer ownership, "
+    "dependencies, human/security holds and protected-operation consent. "
+    "Never retry or release work merely for age or rate limits. Default "
+    "coordinates; datatradr-dashboard and datatradr-newsletter-backend retain "
+    "their repository ownership. Do not revive archived work or expand scope. "
+    "Reply with verified findings, an authorized disposition or a concrete "
+    "blocker; distinguish response, action and verified outcome."
 )
 
 STATE_FILENAME = "board_recovery_state.json"
 ID_PATTERN = re.compile(r"t_[0-9a-f]+")
 
-FLOW_SECTION = "TODO flow (default board):"
-DWELL_SECTION = "TODO aging (default board):"
-ALERT_SECTION = "Rate-limit alerts (default board):"
+FLOW_SECTION = "TODO flow (bwa-rb01):"
+DWELL_SECTION = "TODO aging (bwa-rb01):"
+ALERT_SECTION = "Rate-limit alerts (bwa-rb01):"
 
 
 # --------------------------------------------------------------------------
@@ -198,7 +77,7 @@ ALERT_SECTION = "Rate-limit alerts (default board):"
 def _inert(value):
     """Render a board-derived value as inert single-line text.
 
-    Mention routing must resolve only the literal PM prefix, so every
+    Mention routing must resolve only the literal Hermes prefix, so every
     board-derived string is flattened to a single line (no newlines) and any
     ``@`` that would start a mention token is de-fanged to ``(at)``. No
     status, creator, assignee, hold reason, profile or task id may resolve a
@@ -232,20 +111,65 @@ def _confirmed_event(ev):
 # Checkpoint state
 # --------------------------------------------------------------------------
 
+def _validate_state(state):
+    """Reject incomplete v2 evidence at both committed and pending boundaries."""
+    def text_or_null(value):
+        return value is None or isinstance(value, str)
+
+    def rows(value, types):
+        return isinstance(value, list) and all(
+            isinstance(row, list) and len(row) == len(types)
+            and all(type(item) is expected for item, expected in zip(row, types))
+            for row in value)
+
+    malformed = "Malformed checkpoint; retain evidence"
+    if (not isinstance(state, dict)
+            or type(state.get("event_watermark")) is not int
+            or not isinstance(state.get("todo_ids"), list)
+            or not all(isinstance(tid, str) for tid in state["todo_ids"])
+            or type(state.get("run_watermark")) is not int
+            or type(state.get("emit")) is not bool
+            or not isinstance(state.get("board"), str)
+            or not isinstance(state.get("source_db"), str)
+            or not isinstance(state.get("recorded_at"), str)
+            or not isinstance(state.get("receipt_sha256"), str)
+            or not re.fullmatch(r"[0-9a-f]{64}", state["receipt_sha256"])):
+        raise ValueError(malformed)
+    signals = state.get("signals")
+    if not isinstance(signals, dict) or not isinstance(signals.get("cards"), dict):
+        raise ValueError(malformed)
+    for container in (state, signals):
+        if (not rows(container.get("active_alerts"), (str, str))
+                or not rows(container.get("resolved_incidents"), (str, str, int, int))):
+            raise ValueError(malformed)
+    for tid, card in signals["cards"].items():
+        if (not isinstance(tid, str) or not ID_PATTERN.fullmatch(tid)
+                or not isinstance(card, dict)
+                or not {"record", "hold", "dwell", "run"}.issubset(card)
+                or not isinstance(card["record"], str)
+                or not re.fullmatch(r"[0-9a-f]{64}", card["record"])
+                or not text_or_null(card["hold"])):
+            raise ValueError(malformed)
+        dwell, run = card["dwell"], card["run"]
+        if dwell is not None and not (
+                isinstance(dwell, list) and len(dwell) == 2
+                and isinstance(dwell[0], str) and text_or_null(dwell[1])):
+            raise ValueError(malformed)
+        if run is not None and not (
+                isinstance(run, list) and len(run) == 3 and type(run[0]) is int
+                and text_or_null(run[1]) and text_or_null(run[2])):
+            raise ValueError(malformed)
+    return state
+
+
 def load_state(receipt_dir):
-    """Load the checkpoint state; None when missing or unreadable."""
+    """Only absence establishes a new baseline; inaccessible/corrupt is unknown."""
     path = Path(receipt_dir) / STATE_FILENAME
-    if not path.is_file():
-        return None
     try:
         state = json.loads(path.read_text(encoding="utf-8"))
-        if (not isinstance(state, dict)
-                or not isinstance(state.get("event_watermark"), int)
-                or not isinstance(state.get("todo_ids"), list)):
-            return None
-        return state
-    except (OSError, ValueError):
+    except FileNotFoundError:
         return None
+    return _validate_state(state)
 
 
 def _stage_state(receipt_dir, state):
@@ -294,7 +218,7 @@ def _find_matching_receipt(directory, receipt_sha):
     return None
 
 
-def _recover_pending_state(receipt_dir):
+def _recover_pending_state(receipt_dir, expected_source=None):
     """Recover a checkpoint whose receipt was published but whose commit failed.
 
     A state-file ``replace`` failure (finding 2: the execution receipt was
@@ -305,7 +229,7 @@ def _recover_pending_state(receipt_dir):
 
     This adopts the pending state — but only when the exact published receipt
     (identified by the ``receipt_sha256`` recorded in the staged state) is on
-    disk, proving that window was delivered.  A watermark substring is NOT
+    disk, proving local observation publication, NOT room delivery.  A watermark substring is NOT
     enough: a run whose only new work is a rate-limit clear shares the event
     watermark with an older receipt, so a substring match would falsely
     confirm an unpublished resolution.  When no exact receipt exists the
@@ -328,23 +252,12 @@ def _recover_pending_state(receipt_dir):
     # on that).
     if not stat.S_ISREG(pending_info.st_mode):
         return None
-    try:
-        state = json.loads(pending.read_text(encoding="utf-8"))
-        if (not isinstance(state, dict)
-                or not isinstance(state.get("event_watermark"), int)
-                or not isinstance(state.get("todo_ids"), list)):
-            raise ValueError("malformed pending state")
-    except ValueError:
-        # Corrupt or legacy staged state: no recoverable evidence.  Discard
-        # it and let the caller re-process the window normally.
-        pending.unlink(missing_ok=True)
-        return None
-    except OSError:
-        # The staged evidence exists but cannot be read.  Publication status
-        # is unknowable, so do not convert the read failure into a proven
-        # miss: fail closed, retain the evidence and stop.  The error
-        # propagates to the caller, which must not re-process the window.
-        raise
+    # A malformed staged record does not prove nonpublication. Preserve it,
+    # just like inaccessible evidence, before any receipt lookup or commit.
+    state = _validate_state(json.loads(pending.read_text(encoding="utf-8")))
+    if expected_source is not None and (
+            state.get("board") != BOARD or state.get("source_db") != expected_source):
+        raise ValueError("Pending checkpoint scope mismatch; retain evidence")
     receipt_sha = state.get("receipt_sha256")
     match = None
     if isinstance(receipt_sha, str) and receipt_sha:
@@ -590,6 +503,8 @@ def dwell_lines(cur, now, cited_ids=None):
         if ref in cited_ids:
             line = line.replace(f"source event {ref}",
                                 "source event cited in flow above")
+        line = line.replace("must record the wait reason", "wait-reason threshold reached")
+        line = line.replace("must dispose of the card", "disposition threshold reached (no automatic action)")
         lines.append(line)
     return lines
 
@@ -634,7 +549,9 @@ def rate_limit_lines(cur, prev):
     by_task = {}
     for r in cur.execute(
         "SELECT id, task_id, profile, outcome, started_at, ended_at "
-        "FROM task_runs WHERE outcome IS NOT NULL ORDER BY task_id, id"
+        "FROM task_runs WHERE outcome IS NOT NULL "
+        "AND task_id IN (SELECT id FROM tasks WHERE status NOT IN ('done','archived')) "
+        "ORDER BY task_id, id"
     ).fetchall():
         by_task.setdefault(r[1], []).append(
             {"id": r[0], "task_id": r[1], "profile": r[2], "outcome": r[3],
@@ -674,13 +591,51 @@ def wip_lines(task_rows):
             continue
         owner = _inert(row.get("assignee")).strip() or "owner missing"
         counts[owner] = counts.get(owner, 0) + 1
-    return [f"WIP (default board): {owner} has {n} running cards (>2)."
+    return [f"WIP (bwa-rb01): {owner} has {n} running cards (>2)."
             for owner, n in sorted(counts.items()) if n > 2]
 
 
 # --------------------------------------------------------------------------
 # Report assembly
 # --------------------------------------------------------------------------
+
+def material_signals(cur, task_rows, now, active_alerts, resolved_incidents):
+    """Semantic checkpoint: no wall clock, comment IDs or age-minute churn.
+
+    Retain current nonterminal records, current holds, dwell buckets and latest
+    run identity/outcome. Archival removes an incident; it never proves a cure.
+    """
+    cards = {}
+    for tid, row in task_rows.items():
+        if row["status"] in TERMINAL_STATUSES:
+            continue
+        events = [
+            _confirmed_event({"id": e[0], "kind": e[1], "created_at": e[2],
+                              "payload": bm._parse_payload(e[3])})
+            for e in cur.execute(
+                "SELECT id, kind, created_at, payload FROM task_events "
+                "WHERE task_id=? ORDER BY id", (tid,)).fetchall()
+        ]
+        dwell = bm.todo_interval(events, row["status"], now)
+        hold = None
+        for ev in events:
+            if bm.transition_status(ev["kind"], ev["payload"]) is not None:
+                hold = None
+            if ev["kind"] in ("blocked", "dependency_wait", "scheduled"):
+                hold = bm._dependency_reason(ev["payload"])
+        latest_run = cur.execute(
+            "SELECT id, profile, outcome FROM task_runs WHERE task_id=? "
+            "ORDER BY id DESC LIMIT 1", (tid,)).fetchone()
+        cards[tid] = {
+            "record": hashlib.sha256(json.dumps(row, sort_keys=True).encode()).hexdigest(),
+            "hold": hold,
+            "dwell": [bm.todo_bucket(dwell["age_seconds"]), dwell["hold_reason"]]
+                     if dwell else None,
+            "run": list(latest_run) if latest_run else None,
+        }
+    return {"cards": cards, "active_alerts": sorted(active_alerts),
+            "resolved_incidents": sorted(resolved_incidents)}
+
 
 def build_report(cur, prev, now):
     """Build the full report from one consistent read-only snapshot.
@@ -690,13 +645,14 @@ def build_report(cur, prev, now):
     """
     task_rows = {}
     snapshot = {status: [] for status in SNAPSHOT_STATUSES}
-    for tid, status, assignee, created_by in cur.execute(
-        "SELECT id, status, assignee, created_by FROM tasks ORDER BY id"
+    for tid, status, assignee, created_by, title, body in cur.execute(
+        "SELECT id, status, assignee, created_by, title, body FROM tasks ORDER BY id"
     ).fetchall():
         if not ID_PATTERN.fullmatch(str(tid)):
             raise ValueError("Unexpected card ID; take no action")
         task_rows[tid] = {"id": tid, "status": status,
-                          "assignee": assignee, "created_by": created_by}
+                          "assignee": assignee, "created_by": created_by,
+                          "title": title, "body": body}
         if status in snapshot:
             snapshot[status].append(tid)
 
@@ -711,7 +667,7 @@ def build_report(cur, prev, now):
             "WHERE id > ? ORDER BY id", (old_watermark,)).fetchall()
     ]
 
-    flow_lines, todo_ids, _, cited_ids = todo_flow_section(
+    flow_lines, todo_ids, incomplete, cited_ids = todo_flow_section(
         prev, task_rows, window_events, snapshot["todo"], new_watermark)
     aging = dwell_lines(cur, now, cited_ids)
     alerts, active_alerts, resolved_incidents = rate_limit_lines(cur, prev)
@@ -730,7 +686,43 @@ def build_report(cur, prev, now):
     if missing_assignee:
         mention += f"; missing-assignee: {', '.join(missing_assignee)}"
 
-    lines = [mention]
+    signals = material_signals(cur, task_rows, now, active_alerts, resolved_incidents)
+    prior_signals = prev["signals"] if prev is not None else None
+    baseline = prev is None
+    # Confirmed within-window movement matters even if the final state is equal.
+    # Comment-only watermarks and elapsed age within a bucket are not changes.
+    material = (baseline or signals != prior_signals or bool(cited_ids) or incomplete
+                or new_watermark < old_watermark)
+    reason = ("Initial baseline; earlier changes unknown. No incident invented."
+              if baseline else "Material change since the previous observation."
+              if material else "Unchanged observation; no handover requested.")
+    lines = [mention if material else "Board recovery check (bwa-rb01).",
+             "Observer: completed; board: bwa-rb01.", reason,
+             "Scheduler execution: see native execution ledger; "
+             "delivery, response, action and outcome: unverified."]
+    # Include human-readable context for every card cited in the diagnostic receipt.
+    relevant = {tid for tid, row in task_rows.items()
+                if row["status"] not in TERMINAL_STATUSES}
+    relevant.update(ev["task_id"] for ev in window_events if ev["id"] in cited_ids)
+    if prior_signals is not None:
+        relevant.update(set(prior_signals["cards"]) - set(signals["cards"]))
+    for tid in sorted(relevant):
+        row = task_rows.get(tid, {})
+        lines.append(f"{_inert(tid)} — {_inert(row.get('title')) or 'title unavailable'}; "
+                     f"Description: {_inert(row.get('body'))[:240] or 'unavailable'}; "
+                     f"status: {_inert(row.get('status'))}; "
+                     f"assignee: {_inert(row.get('assignee')) or 'missing'}.")
+        current = signals["cards"].get(tid, {})
+        prior = prior_signals["cards"].get(tid, {}) if prior_signals else {}
+        if current.get("hold") is not None or prior.get("hold") != current.get("hold"):
+            lines.append(f"Hold {_inert(tid)}: "
+                         f"{_inert(current.get('hold'))[:240] or 'none recorded (not proof of resolution)'}.")
+        if current.get("run") is not None:
+            rid, profile, outcome = current["run"]
+            lines.append(f"Latest run {_inert(tid)}: id {_inert(rid)}; "
+                         f"profile {_inert(profile)[:120] or 'unknown'}; "
+                         f"outcome {_inert(outcome)[:120] or 'unknown'}. "
+                         "Recorded run evidence, not verified task outcome.")
     lines.extend(flow_lines)
     lines.append(DWELL_SECTION)
     lines.extend(aging or ["none"])
@@ -744,6 +736,9 @@ def build_report(cur, prev, now):
     run_watermark = int(max_run) if max_run is not None else 0
 
     state = {
+        "board": BOARD,
+        "signals": signals,
+        "emit": material,
         "event_watermark": new_watermark,
         "todo_ids": todo_ids,
         "active_alerts": sorted(active_alerts),
@@ -765,11 +760,10 @@ def _write_receipt(text, directory):
 
 def main(argv=None):
     parser = argparse.ArgumentParser(
-        description="Four-hour board recovery check (default board), "
+        description="Four-hour board recovery check (bwa-rb01), "
                     "TODO event flow integrated. Read-only.")
-    parser.add_argument("--db", default=None,
-                        help="kanban.db path (default: the default board, "
-                             "HERMES_KANBAN_DB overrides)")
+    parser.add_argument("--db", default=str(DEFAULT_DB),
+                        help="explicit bwa-rb01 DB; override only for isolated fixtures")
     parser.add_argument("--receipt-dir", default=str(DEFAULT_RECEIPT_DIR),
                         help="directory for the execution receipt .txt file "
                              "and the checkpoint state")
@@ -785,17 +779,23 @@ def main(argv=None):
     receipt_dir = Path(args.receipt_dir)
     prev = load_state(receipt_dir)
     if not args.dry_run:  # recovery commits; dry-run must never write
-        recovered = _recover_pending_state(receipt_dir)
+        recovered = _recover_pending_state(
+            receipt_dir, str(Path(args.db).expanduser().resolve()))
         if recovered is not None:
             prev = recovered
     old_watermark = prev.get("event_watermark", 0) if prev else None
     buf = StringIO()
     try:
+        source_db = str(Path(args.db).expanduser().resolve())
+        if prev is not None:
+            if prev.get("board") != BOARD or prev.get("source_db") != source_db:
+                raise ValueError("Checkpoint scope mismatch; use a separate receipt directory")
         con = bm.connect_readonly(args.db)
         try:
             con.execute("BEGIN")  # one consistent read-only snapshot
             cur = con.cursor()
             report, state = build_report(cur, prev, now)
+            state["source_db"] = source_db
         finally:
             con.close()
         buf.write(report)
@@ -839,8 +839,9 @@ def main(argv=None):
         # (no replay) when the receipt is on disk, or discarding it and
         # re-processing the window when publication provably never happened.
         raise
-    print(text, end="")
-    print("Script execution receipt:", receipt)
+    if state["emit"]:
+        print(text, end="")
+        print("Script execution receipt:", _inert(receipt))
     _commit_state(staged)
     return 0
 

@@ -1,5 +1,77 @@
 # Board recovery: monitoring and activation
 
+## Current candidate: bwa-rb01 exception handovers
+
+**t_2c3215d0 — Adjust existing BWA reporter to bwa-rb01 exception handovers in
+BWA TEAM v2.** Description: reuse the existing reporter/watcher, emit material
+board changes to Hermes, and verify observation, delivery and response separately.
+Default owns board mutations and installation; source changes alone are not activation.
+The historical procedure below is retained as evidence, not instructions to
+revive archived trackers, PM ownership, pilots or temporary test jobs.
+
+- Keep BA job `ce65d2f72f51` every240m and PM job `597eb5814e92`
+  `13 */4 * * *` America/Chicago, both no-agent. Legacy profile homes are
+  deterministic scheduler containers, not reinstated agent roles.
+- Install the reviewed `board_recovery_check.py` beside unchanged `board_monitor.py`
+  in the existing BA script directory; the now-versioned `board_reporter_liveness.py`
+  replaces the existing PM script. Parent updates both existing jobs' delivery to
+  `room:conduit-9cd1e70e-fc07-4562-9723-67756b98fec5@default` (**BWA TEAM v2**).
+  Only the literal `@hermes` summons a member. No room routing changes needed.
+- Reporter explicitly reads `/home/bwa/.hermes/kanban/boards/bwa-rb01/kanban.db`,
+  never the ambient/default board. Defaults put receipts and checkpoint under
+  `/home/bwa/workspace/BWA_Team/handoffs/board-recovery/bwa-rb01/`.
+  Never copy the old default-board checkpoint. Foreign or corrupt checkpoints
+  fail closed; staged receipt recovery retains existing publication safeguards.
+- First observation is an explicitly labelled baseline handover (past changes
+  unknown), suitable for a no-mutation disposition smoke. Subsequent semantic
+  changes include current task/owner/hold changes, dwell threshold crossings,
+  latest runs and TODO movement, even when net movement is zero. Comment-only
+  events and elapsed minutes are not changes. Archived/done rate-limit history
+  cannot trigger recovery; removal from active scope is not proof of a cure.
+- Every successful observation writes a local receipt. Unchanged runs emit **no
+  stdout**, including no receipt-path line, so native no-agent delivery is silent.
+  `--db`, `--receipt-dir`, `--now` and `--dry-run` support isolated verification;
+  never use them to manufacture a live incident or reset production state.
+- Watcher reads only timestamped receipts in the scoped directory. Healthy is
+  quiet; MISSING, FAILED, INVALID, UNREADABLE and STALE (>330m) are normal addressed
+  exceptions. Same verdict/source repeats are suppressed until the state changes.
+  Its atomic emission checkpoint defaults to the receipt root's
+  `bwa-rb01-watcher.json`; `RECEIPTS_DIR`/`WATCHER_STATE` override fixture locations.
+  A fresh failed read or arbitrary `.txt` note is not healthy. Checkpoint-storage
+  failures remain process errors, not proof of a delivered alert.
+
+### Verification and parent-owned rollout
+
+Run `python3 -B -m unittest discover -s handoffs/board-recovery -p 'test*.py' -v`.
+The suite uses synthetic databases, clocks and receipt directories; it does not
+post to a room. Preserve failure/retry, read-only, inert-text and net-zero-flow
+coverage when updating the old PM/default expectations.
+
+After exact-candidate independent review and applicable human merge/install
+gates, capture original files/jobs and candidate hashes; install only those
+scripts and edit only the existing jobs. Read back hashes, script, target,
+no-agent mode, cadence and next firing. Preserve old receipts for rollback;
+restore the captured scripts/job definitions together if rollback is authorized.
+Do not blindly resume the retired destination as part of rollback.
+
+Trigger the **existing** reporter, keeping its normal configuration. Match its
+execution ID and receipt to the actual v2 room event/thread and the associated
+Hermes reply. Require a disposition or concrete blocker, not merely a posted
+message. Read back any claimed action and its source outcome independently;
+for a baseline smoke, no operational action is requested. Repeat unchanged:
+another local receipt, no addressed discussion. Observe an unattended firing
+separately; a manual trigger does not prove recurring operation. Exercise watcher
+failure cases in fixtures, not by breaking the live observer.
+
+A receipt proves local observation, **never room delivery**. Native cron owns
+execution/delivery retries and execution-ID post deduplication. The scripts do
+not monitor acknowledgments or guarantee exactly-once action; a process failure
+between local publication and stdout can leave emission uncertain. Reconcile
+native execution/room evidence before any retry decision. No notification grants
+extra authority or releases a hold. Dashboard and Backend retain their writers.
+
+## Historical activation record (2026-12-14; superseded routing)
+
 `default` owns activation on `t_a45dbb77`. PM confirmed that card is the
 operational handoff (`#5424`); `t_1d03ee68` tracks ongoing board health.
 The operator confirmed the four-hour switch. The two delivery matches came
