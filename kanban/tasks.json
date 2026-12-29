@@ -366,7 +366,7 @@
  {
   "id": "t_aa3178e3",
   "title": "QA \u00b7 Harden UI audit runner and add auth + portfolio-report journey tests",
-  "status": "running",
+  "status": "triage",
   "assignee": "datatradr-dashboard",
   "priority": 0,
   "completion_contract": "local-only",
@@ -444,13 +444,13 @@
  {
   "id": "t_c48e5985",
   "title": "BWA Team \u00b7 Reconcile delivery scope, recovery and trustworthy metrics",
-  "status": "ready",
-  "assignee": "default",
+  "status": "blocked",
+  "assignee": "datatradr-pm",
   "priority": 0,
   "completion_contract": "local-only",
   "created_by": "datatradr",
   "created_at": 1798564725,
-  "started_at": null,
+  "started_at": 1798574848,
   "completed_at": null,
   "body": "## Deliverable\nExecute the five user-approved optimization priorities: reconcile obsolete acceptance scope on existing records; improve checkpoint-to-integrated-delivery recovery; classify concentrated block/review loops; restore trustworthy freshness and attribution in existing metrics; evaluate tuning only after comparable delivery evidence exists.\n## Ready when\nCurrent board bwa-rb01 inventoried across all states; no matching current optimization card. BWA_Team fetched main fcc0602ddf46fc0bed8ed7200f3f061895060e7d. Root AGENTS.md and memory-bank absent; governing equivalents README, roles/REPOSITORY_AGENT.md, HYBRID_AGENT_KANBAN_WORKFLOW.md and DELIVERY_MODEL.md read, current task is handoff. Shared checkout dirty and must remain untouched.\n## Done when\nCanonical acceptance and recovery records are current and read back; exact loop causes and safe dispositions evidenced; existing metrics path exercised with fresh target-board results and attribution/unknowns correctly labeled, or an explicit independently verified remaining blocker; minimal necessary source changes reviewed and published through repository gates. Full completion requires resolving required metrics blockers, not just documenting them. Tuning eligibility verdict recorded without speculative model/context changes.\n## Acceptance\nPreserve historical proof, active ownership and human review/integration/merge/deploy gates. No duplicate feature cards or restarts, no deprecated newsletter product requirements, no new reporting framework or CI stack. Distinguish source, paired, deployment and journey proof. Existing metrics must identify observation time, board, provenance, missing values and exact run/session attribution; stale summaries cannot masquerade as current.\n## Dev notes\nDefault interactive sole board writer; read-only delegates investigate metrics and loops. Explicit hold prevents automatic dispatch, not manual approved execution. BWA_Team source target main in isolated worktree; application source remains with existing writers, target staging. User confirmed BWA_Team as the source home for the existing metrics collectors, with Default/operator responsible for installation after reviewed source merge. This resolves source/installation ownership only; it does not activate ingestion, change schedules or waive review/merge/tool gates. Adopt and repair existing collectors through the repository workflow, not a new reporting framework. No other-profile configuration/cron/skills/model changes, live application writes, credentials, grants, merge or deployment. Any runtime installation remains subject to source-first merge and tool approval gates.\n## RED\nExisting audit Dec29 reports stale summaries, missing acceptance denominator and repeated block/review events; fresh board already shows some resolved incidents. Reproduce current gaps before fixes. Existing reusable coverage: Team workflow scenarios, existing collectors/tests and event/session receipts (not yet executed). Missing coverage: exact freshness/board/attribution failure regressions if current collectors lack them.\n## GREEN\nRead back exact card changes; focused existing tests plus intended regression tests for demonstrated defects, independent exact-diff review, normal publication checks. Record actual command outputs, revisions, pending gates and unknowns here. Model/context settings remain unchanged absent comparable verified deliveries."
  },
@@ -574,7 +574,7 @@
  {
   "id": "t_f7bfc989",
   "title": "QA-012 \u00b7 Backend #178 \u2014 repair portfolio PUT alias and private errors",
-  "status": "blocked",
+  "status": "ready",
   "assignee": "datatradr-newsletter-backend",
   "priority": 0,
   "completion_contract": "local-only",

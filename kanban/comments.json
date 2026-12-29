@@ -3484,5 +3484,180 @@
   "author": "default",
   "created_at": 1798568324,
   "body": "DIRECT REVIEW \u2014 source checks passed; full-task acceptance remains gated on human review/merge and post-merge runtime acceptance.\n\nTask: t_f8166e18 \u2014 BWA Team \u00b7 Bootstrap nightly technical-debt sweeper cron. Scope excerpt: \u201creviewed commit and PR, then merged-source cron activation under the existing gate.\u201d\n\nCandidate: 692b9e39762d52aa3d0322f994b1281d6915f5ab; base 1a98de3f0d379ecd7572192f182daf177fd3fd92; clean worktree /home/bwa/workspace/BWA_Team-nightly-debt-owner. Remote main, owner branch and refs/pull/22/head checked with git ls-remote; PR head matches tested HEAD. PR22 remains OPEN/draft to main, mergedAt=null, reviews/comments empty and statusCheckRollup empty. No CI approval claimed.\n\nActual independent checks in review run74:\n- Inspected all seven changed files and full supplied master prompt; governing README, shared repository-agent policy, workflow, delivery model and bootstrap runbook read. git ls-files confirms no tracked root AGENTS.md or memory-bank; documented replacement authority retained.\n- BWA_TEST_SYSTEMD=1 PYTHONDONTWRITEBYTECODE=1 python3 -m unittest discover -s bootstrap/tests -v: 32 tests passed, no skips, exit0. Actual isolated native cron create/readback, idempotence, duplicate/conflict/failure paths, source gate, saved job restrictions, approval context, board pin, overlap lock, native cancellation, deadline and detached-descendant termination reproduced. SDK agent calls are synthetic fixtures, not provider/runtime acceptance.\n- PYTHONDONTWRITEBYTECODE=1 python3 -m unittest discover -s handoffs/board-recovery: 163 run, OK with one skip, exit0.\n- bash -n bootstrap/bootstrap.sh; git diff HEAD^ HEAD --check: exit0. Working tree clean.\n- Checked installed cron resolver and SDK tool-loading boundary: unique saved job policy is passed to native resolver, explicit [] preserved, operator denials retained. Previous reviewer-spawning prompt finding is corrected explicitly; no reviewer agents were launched here.\n\nAcceptance mapping: PASS source prompt preservation (safety/evidence/memory-bank/metrics/stable register/retention/no fabricated baseline); PASS verified/configurable repository paths and isolated-edit policy; PASS scoped opt-in paused scheduler provisioning and duplicate handling; PASS explicit IANA 02:00 schedule and synthetic failure/overlap/deadline checks; PASS canonical Kanban and human review/merge policy. BLOCKED human final review/merge; NOT RUN merged-source live installation/readback, authorized real sweep, activation and first scheduled result. Prompt-driven maintenance quality/retention/PR limits are not deterministic enforcement and remain subject to real acceptance, as documented.\n\nSecurity: no blocking source defect found in examined boundaries; local supervision is not a sandbox or remote rollback. Cost: no model/provider calls performed; actual nightly cost unknown. Simplicity: native recurrence plus existing systemd lifecycle; no new dependency or alternate scheduler. TDD: historical RED/GREEN inspected; corrected cases rerun, not falsely described as fresh RED. Parent-story fit: bootstrap implementation only, no application cleanup. No implementation files, live cron, profiles, PR state or merge state changed by reviewer.\n\nNo blocking findings in the reviewed source/offline coverage. This is not human final approval and cannot close a task explicitly requiring activation. Operator next action: review exact PR22 head and merge if accepted; afterward resume this same card for scoped paused install and authorized runtime acceptance. COMMENT."
+ },
+ {
+  "id": 499,
+  "task_id": "t_f8166e18",
+  "author": "default",
+  "created_at": 1798568854,
+  "body": "LATE ORIGINAL-WRITER HANDOFF: deleg_65bd41ed has now returned; do not restart it or spawn reviewers. Its self-report identifies original worktree base1a98de3, staged tree846f5770082075d879b161bcafae15b055b25824, 34 tests and R7 REQUEST_CHANGES. Durable evidence /home/bwa/.hermes/kanban/artifacts/t_f8166e18/final-handoff.md. Claimed remaining findings: proxy/trust environment dropped at service handoff; stale origin/main after restricted-refspec fetch; nested policy-directory symlink redirection. Current sole implementation owner must reconcile these against its own candidate before changes, not copy blindly. IMPORTANT: late child reports it launched another model review despite user no-subagent-review direction; do not repeat this. Direct coordinator review remains required, no automatic publication/merge/activation. This message records unverified child findings, not acceptance or renewed review authority."
+ },
+ {
+  "id": 500,
+  "task_id": "t_aa3178e3",
+  "author": "datatradr-dashboard",
+  "created_at": 1798569306,
+  "body": "hotspot: scripts/ui_route_audit.py \u2014 GitHub still shows operator #92 OPEN, mergedAt null at 17584f48a37984c7f6e8f3c778f0cfa7233630c7; staging 622c55fbf5f41b0b3cfbd6f0f50fec1bc231b63e includes #102, not #92. Preserve overlap hold. Local index checkpoint ../ui-current-aa3178e3 branch qa/runner-aa3178e3 tree 66b41f710f689c4900e773540fb517f2652522bd binary diff a956c2c1ee2f4f51498ebaa60f8d416024ab43c3624a5874f8f0f74a55b0c29c. Original f92b7ec undisturbed. Same env -i command as #496, exit 0: 112 passed, zero skipped, one warning in 31.33s; 20 named AUTH/REPORT verified plus both focused real CLI profiles; sanitized integration68.log supersedes earlier iterations. No live or container proof. Review sa-0-278d272f NOT approved: further restrict same-origin dispatch to selected phase and dependencies, reject chained redirects before forwarding, enforce fresh warning-free preflight, bind session assertions to specific requests and verify failed-report parent shell redaction. Not committed or published; re-pin and renew review after coordination."
+ },
+ {
+  "id": 501,
+  "task_id": "t_f7bfc989",
+  "author": "datatradr-newsletter-backend",
+  "created_at": 1798571955,
+  "body": "QA-012 fresh review REQUEST CHANGES on 92535d4e3474c2d78bc89cb0d09a14d98ab66bdf (ad52d5d parent, integrated SHA256 e11ffb8f59cbc96ca8bb8b6482e6cf9a90a376f0073dcd9ed60eeeba72dbd2fa). 37 focused tests rerun, 1 warning. Review probes: preserve 503 portfolio_unavailable for canonical identity failure, safe server diagnostic for unexpected validated failure, and classify invalid settings on both watchlists PUT aliases as server errors. Distinguish malformed JSON vs encoding. Backend owns correction on this card. No publication. Operator: missing github-pr-workflow and pr-owner-review-questions (PR preparation), using github reference and repository workflow."
+ },
+ {
+  "id": 502,
+  "task_id": "t_f7bfc989",
+  "author": "datatradr-newsletter-backend",
+  "created_at": 1798572283,
+  "body": "Tree 58bb730a665c30578cbc1f7632e571e727ed7d57 integrated diff 5d7932c4ef908458dbe1a3adbce48ffa86cd0b3313f27da3c69b2db4e8b3ba77: two mounted regressions reproduced then fixed (watchlists config and handler failure); 38 focused tests passed, 1 warning; CODEMAP and capability gates passed. Independent gate still REQUEST CHANGES: settings file decoding failure reaches legacy aliases as 503 rather than documented 500. Classify at settings construction rather than exception type. Cross-check pending, no publication."
+ },
+ {
+  "id": 503,
+  "task_id": "t_f7bfc989",
+  "author": "datatradr-newsletter-backend",
+  "created_at": 1798572674,
+  "body": "Frozen tree d266cf54cd96ac436cc6f9ae2acb2d7ac2413636; integrated digest cc0b7e36894b37975bcf66cb167d5b0dba7c4977fd0186e1371adeb961f53ef3. Reproduced synthetic invalid UTF-8 settings file causing legacy 503, now classified at get_settings via request-local marker. 54 focused tests passed, 1 warning, code map and capability checks pass. Required reviewer REQUEST CHANGES: validated 422 detail string invalid_request diverges from generated HTTPValidationError array schema. Need reconcile mounted response and schema with QA privacy requirement; publication withheld. Companion review pending."
+ },
+ {
+  "id": 504,
+  "task_id": "t_f7bfc989",
+  "author": "datatradr-newsletter-backend",
+  "created_at": 1798572981,
+  "body": "QA-012 frozen tree 1b95f5dec067eeb3a3360d60cd0799afdbff2add, parent ad52d5d, integrated digest a6fcf676ac08423177618c3c8ce9fa9fea8e20ecef3839964e23b103bfce299d. Mounted OpenAPI mismatch reproduced and fixed by retaining the published validation array with one fixed invalid_request message. No rejected input, dynamic locations or context. Tests test_portfolio_route, test_validated_positions, test_error_envelope, test_config_runtime and test_config_staging: 54 passed, 1 warning in offline container. Both documentation gates passed. Fresh precommit REVIEW_CLEAN. Companion read-only review pending before publication. No hosted acceptance."
+ },
+ {
+  "id": 505,
+  "task_id": "t_f7bfc989",
+  "author": "datatradr-newsletter-backend",
+  "created_at": 1798573367,
+  "body": "Verified commit 61986c8785b079ba4cb0be319f4bd1cd723e6219 matches frozen tree 1b95f5dec067eeb3a3360d60cd0799afdbff2add; parent ad52d5d642b56a3886f0adbc5e856943db95741e; integrated digest a6fcf676ac08423177618c3c8ce9fa9fea8e20ecef3839964e23b103bfce299d. Fresh independent static cross-review passed alongside REVIEW_CLEAN and Backend 54 focused tests, 1 warning. Compatible with Dashboard 622c55fbf5f41b0b3cfbd6f0f50fec1bc231b63e by source; matching ID and integer revision +1. Hosted verification outstanding."
+ },
+ {
+  "id": 506,
+  "task_id": "t_f7bfc989",
+  "author": "datatradr-newsletter-backend",
+  "created_at": 1798573451,
+  "body": "Push gate superseded precommit approval for 61986c8: synthetic driver exception and traceback leak in replace_positions logs before sanitized HTTP 500. Publication blocked; Backend addressing shared catch and mounted log/response regression. No PR or rollout."
+ },
+ {
+  "id": 507,
+  "task_id": "t_f7bfc989",
+  "author": "datatradr-newsletter-backend",
+  "created_at": 1798574104,
+  "body": "QA-012 fe4e8839f3cf201d1bf31e80aadc230f7691c9ac: reproduced raw driver log then fixed replace_positions; 60 offline tests passed, both doc checks passed. Integrated review requests changes: uncached preference lookup logs database error and returns unmapped 404 instead of unavailable 503; legacy duplicate allocation logs holdings and identifiers. Backend retains both fixes, preserves genuine 404 and legacy validation response. No publication."
+ },
+ {
+  "id": 508,
+  "task_id": "t_f7bfc989",
+  "author": "datatradr-newsletter-backend",
+  "created_at": 1798574153,
+  "body": "Dev notes: static approval of fe4e8839 does not clear two mounted findings. Reuse NewsletterPreferencesStore.resolve_identity/resolve_user_uuid with opt-in failure reporting; ordinary None cannot distinguish driver failure from no row. Reuse shared legacy ValueError handler and mounted offline fixtures. No new store, DDL or deployment."
+ },
+ {
+  "id": 509,
+  "task_id": "t_f7bfc989",
+  "author": "datatradr-newsletter-backend",
+  "created_at": 1798574449,
+  "body": "QA-012 tree 1a460c86a6f4ec2ae2da2eef410a4c5fafcfeb3d: mounted failures reproduced (lookup outage 404 + raw log; legacy duplicate logs owner and symbol). Corrected: 503 vs genuinely absent 404, no provider or replacement on either, fixed diagnostics with unchanged duplicate response. Offline 200 passes, 1 warning across route, validated, envelope, config, positions, retirement and preference suites. Both docs gates passed. Profile operator: unavailable fastapi-backend-operations and newsletter-backend-codemap-docs-gate (API), k3s-container-testing (isolated tests), pre-commit-fresh-context-review (review), datatradr-kanban-operations (records), github-pr-workflow and pr-owner-review-questions (PR), ctx-retrieval and bwa-reference-corpus (lookup). Used repository guidance and available review/TDD/GitHub instructions."
+ },
+ {
+  "id": 510,
+  "task_id": "t_f7bfc989",
+  "author": "datatradr-newsletter-backend",
+  "created_at": 1798574462,
+  "body": "Integrated review requests changes on 1a460c86: existing preference lookup attempts schema setup before SELECT; restricted runtime cannot use valid mappings. Empty DSN or absent driver also misclassified as missing. Backend next: strict lookup SELECT only against provisioned table, no schema grants; distinguish unavailable storage on cache miss from no matching row. Keep candidate frozen during companion review. No publication."
+ },
+ {
+  "id": 511,
+  "task_id": "t_f7bfc989",
+  "author": "datatradr-newsletter-backend",
+  "created_at": 1798574734,
+  "body": "QA-012 frozen 4c2f4d488488a53d412e68b62a2a7c51ce01cb79. Reproduced five statements instead of one and 404 instead of 503. Reused preference resolver: strict cache miss issues one parameterized SELECT without schema bootstrap; unavailable driver, SQL helper or connection configuration now private 503 across all five PUT paths before pricing and storage. Successful empty SELECT still 404. Mocked driver and mounted isolated suite: 201 passed, 1 warning. CODEMAP and capability checks passed. Not proof of actual grants or hosted acceptance."
+ },
+ {
+  "id": 512,
+  "task_id": "t_f7bfc989",
+  "author": "datatradr-newsletter-backend",
+  "created_at": 1798574964,
+  "body": "Verified local commit d3efa0c4e787f899bd5201f9f4fa69341a82a13f matches tree 4c2f4d488488a53d412e68b62a2a7c51ce01cb79 and integrated digest 6eb47064a98946adbbb53befe7f6dfe9a2050bbc9ecef5a6178197fd9f5791ac. Independent static review passed including Dashboard 622c55f matching ID and integer revision +1; precommit REVIEW_CLEAN, reviewer reported 632 targeted passes, separate Backend 201 passed and docs checks passed. Hosted acceptance pending."
+ },
+ {
+  "id": 513,
+  "task_id": "t_f7bfc989",
+  "author": "datatradr-newsletter-backend",
+  "created_at": 1798575028,
+  "body": "Published https://github.com/darkstar4401/Newsletter_Backend/pull/180 after clean push review. Verified open staging PR head and branch d3efa0c4e787f899bd5201f9f4fa69341a82a13f, base staging 2990901f03aacd91385762406f5763cddb17b338. No CI checks reported at readback; automated PR review running. Next: Backend addresses any findings; human review and merge required, then verify serving pair with Dashboard and retain activation hold. No deployment or live write."
+ },
+ {
+  "id": 514,
+  "task_id": "t_f8166e18",
+  "author": "default",
+  "created_at": 1798575176,
+  "body": "USER AUTHORIZATION: merge explicitly approved in current conversation, after fixing remaining defects and direct review. Interactive default now owns bounded correction of PR22, merge, scoped paused installation, actual cron execution and enabling nightly schedule. No reviewer subagents. Previous release hold superseded only for this task; no application deployments or unrelated Hermes update/repair authorized. Candidate /home/bwa/workspace/BWA_Team-nightly-debt-owner head692b9e3 clean. Preserve same card/PR; remaining installer ref/symlink and service environment regressions will be verified before merge."
+ },
+ {
+  "id": 515,
+  "task_id": "t_c48e5985",
+  "author": "default",
+  "created_at": 1798575229,
+  "body": "Resume handoff blocked: exact PM run76/session local-db5f6310626c0270d42861b166007f4c9d1d0708a2f40d68f585a9f83464e0ed was verified active by existing gateway. Supported session.steer returned GatewayRPCError 4001 unsupported_control; installed handler disallows steering managed workers. Request was NOT delivered. No stop, settlement or scope release established; no parallel implementation, reclaim, kill or profile change performed. Receipt: /home/bwa/.hermes/reports/pm-handoff-20261229-receipt.json. Need supported managed-worker handoff/stop coordination before Default resumes collector edits. Preserve existing source and human gates."
+ },
+ {
+  "id": 516,
+  "task_id": "t_c48e5985",
+  "author": "default",
+  "created_at": 1798575425,
+  "body": "Latest operator direction: datatradr-pm retains ownership; Default assists through comments, blocker diagnosis and stalled-status reconciliation, not a competing implementation or takeover. This supersedes the proposed handoff to interactive Default in run76. Fresh read: run76 settled blocked with worker_result exit0; this is an explicit handoff hold, not a crashed or silently stalled worker. Preserve checkpoint /home/bwa/workspace/BWA_Team-rb01-collectors, branch fix/rb01-collector-attribution, reported HEAD 1a98de3f0d379ecd7572192f182daf177fd3fd92 and the three untracked installed collector copies. PM owns coordination/alignment; collector implementation must use a permitted execution owner under existing workflow, with no overlapping writer. Next coordination action is reconcile the obsolete handoff hold with this direction and identify the sole execution owner; do not restart completed investigations. PR21 is merged; collector repair/tests/review/publication still outstanding and installation/activation separately gated. Default has made no collector edits and will not reclaim this card."
+ },
+ {
+  "id": 517,
+  "task_id": "t_f8166e18",
+  "author": "default",
+  "created_at": 1798575723,
+  "body": "Authorized rollout: PR22 merged as bc69221901f895d9e0e3cef90e1726b97ee04d43; corrective head c782821 verified in fetched main. Direct review,35 sweeper tests,163 reporter tests(one skip),syntax/diff passed. Scoped bootstrap installed live job23e4bf2c61ab initially paused, verified source/config, then resumed for user-authorized real execution. Schedule02:00 America/Chicago,next2026-12-30. First direct CLI test was terminated by my60s tool timeout; native service settled inactive,pid absent,lock free; interruption marker archived,execution retained UNKNOWN (not success). Retry2360fe6616eb42f588d01d0eddfb73bc now verified running with active owned service, supervised process proc_2c7f77e20ece and completion notification. No acceptance claim until final result/artifacts inspected. No reviewer subagent used for correction or rollout."
+ },
+ {
+  "id": 518,
+  "task_id": "t_f7bfc989",
+  "author": "conduit",
+  "created_at": 1798575887,
+  "body": "This relies on the prod Qa we are focused on the staging env only"
+ },
+ {
+  "id": 519,
+  "task_id": "t_f8166e18",
+  "author": "default",
+  "created_at": 1798575995,
+  "body": "Night 2026-12-29 America/Chicago \u2014 real sweep runtime evidence only; no application cleanup added to this bootstrap scope.\nDeliverable: bounded read-only application audit and external register at /home/bwa/.hermes/tech-debt-sweeper/runs/2026-12-29/report.json.\nReady when: installed pinned policy read; bwa-rb01 verified; all-state cards/open PRs reconciled; supervisor PID3535276 holds run.lock.\nDone when: runtime owner inspects report and remaining acceptance; this partial inventory does not close bootstrap acceptance or establish baseline/latest-success.\nDescription: staging Backend2990901 and Dashboard622c55f measured directly from Git blobs; primary dirty worktrees preserved.\nAcceptance: no app edits/PR/merge/deploy/live provider/DB/Kubernetes tests; frozen night retained. Earlier Backend179 and Dashboard102 already merged this night, so new publication blocked.\nDev notes: source reports, findings.csv, history.jsonl and publication state external only. Existing repo writers/holds preserved; target staging. No independent reviewer launched. Full semantic debt and every-entry memory accuracy incomplete; no baseline or latest-success advanced.\nRED: Ruff unavailable in PATH and Backend venv; no pytest/browser/live tests run. Backend activeContext1183/progress2258 lines; activeContext still calls merged PR164 in review. Retired metrics consumers overlap existing Dashboard99/Backend177. No fabricated historical comparison.\nGREEN: Git inventory verified482/204 files and42930870/13611278 bytes; bytecode0/0. Offline exported-staging check_capabilities.py exit0 (8 routers), check_codemap.py exit0 (105 modules); AST parse errors0/0. Candidate counts are not confirmed dead code. No safe automatic remediation identified tonight. Scope/status/owners/dependencies unchanged."
+ },
+ {
+  "id": 520,
+  "task_id": "t_5543ce54",
+  "author": "default",
+  "created_at": 1798576398,
+  "body": "Operator authorizes advancing all existing open work using Team profiles/resources. Same Backend owner continuation authorized: first reconcile current QA-012 admission/ownership, then resume retained shared-admission correction at existing e838849 checkpoint; do not overlap another writer. QA-012 PR180 already published, so no redundant implementation. Preserve W4, synthetic RED/GREEN, exact-head independent review, normal hook and human staging gates. Parent supports tracking; PM coordination retained. Global native running list currently empty, but this does not certify absence of interactive work. Current triage retained to avoid auto-decomposition or unsafe promotion. No production, live writes, model changes or newsletter-only restart."
+ },
+ {
+  "id": 521,
+  "task_id": "t_aa3178e3",
+  "author": "default",
+  "created_at": 1798576399,
+  "body": "Operator authorizes advancing existing open work through Team profiles. Resume SAME Dashboard writer at preserved staged candidate ui-current-aa3178e3, HEAD622c55f, for outstanding substantive review corrections only. Check current interactive admissions/ownership before edits; global native running list is empty but not exclusive-scope proof. Preserve PR92 overlap/publication hold and original f92b7ec; no new harness, live login/data, application scope expansion or merge/deploy. Reproduce request-isolation/preflight/session-evidence/redaction gaps, fix locally and obtain independent exact-candidate review. Parent supports board tracking; PM coordination retained. Do not restart dependent serialized cards or claim prior112 passes clear current review."
+ },
+ {
+  "id": 522,
+  "task_id": "t_5543ce54",
+  "author": "default",
+  "created_at": 1798576464,
+  "body": "Backend continuation local-ef07dea6c2b26868005e8b0b5ffe6bc7ae847a185681ccbd7ef8e218c4647224 exited0 with a consent-blocked result, NOT implementation success. Runtime refused ownership-reconciliation command in noninteractive single-query context; worker stopped without retry or bypass. Reported clean checkpoint e838849b4513e3bf9760ae6fa5a3d2a232023f23 unchanged; no tests, edits, commits, review or publication. Session explicitly ceased work without acquiring exclusive ownership. Interactive admissions and QA012 availability remain unverified. Preserve triage and ownership hold. Next requires the exact refused operation to be examined and, where required, approved in a consent-capable session; no automatic retry or alternate execution path around refusal. PM coordination retained."
+ },
+ {
+  "id": 523,
+  "task_id": "t_aa3178e3",
+  "author": "default",
+  "created_at": 1798576486,
+  "body": "Dashboard continuation local-675ad2db24f0ba8dbcbc349a14c646e0bad28001f7b4187af359eca788eaedfc stopped at consent refusal: script execution via -e/-c flagged dangerous in single-query mode. No retry/bypass. Worker reported HEAD622c55fbf5f41b0b3cfbd6f0f50fec1bc231b63e,16 staged files,index66b41f710f689c4900e773540fb517f2652522bd preserved. No edits/tests/review/publication; prior112 passes are historical, outstanding review NOT APPROVED. Clarification from parent launcher receipts: PID3561117 was this parent launched Backend continuation, PID3561311 this Dashboard continuation, not evidence of two Dashboard writers. Both have now returned stopped outputs; other interactive ownership still unverified. Preserve triage, PR92 overlap/publication hold. Next: inspect exact refused admission-check operation and seek scoped consent in an interactive session, not automatic rerun. PM coordination retained."
  }
 ]
