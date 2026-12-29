@@ -3092,5 +3092,12 @@
   "author": "default",
   "created_at": 1798534721,
   "body": "EXECUTED by default: created hosted database portfolio_np using template0; revoked PUBLIC database access. Transactionally created staging/dev schemas; installed d37efba model v2 tables plus source preference/watchlist definitions, no rows copied or memberships invented. Created NOLOGIN restricted privilege roles portfolio_np_staging and portfolio_np_dev; no superuser/createdb/createrole/bypassrls. Fresh independent connection verified exact model v2 catalog with existing verifier in each schema, six empty tables per schema, own-schema USAGE true and cross-schema USAGE false. DB transaction committed; verification exit 0. Runtime credentials NOT issued, DSNs NOT changed, flags NOT flipped; staging still points to postgres.public. Chromium endpoint 9222 unavailable; authenticated deployed cross-app run not performed. Provisioning database/schema is verified, but runtime access/QA acceptance remains pending. Production application database/data and Kubernetes PostgreSQL untouched. Do not claim full staging acceptance or close broader journey gates."
+ },
+ {
+  "id": 443,
+  "task_id": "t_586d94ea",
+  "author": "default",
+  "created_at": 1798535040,
+  "body": "Authorized follow-up: update the existing BWA_Team scripts/kanban_snapshot.py itself, owned/executed by default. Minimal scope: pin snapshot input to active bwa-rb01 board and derive manifest source_db from the same source to prevent metadata drift. Reuse dedicated clean BWA_Team-kanban-snapshots worktree; operational target kanban/board-state per repository snapshot convention, no application/main/staging changes. Acceptance: execute existing script normally with no override, verify remote task/body and manifest identity, check unchanged run is a no-op. Existing scanner and export behavior preserved. Missing prior coverage: wrong default source and hardcoded metadata. No unrelated script redesign."
  }
 ]

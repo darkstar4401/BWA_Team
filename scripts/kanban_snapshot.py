@@ -16,7 +16,8 @@ import sqlite3
 import subprocess
 import sys
 
-DB = "file:/home/bwa/.hermes/kanban.db?mode=ro"
+DB_PATH = pathlib.Path("/home/bwa/.hermes/kanban/boards/bwa-rb01/kanban.db")
+DB = DB_PATH.as_uri() + "?mode=ro"
 WT = pathlib.Path("/home/bwa/workspace/BWA_Team-kanban-snapshots")
 OUT = WT / "kanban"
 BRANCH = "kanban/board-state"
@@ -93,7 +94,7 @@ def main():
     manifest = {
         "generated_at": datetime.datetime.now().astimezone().isoformat(timespec="seconds"),
         "counts": {k: len(v) for k, v in data.items()},
-        "source_db": "/home/bwa/.hermes/kanban.db",
+        "source_db": str(DB_PATH),
         "branch": BRANCH,
     }
     (OUT / "manifest.json").write_text(

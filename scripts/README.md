@@ -7,6 +7,11 @@ via system crontab (`26 */4 * * *`), commits only when board content changed,
 and aborts without committing if a credential-like pattern appears in the
 export.
 
+The source is explicitly pinned to the `bwa-rb01` board at
+`/home/bwa/.hermes/kanban/boards/bwa-rb01/kanban.db`, opened read-only.
+The manifest records that same path. The legacy root `kanban.db` is not
+this board; changing boards requires updating `DB_PATH` deliberately.
+
 ## Operator convention
 
 When the operator says **"refresh the shared Kanban"**, the intended action
