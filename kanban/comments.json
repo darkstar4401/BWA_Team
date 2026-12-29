@@ -3141,5 +3141,348 @@
   "author": "default",
   "created_at": 1798538137,
   "body": "PUBLISHED reviewed candidate: https://github.com/darkstar4401/BWA_Team/pull/20 OPEN -> main, head42810617e57752338df68e768b3ded75f089ba6e independently matches local HEAD, remote branch and pull ref. Normal commit/push, clean worktree. Independent review r2 APPROVE;163 tests run OK1 skipped; exact probes confirmed hold/run evidence and fail-closed malformed checkpoints. Evidence /home/bwa/.hermes/reports/bwa-reporter-v2/. Awaiting human merge; source-only completion, no live scripts/jobs changed. Remaining install and real execution/receipt/v2-room/reply/disposition proof plus unattended tick. Card not complete."
+ },
+ {
+  "id": 450,
+  "task_id": "t_586d94ea",
+  "author": "default",
+  "created_at": 1798558105,
+  "body": "Cleanup implementation checkpoint: Dashboard isolated branch fix/remove-retired-metrics-586d94ea removes active profile metrics POST and unused duplicate helper; removes dead path/timeout/lookback settings; shared presentation settings renamed to neutral PORTFOLIO_STARTING_VALUE/PORTFOLIO_UUID_HEADER with migration note. Backend removes route/slash alias, retirement interception and unused request schema; updates tests, route docs, README and old plan callsite. Current scoped analytics/calculation services preserved. RED: profile test made two unwanted requests; Backend OpenAPI still registered removed route. GREEN: Dashboard full suite 836 passed; Backend focused 313 passed and CODEMAP sync. Strict local-k3s production-image candidate: 2540 passed, 15 failed, 38 errors, 111 skipped. Unchanged d37efba baseline: 2561 passed, identical exact failure/error messages and skip set, same imageID/pip freeze; zero new failures or skips. Two new absent-route regressions replace 23 obsolete 410 cases. Container failures are retained, not waived or called green. Evidence: metrics-k3s-proof and metrics-k3s-baseline under Hermes scratch. Read-only independent reviewer dispatched; implementation remains default-owned and human merge/deploy held. PR publication waits for review; no cleanup deployed."
+ },
+ {
+  "id": 451,
+  "task_id": "t_586d94ea",
+  "author": "default",
+  "created_at": 1798558558,
+  "body": "PUBLICATION BLOCKER: independent read-only same-model review APPROVE/no blockers. Cleanup committed locally: Dashboard a0554406715198fa87e7829d4fc2da3294e800b1; Backend 56d27cea60f370be740db74f76e99598ae773c73 plus docs clarification 13a3fbc. Both branch pushes attempted through installed pre-push review gate; neither remote ref exists on readback, so no PR created. Dashboard push timed out during review after 180 seconds. Backend gate REQUEST_CHANGES assessed default main-to-candidate integrated diff (19145 lines), not staging-to-cleanup: reviewer explicitly found no new metrics-removal blocker but reported four inherited staging issues (DB destination validation; source-token/book binding; post-commit import response consistency; mixed-validity HTTP import batches). These are reviewer claims requiring separate adjudication, not independently confirmed here. Hook source unconditionally uses origin/HEAD merge-base for new branches and has no target-base option. Did not bypass hook, mutate origin/HEAD, or expand cleanup into unrelated fixes. Added requested 410-to-404/current analytics replacement contract note. Human decision needed on correcting target-aware hook review versus expanding inherited prerequisite scope. Current source remains local, runtime unchanged."
+ },
+ {
+  "id": 452,
+  "task_id": "t_586d94ea",
+  "author": "default",
+  "created_at": 1798560941,
+  "body": "User approved correcting target-aware pre-push review and publishing paired staging PRs. Bounded repository-local hook configuration change: for a new branch, resolve its configured origin merge target (currently refs/heads/staging), validate that remote ref exists, and review its merge-base; preserve existing remote-SHA review for branch updates and default-branch fallback when no configured target exists. No review bypass, origin/HEAD mutation, merge or deploy. Verify staging selection and fallback/update behavior before publication."
+ },
+ {
+  "id": 453,
+  "task_id": "t_9754a7c9",
+  "author": "default",
+  "created_at": 1798561515,
+  "body": "BLOCKED: Release reconciliation: source repair and populated staging report/refresh are verified; remaining REPORT acceptance requires the current journey harness and scoped fixtures for empty/cleared/unavailable, stale/foreign/revoked cases. Preserve existing interactive sole-writer ownership; cleanup must not launch a competing implementation worker. This replaces the obsolete rollout wait, not product authorization."
+ },
+ {
+  "id": 454,
+  "task_id": "t_ea333004",
+  "author": "default",
+  "created_at": 1798561631,
+  "body": "CLEANUP DECISION: close recovered rollout incident. Parent fresh kubectl read verifies generation84/84 ready1 image d37efba; audit health200 and exact image digest recorded; directly read hosted runtime receipt portfolio_np.staging with model/analytics200 and real browser login/report200. Original failure diagnosed in backend-168-rollout.md. Merged175 supersedes abandoned automatic migration; no TEMP grant/replay requirement remains. Direct children inspected: contract remains todo behind existing journey-authoring prerequisite now represented by t_aa3178e3 edge; persistence retains unfinished auth/contract/lifecycle parents. No runnable child should be released. Full journeys, network denial and unpublished integration not accepted by this closure."
+ },
+ {
+  "id": 455,
+  "task_id": "t_2c3215d0",
+  "author": "default",
+  "created_at": 1798561698,
+  "body": "ACTIVATED with explicit user approval; PR20 MERGED fcc0602. Installed scripts and both existing jobs verified targeting BWA TEAM v2 with original cadence/no_agent. Actual execution2a62b87019324630ae9fffffa2af3db9 completed/delivered; baseline receipt20261229T162516.810038Z.txt matches roomseq319. Parent received scheduled addressed prompt and responded with no-release disposition; associated replyseq320 and settledseq321 verified. Scope is reproduced in this shared room. Evidence /home/bwa/.hermes/reports/bwa-reporter-v2/activation/. Quiet-repeat preflight found real changes watermark1545->1549, so no repeat triggered or checkpoint advanced to manufacture silence. Remain open for actual unchanged run and unattended reporter/watcher ticks; cadence unchanged. Initial ephemeral helper failure diagnosed; native durable trigger used, no ledger edits. No application actions authorized by notification."
+ },
+ {
+  "id": 456,
+  "task_id": "t_586d94ea",
+  "author": "default",
+  "created_at": 1798561766,
+  "body": "PUBLISHED paired DRAFT PRs targeting staging: Dashboard #99 https://github.com/darkstar4401/BWA_Stock_Dashboard/pull/99 head a0554406715198fa87e7829d4fc2da3294e800b1; Backend #177 https://github.com/darkstar4401/Newsletter_Backend/pull/177 head 0a956b628b0e2d221df3fa80edb18c2b76bc50f5. Remote branch SHAs verified. User-approved local pre-push hooks now select configured integration target for new branches; synthetic staging/default/existing-remote/missing-target cases passed for both. Actual gates ran against cf8b58f/d37efba and returned REVIEW_CLEAN; no bypass. Backend reviewer documentation blocker corrected in CODEMAP, architecture and explicit 404 migration contract. Gate sessions local-6b5b59d5131e4569f50a2db83927b15cd3b287dab04613e89a0793a000cf8544 and local-4106b6a730f94e1fd6b2159daed7401985cdc9c4d7024881c4f2cdb6635bf1b2. PRs disclose container baseline failures, outstanding live configuration durability/two-owner proof and inherited review concerns. Human review/merge/post-deployment acceptance remain pending; no merge/deploy performed. Reviewer CLI also unexpectedly ran its pending Hermes auto-update/skill sync during invocation; no explicit cross-profile modification was requested by this task."
+ },
+ {
+  "id": 457,
+  "task_id": "t_b51dc9fa",
+  "author": "default",
+  "created_at": 1798561802,
+  "body": "USER ACCEPTANCE / SCOPE CORRECTION: During voice task review user directed: clarify this ticket, reduce scope to what was actually covered by evidence, then move to done. Applied to automation-login card only, not broader rebuild. Accepted bounded outcomes: merged88/91, historical187 offline regression passes, real staging login/report receipt. Credential-delivery isolation remains unverified as corrected and outside narrowed closure; no security fix or full current-runtime AUTH certification claimed. Direct child inspected: still gated by unfinished contract and lifecycle-harness cards. No new task, dispatch or live action."
+ },
+ {
+  "id": 458,
+  "task_id": "t_b51dc9fa",
+  "author": "default",
+  "created_at": 1798561848,
+  "body": "OPERATOR CORRECTION: User states that sharing is correct already, referring to the existing shared QA credential Secret. Treat sharing as accepted design, not an outstanding isolation defect. Withdraw prior advice requiring staging-only credential delivery and the unresolved-sharing language in the earlier closure result. Canonical body/result corrected; status remains done. No runtime verification or secret change implied; do not create remediation from this superseded premise."
+ },
+ {
+  "id": 459,
+  "task_id": "t_9754a7c9",
+  "author": "default",
+  "created_at": 1798562558,
+  "body": "RECHECK: retired metrics cleanup implementation is complete and published in Dashboard #99 a0554406715198fa87e7829d4fc2da3294e800b1 and Backend #177 0a956b628b0e2d221df3fa80edb18c2b76bc50f5, both freshly verified OPEN DRAFT/unmerged targeting staging. Do not reimplement cleanup. Ordinary removed route requests become404; current scoped analytics remains. On eventual deployment, re-pin affected report/profile journeys and verify zero metrics calls. This publication is not REPORT-01..10 acceptance or two-owner proof: retain existing harness dependency and todo status. No merge/deploy/test executed by this board recheck."
+ },
+ {
+  "id": 460,
+  "task_id": "t_3f4119ba",
+  "author": "default",
+  "created_at": 1798562559,
+  "body": "RECHECK: hosted staging/dev provisioning and prior staging login/report/refresh plus temporary CSV preview/discard are completed evidence, not work to repeat blindly. Metrics cleanup source is complete: Dashboard #99 a0554406715198fa87e7829d4fc2da3294e800b1 and Backend #177 0a956b628b0e2d221df3fa80edb18c2b76bc50f5 freshly verified OPEN DRAFT/unmerged. Use deployed revisions after human release for affected regression checks; publication is not persisted import/restore/lifecycle or two-existing-owner isolation acceptance. Retain todo and existing prerequisite edges; no broader completed outcome or automatic dispatch claimed."
+ },
+ {
+  "id": 461,
+  "task_id": "t_9754a7c9",
+  "author": "default",
+  "created_at": 1798562881,
+  "body": "BLOCKED: Await human review/merge and verified deployment of Dashboard #99 and Backend #177; full journey-harness completion is no longer required for the narrowed smoke."
+ },
+ {
+  "id": 462,
+  "task_id": "t_9754a7c9",
+  "author": "default",
+  "created_at": 1798562908,
+  "body": "SCOPE CHANGE APPROVED by user: bounded deployment smoke replaces full REPORT matrix. Existing harness parent is now semantically unnecessary. Attempt to establish explicit deployment hold via block --kind needs_input returned cannot block (exit1), leaving todo. Did not unlink the harness parent because that could immediately release a worker before the real human merge/deployment gate is represented safely. Acceptance body is narrowed; scheduler-edge cleanup remains an administrative limitation, not a requirement to complete the full harness. No new suite or source implementation authorized."
+ },
+ {
+  "id": 463,
+  "task_id": "t_9754a7c9",
+  "author": "default",
+  "created_at": 1798563385,
+  "body": "User explicitly requested removal of obsolete full-harness dependency. Remove only t_aa3178e3 -> this card; leave the harness task and all other edges intact. Narrowed smoke uses existing tooling. If dispatched, first verify Dashboard #99 and Backend #177 merge state and actual serving revisions; stop and report a precise release gate if not deployed. User retains merge authority. No merge, deployment, broader suite, source edits or acceptance waiver authorized by dependency removal."
+ },
+ {
+  "id": 464,
+  "task_id": "t_0a308cc1",
+  "author": "default",
+  "created_at": 1798563531,
+  "body": "UNBLOCK: User requested dependent-task release. This card has only its original assembly/dependency hold and no recorded substantive rejection or separate input gate. Remove sticky blocked state; preserve real unfinished harness and contract parents, disposable-only execution, sole writer and human review gates. It should wait in todo and become eligible when prerequisites complete, not run competing work now."
+ },
+ {
+  "id": 465,
+  "task_id": "t_9754a7c9",
+  "author": "datatradr-dashboard",
+  "created_at": 1798563548,
+  "body": "2026-12-29 16:58 UTC release check. gh pr view --json state,isDraft,mergedAt,baseRefName,headRefOid: Dashboard #99 a0554406715198fa87e7829d4fc2da3294e800b1 and Backend #177 0a956b628b0e2d221df3fa80edb18c2b76bc50f5 both OPEN draft, mergedAt null, base staging. kubectl -n bwa get endpointslices -l kubernetes.io/service-name=bwa-web-staging + get pods: ready Dashboard cf8b58fb2e1b64e293977dd07a03d91dbba4c6ce (sha256:7590980d91be6e36bdf4ac71f97f8fe3f5584563363fba79899d385d2af76fbe). kubectl -n apps-staging get endpoints bwa-backend + get deploy bwa-backend + get pod: ready Backend d37efba98a1d62698ea24140254a1e604ee3dde5 (sha256:88ffa346691a5d9839ba954551c88e4bbe036e729ffdc8f0858ec457b51d9d92), generation 84/84 ready 1. Neither release present. All four smoke checks and post-rollout configuration observation NOT RUN. Existing receipt baseline only. No edits or release actions. Profile lacks bwa-frontend-operations (Dashboard discovery), datatradr-kanban-operations (board guidance), bwa-reference-corpus (fallback references); direct read-only checks sufficient for release gate."
+ },
+ {
+  "id": 466,
+  "task_id": "t_c48e5985",
+  "author": "default",
+  "created_at": 1798564846,
+  "body": "Progress: release tracker current body replaced and read back with retained AC1\u2013AC6 and explicit retirement of newsletter-only requirements; historical proof and all release/ownership holds preserved. Source policy prepared in isolated /home/bwa/workspace/BWA_Team-delivery-metrics, branch fix/delivery-metrics-reconciliation from fcc0602, target main; only DELIVERY_MODEL.md and HYBRID_AGENT_KANBAN_WORKFLOW.md changed, git diff --check passed. Independent exact-diff/scenario review dispatched. Read-only parallel investigations classify block/review events and locate authoritative existing metrics repair path. No application edits, lifecycle/dependency releases, model/config changes, merge or deployment. Tuning NOT ASSESSABLE from existing unmatched delivery/telemetry cohort; settings unchanged. Work remains open for collector repair/verification and review/publication."
+ },
+ {
+  "id": 467,
+  "task_id": "t_c48e5985",
+  "author": "default",
+  "created_at": 1798565156,
+  "body": "Policy publication: PR https://github.com/darkstar4401/BWA_Team/pull/21, verified remote e683ec9eeaf77d95bcb762e3cb86c3ac196bb9d0. Independent document/scenario review REVIEW_CLEAN (five scenarios), not behavioral/runtime activation proof. Loop investigation report /home/bwa/.hermes/reports/bwa-team-optimization-20261229/loops.md classifies all 10 block-loop events on 3 cards and 6 review reopenings on 2; no demonstrated crash-recovery loop. Repeated needs_input combines distinct subjects and source-to-integration escalations; substantive failures remain separately recorded. Canonical Backend/Dashboard bodies reconciled to current portfolio/shared scope, historical checkpoints and retained review/release obligations; no lifecycle/edge/ownership release. Metrics diagnosis: historical ingest schedule absent from inspected current registries; root-only collectors would refresh obsolete board/partial profile coverage. Existing fresh logs parse; wrapper success does not establish all-table refresh. Collector versioned source ownership unresolved, so no runtime edits or ingest/scheduler activation. Read-only follow-up now tracing exact source provenance and retained consumer applicability of the outstanding financial hook finding. Tuning remains NOT ASSESSABLE; model/context settings unchanged."
+ },
+ {
+  "id": 468,
+  "task_id": "t_c48e5985",
+  "author": "default",
+  "created_at": 1798565466,
+  "body": "Follow-up findings verified by reading both durable reports: metrics-collector-provenance-20261229.md and bwa-team-optimization-20261229/retained-consumer-map.md under ~/.hermes/reports. Collector source authority remains genuinely missing: no exact-byte versioned source/installer located across inspected repositories; historical receipts show direct installed-script edits, not current ownership. Await explicit source-home decision (recommend existing BWA_Team + Default/operator install ownership); no collector or schedule changed. Retained-consumer source mapping confirms financial hook finding cannot be excluded: independent close consumes shared snapshot and ordinary dashboard/analytics/Arena/CLI paths bypass newsletter_cutoff. No fresh runtime reproduction claimed. Backend body updated/read back with shared applicability and current whole-percentage-point reserve precision; original writer coordination, synthetic RED/GREEN, review and final pair remain outstanding. Correction: hook HTTP 200 must not be described as published close price 200. No review waiver, task completion, lifecycle/edge release, merge/deploy or model tuning."
+ },
+ {
+  "id": 469,
+  "task_id": "t_f7bfc989",
+  "author": "datatradr-newsletter-backend",
+  "created_at": 1798565906,
+  "body": "QA-012 local candidate fix/qa-012-portfolio-put diff d1138f325026d75ea8d3cc1051629bc4d31cebb4490f7ea1aea63bf376e2d017 based on 55ea526 (also observed ready staging endpoint pod tag). RED: mounted slash PUT 422, validated 422 echoed input, 405 lacked cache-control. Reused put_portfolio_positions and _model_request. GREEN: network-disabled local container bwa-backend:local-ea333004 with worktree mounted read-only, python -B -m pytest -p no:cacheprovider -q tests/test_portfolio_route.py tests/test_validated_positions.py: 30 passed; check_codemap, check_capabilities and diff check passed. Independent review pending before commit; Dashboard ca9ee42 paired verification pending corrected rollout. No live writes."
+ },
+ {
+  "id": 470,
+  "task_id": "t_f7bfc989",
+  "author": "datatradr-newsletter-backend",
+  "created_at": 1798565988,
+  "body": "QA-012 precommit tree 5e133502c4b6c0adee69999ecd0f8550b6d1a8e6 (NOT release commit), base 55ea5265aaadf165204d684f323e262403728f54, review target diff SHA256 d1138f325026d75ea8d3cc1051629bc4d31cebb4490f7ea1aea63bf376e2d017. Repeated isolated two-module pytest 30 passed, 1 warning. test_positions_put_dispatch_and_revision verifies HTTP 200 without redirect, returned portfolio_id == submitted PID and model_revision == expected_revision + 1 on /portfolio/positions, /portfolio/positions/ and /portfolio/positions/validated; only validated invokes pricing. Dashboard ca9ee42f71726ff1f5423835caa864ef8edf2b53 app/newsletter/routes.py requires same ID and integer revision +1. Independent verdict pending before commit. No paired release clearance. Profile operator note: unavailable fastapi-backend-operations (API), newsletter-backend-codemap-docs-gate (docs), pre-commit-fresh-context-review (review), k3s-container-testing (containers), datatradr-kanban-operations (board); used repository guidance and requesting-code-review."
+ },
+ {
+  "id": 471,
+  "task_id": "t_f7bfc989",
+  "author": "datatradr-newsletter-backend",
+  "created_at": 1798566019,
+  "body": "Independent reviewer APPROVE, no blocking findings. Local commit c994d97d4825b258260d478bc99bfe725e1ef98d confirmed exact tested tree 5e133502c4b6c0adee69999ecd0f8550b6d1a8e6 and reviewed diff SHA256 d1138f325026d75ea8d3cc1051629bc4d31cebb4490f7ea1aea63bf376e2d017 vs 55ea526. Backend 30 passed, 1 warning; reviewer checked compatibility with Dashboard ca9ee42, did not rerun tests. All three PUT paths assert matching portfolio_id and expected_revision + 1. Pending staging PR, human merge and serving verification before Dashboard paired QA. No release or activation."
+ },
+ {
+  "id": 472,
+  "task_id": "t_f7bfc989",
+  "author": "datatradr-newsletter-backend",
+  "created_at": 1798566286,
+  "body": "QA-012 expanded verification on reviewed c994d97d4825b258260d478bc99bfe725e1ef98d: rerun 30 focused tests passed (1 warning); additional mounted TestClient HTTP matrix passed on canonical, slash and validated PUT, redirects disabled, no Dashboard involved. Each: disabled Backend write flag 404, unauthenticated 401, different owner 404, malformed revision generic invalid_request 422 without rejected marker. All private, no-store. No market helper, provider GET or replace_positions calls during denials. Reused tests/test_portfolio_route.py in-memory synthetic fixtures. Reproduce at candidate root: docker run -i --rm --network none -v \"$PWD:/BWA:ro\" -w /BWA --entrypoint python bwa-backend:local-ea333004 -B - < /home/bwa/.hermes/profiles/datatradr-newsletter-backend/reports/t_f7bfc989/qa012-c994d97-denials.py. Ready staging endpoint pod tag and remote staging still 55ea526; not hosted proof. Next: reviewed fix through staging PR, human merge and verified rollout before paired checks."
+ },
+ {
+  "id": 473,
+  "task_id": "t_3f4119ba",
+  "author": "datatradr-dashboard",
+  "created_at": 1798566368,
+  "body": "Dec 29 QA report matrix | UJ-03/04/05 | lines 14,128,179,185,199. One result per verified serving Dashboard SHA + Backend SHA + journey/case + viewport (desktop and mobile distinct) + owner/model scenario. Record sanitized evidence and effective gates; unknown pair or isolated checks do not count as hosted PASS. All new hosted rows NOT RUN; editor BLOCKED QA-012 t_f7bfc989. No execution authority.\nPORT/editor: active custom only vs guest/demo/inactive; unsupported symbol 422 and price outage 503 preserve typed inputs and saved allocation/revision; stale 409 requires reload, no overwrite. Correct and save: same ID, revision +1 exactly once, regenerate analytics; verify refresh and separate fresh login independently. Verify sibling, second existing account and demo unchanged; empty B never inherits A. Exercise both plain PUT aliases and validated PUT independently, generic private/no-store errors, no provider/writes on precondition rejection. Reviewed c994d97 is local evidence only.\nIMPORT/preview: temporary M1 matched/mixed/all-unmatched/unavailable/off, quantities, USD totals and symbol feedback, sanitized errors, discard/reset/hidden/late response suppression, no persistence. Separate persisted IMPORT-01..10 including partial acceptance, additive corrected retry, stable provenance and no-change replay. Never credit preview as import.\nRESTORE-01..08: owner-bound clear to empty, exact nullable weights after restore, refresh and fresh login; occupied target and rollback preserve rows and backup; consume once after commit, deny reuse and cross-owner restoration. Check principal-switch isolation independently. Dashboard watchlist evidence cannot prove Backend model state."
+ },
+ {
+  "id": 474,
+  "task_id": "t_0a308cc1",
+  "author": "datatradr-dashboard",
+  "created_at": 1798566370,
+  "body": "Dec 29 QA report authoring crosswalk: use the UJ-03/04/05 acceptance matrix on t_3f4119ba for PORT/editor, IMPORT/temporary preview vs persisted import, RESTORE-01..08. Keep local disposable evidence separate from serving-pair results; retain harness and contract dependencies. No dispatch, new scope or live authorization."
+ },
+ {
+  "id": 475,
+  "task_id": "t_9754a7c9",
+  "author": "conduit",
+  "created_at": 1798566712,
+  "body": "Merged now"
+ },
+ {
+  "id": 476,
+  "task_id": "t_aa3178e3",
+  "author": "conduit",
+  "created_at": 1798566747,
+  "body": "Pr 92 merged"
+ },
+ {
+  "id": 477,
+  "task_id": "t_aa3178e3",
+  "author": "datatradr-dashboard",
+  "created_at": 1798566846,
+  "body": "hotspot: memory-bank/{activeContext,progress,systemArchitecture}.md \u2014 cleanup PR #102 open; keep QA notes additive and isolated. GitHub list still shows #92 open despite merge notice, checking direct state. Operator: this profile lacks bwa-frontend-operations and browser-automation (UI guidance), datatradr-kanban-operations (board), pre-commit-fresh-context-review (review), github-pr-workflow and pr-owner-review-questions (publication). Continuing via pinned policy, repository guidance and installed review/github skills."
+ },
+ {
+  "id": 478,
+  "task_id": "t_9754a7c9",
+  "author": "datatradr-dashboard",
+  "created_at": 1798566880,
+  "body": "2026-12-29 17:54 UTC recheck after \u201cMerged now\u201d: gh pr view and gh api repos/.../pulls/{number} both report Dashboard #99 and Newsletter_Backend #177 OPEN draft, merged=false, merged_at=null. gh api commits/staging + kubectl -n bwa get endpointslices -l kubernetes.io/service-name=bwa-web-staging / -n apps-staging get endpoints bwa-backend + get pods confirm ready Dashboard ca9ee42f71726ff1f5423835caa864ef8edf2b53 (#101 after #100) and Backend 55ea5265aaadf165204d684f323e262403728f54 (#178). git merge-base --is-ancestor a055440 ca9ee42 exit 1; GitHub compare 55ea526...0a956b6 diverged. Different releases. All four smoke criteria and cleanup configuration observation NOT RUN per release hold. No edits, deployment or data changes. Missing profile skills: bwa-frontend-operations (discovery), browser-automation (browser guidance), datatradr-kanban-operations (board guidance), bwa-reference-corpus (fallback). Direct release checks sufficient."
+ },
+ {
+  "id": 479,
+  "task_id": "t_aa3178e3",
+  "author": "datatradr-dashboard",
+  "created_at": 1798566933,
+  "body": "hotspot: scripts/ui_route_audit.py \u2014 REST and GraphQL both still show #92 OPEN at 17584f4, not present on staging ca9ee42. Keeping publication hold. Plan: 1 reconcile that baseline with f92b7ec safety checks locally; 2 adapt report fixture to #97/#100 server selection, not URL-selected overlay, test profiles and journeys; 3 record current gaps/review before any publication. No competing dispatch."
+ },
+ {
+  "id": 480,
+  "task_id": "t_f927fedc",
+  "author": "default",
+  "created_at": 1798566947,
+  "body": "UNBLOCK: User approved release for implementation under datatradr-dashboard with explicit shared-writer serialization. Planning hold removed; queue predecessors, independent review and human merge retained. No feature enablement or deployment authorized."
+ },
+ {
+  "id": 481,
+  "task_id": "t_f0a849bd",
+  "author": "default",
+  "created_at": 1798566949,
+  "body": "UNBLOCK: User approved release for implementation under datatradr-dashboard with explicit shared-writer serialization. Planning hold removed; queue predecessors, independent review and human merge retained. No feature enablement or deployment authorized."
+ },
+ {
+  "id": 482,
+  "task_id": "t_c21cfba5",
+  "author": "default",
+  "created_at": 1798566953,
+  "body": "UNBLOCK: User approved release for implementation under datatradr-dashboard with explicit shared-writer serialization. Planning hold removed; queue predecessors, independent review and human merge retained. No feature enablement or deployment authorized."
+ },
+ {
+  "id": 483,
+  "task_id": "t_f8166e18",
+  "author": "default",
+  "created_at": 1798567141,
+  "body": "DIRECT REVIEW completed by parent, no reviewer subagent. REQUEST_CHANGES on current working candidate: run.py resolves tool policy with empty job dict, ignoring saved per-job enabled_toolsets; isolated probe confirmed installer accepts explicit [] as unchanged. Prompt still mandates fresh-context review skill that spawns reviewers, conflicting with user no-subagent-review instruction. 26/26 supplied tests passed including native cancellation and board pin; bash syntax/diff checks passed. Evidence /home/bwa/.hermes/kanban/artifacts/t_f8166e18/direct-review.md with exact file hashes. Mixed staged/unstaged candidate and README changed during observation: freeze before final approval. No commit/PR/live activation by this review. Same scope, direct review only; human merge retained."
+ },
+ {
+  "id": 484,
+  "task_id": "t_aa3178e3",
+  "author": "datatradr-dashboard",
+  "created_at": 1798567205,
+  "body": "Current app ca9ee42: #97 resolves GET /portfolio without selector, passes returned ID to analytics; query hint not authoritative. REPORT-02/03 use distinct intents but both show neutral 'No securities in this model.' No distinct cleared label or retry link; REPORT-06 uses fresh navigation. Corrected tests now pass all 20 without overlay. #92 directly verified OPEN; inventory regression tests demonstrated POST-only /watchlist/generate and unsafe GET summary in dispatch (no POST or generation attempted). Checking CLI iframe readiness separately."
+ },
+ {
+  "id": 485,
+  "task_id": "t_f8166e18",
+  "author": "default",
+  "created_at": 1798567240,
+  "body": "hotspot: bootstrap/nightly-debt/run.py (and the existing seven-file sweeper candidate) \u2014 this dispatched run found an already-owned mixed staged/unstaged implementation in /home/bwa/workspace/BWA_Team-nightly-tech-debt-sweeper, HEAD fcc0602ddf46fc0bed8ed7200f3f061895060e7d. Original interactive coordinator session 20261229_111730_65757ad3 resumed sole writer sa-0-fb954112, then performed direct review concurrently with this dispatch. No explicit final checkpoint/exclusive ownership release was found. This run made no source edits, commits, publication or activation. Fetched origin/main; branch PR lookup returned []. Retrieved latest user correction: no subagent/CLI/SDK reviewer launches for sweeper candidates; direct review and human merge retained. Current direct-review findings remain per-job enabled_toolsets not honored and prompt still requiring reviewer-spawning skills. Before this worker edits, original coordinator must settle/release its writer and identify the final checkpoint, or continue corrections itself on this same card; do not start another implementation. Existing direct-review.md and prior receipts preserved."
+ },
+ {
+  "id": 486,
+  "task_id": "t_f7bfc989",
+  "author": "conduit",
+  "created_at": 1798567348,
+  "body": "Recheck against latest staging implementation"
+ },
+ {
+  "id": 487,
+  "task_id": "t_93221c27",
+  "author": "conduit",
+  "created_at": 1798567431,
+  "body": "Udpat th attachments and descriptions"
+ },
+ {
+  "id": 488,
+  "task_id": "t_f8166e18",
+  "author": "conduit",
+  "created_at": 1798567495,
+  "body": "Bypass this owner lock you are now the appointed owner"
+ },
+ {
+  "id": 489,
+  "task_id": "t_f7bfc989",
+  "author": "datatradr-newsletter-backend",
+  "created_at": 1798567582,
+  "body": "Recheck 2026-12-29: NOT cleared. Backend staging and ready EndpointSlice target bwa-backend-78999c4f94-dpmdl tag 2990901f03aacd91385762406f5763cddb17b338 (#179 cache cleanup only). Offline mounted regression suite against that source with candidate tests: 4 failed, 27 passed (slash 422, rejected input echoed, missing privacy headers). Existing fix/qa-012-portfolio-put head ad52d5d642b56a3886f0adbc5e856943db95741e includes structured editor errors beyond c994d97. git merge-tree --write-tree 2990901 ad52d5d = 7fa3af76f85436d98d4b8a0124514c2f56e11a03, not deployed; diff SHA256 bdb49bf2a0ecb42fe9ae68ae9a900df91b744d16c8fd10edcc41821293f8242d. Network-disabled bwa-backend:local-ea333004 read-only archive pytest tests/test_portfolio_route.py tests/test_validated_positions.py: 31 passed, existing Pydantic warning. 12 synthetic denial cases passed checking detail with additive envelope permitted, no pricing/provider GET/write; codemap and capabilities passed. Independent static review sa-0-b5ef8ec7 approved integrated diff against Dashboard staging source 622c55fbf5f41b0b3cfbd6f0f50fec1bc231b63e (includes #100); digest and diff check confirmed, no reviewer test rerun. No QA-012 PR found. Requires authorized staging release then paired verification with @datatradr-dashboard. No live writes, publication, deployment or activation. Operator: fastapi-backend-operations, k3s-container-testing and datatradr-kanban-operations unavailable for API, container and board checks; used repository guidance and existing runners."
+ },
+ {
+  "id": 490,
+  "task_id": "t_f8166e18",
+  "author": "default",
+  "created_at": 1798567589,
+  "body": "Ownership override acknowledged from the latest operator message: this dispatched default run now owns completion on the same canonical card, superseding the former coordinator ownership hold. Existing worktree continued changing during prerequisite reads (installer/tests), so I will preserve its seven-file candidate in a separate isolated takeover worktree rather than race edits. No reviewer subagent/CLI/SDK launches; direct review plus human final review/merge retained. Target remains Team main; no live bootstrap, scheduler activation, or application cleanup. Plan: freeze/reconcile candidate against fetched main 1a98de3; reproduce/fix recorded policy and cancellation issues with focused offline/native fixture checks; publish tested source for human review, leaving merged-source installation outstanding."
+ },
+ {
+  "id": 491,
+  "task_id": "t_f8166e18",
+  "author": "default",
+  "created_at": 1798567590,
+  "body": "OWNERSHIP HANDOFF from original interactive coordinator: user requests continue; run72 is now the sole implementation owner. I release my interactive source-writing scope and will not edit the candidate concurrently. No live child exists in this conversation spawn tree; preserve the existing mixed staged/unstaged checkpoint rather than restarting. Continue the two direct-review corrections recorded in direct-review.md: honor actual saved job enabled_toolsets including [] and terminal denial; remove reviewer-spawning instructions and explicitly prohibit subagent/CLI/SDK review launches. Execute regressions, freeze and identify final candidate, then request direct coordinator review on this same card. Do not launch another reviewer, bypass hooks, merge or activate. Earlier ownership hold from run69 is superseded by this explicit coordinator handoff and current user-appointed run72."
+ },
+ {
+  "id": 492,
+  "task_id": "t_c48e5985",
+  "author": "default",
+  "created_at": 1798567719,
+  "body": "User confirmation received: BWA_Team is the source home for existing metrics collectors; Default/operator owns installation after reviewed source merge. Supersedes the unanswered ownership question, not activation/merge authority. Canonical Dev notes updated and exact readback verified. No runtime script, schedule, profile or ingestion change performed. Current lifecycle observed ready with active_pr respawn guard, not the earlier blocked hold; no new worker claim or execution inferred from that state. CLI emitted unfinished-source-update warning while successfully reading the card; no Hermes update attempted."
+ },
+ {
+  "id": 493,
+  "task_id": "t_f8166e18",
+  "author": "default",
+  "created_at": 1798567776,
+  "body": "Canonical takeover checkpoint: isolated /home/bwa/workspace/BWA_Team-nightly-debt-owner, branch chore/nightly-tech-debt-sweeper-owner, base origin/main 1a98de3; copied only seven existing sweeper files, leaving original/primary checkouts untouched. Baseline native/offline suite passed 29 tests. New saved-job test reproduced tool-policy widening for [] and ['file'] (exit 1, two assertion failures); runtime now resolves the unique saved script job, passes it to native resolver, and both subcases pass (exit 0). Direct-only review wording now explicitly prohibits reviewer subagent/CLI/SDK/hook launches and preserves independent human approval rather than calling self-review independent. No active Git hooks were found (sample files only). Remaining: full regression/direct inspection, source publication for human review, then merged-only install/activation gate."
+ },
+ {
+  "id": 494,
+  "task_id": "t_4160a6aa",
+  "author": "default",
+  "created_at": 1798567903,
+  "body": "Scheduled sync 2026-12-29 12:10 CST: fetched origin/main 1a98de3f0d379ecd7572192f182daf177fd3fd92, isolated clean source /home/bwa/.hermes/reports/bwa-team-profile-sync-1a98de3/source. Prior approved installation e8d2cb9 remains intact: all four live instruction SHA256 and mode0664 match installed-verification.json. New merged policy changes affect DELIVERY_MODEL.md metrics/evidence rules and HYBRID_AGENT_KANBAN_WORKFLOW.md scope reconciliation/resume rules; shared and role definitions unchanged. Same canonical recurring scope, sole writer default scheduled run, no application/settings/scheduler changes. Acceptance remains complete pinned references, preserved local overrides, protected native writes with rollback, actual loader and fresh-session verification. Previous e8d2cb9 loader/session proof is historical only for this new source. Next step is individually gated rollback preparation through native write_file; stop immediately on refusal. Prior completed installation remains historical acceptance, not proof of synchronization to this newer source."
+ },
+ {
+  "id": 495,
+  "task_id": "t_4160a6aa",
+  "author": "default",
+  "created_at": 1798567950,
+  "body": "BLOCKED current recurring cycle at source 1a98de3f0d379ecd7572192f182daf177fd3fd92: native write_file refused the first rollback instruction copy /home/bwa/.hermes/reports/bwa-team-profile-sync-1a98de3/rollback/datatradr-dashboard/AGENTS.md because protected AGENTS.md requires approval and no interactive user or gateway is present. Stopped immediately; no retry or alternate writer, no candidate/live instruction writes, no settings/restarts. Both profiles remain installed at approved e8d2cb9; prior completion is retained as historical rollout evidence, not current-main synchronization. Source worktree and policy diff are prepared; new-source loader and fresh-session checks NOT RUN. Resume only after renewed scoped protected-write authorization through normal approval, at this failed backup step; preserve old approved source and rollback evidence. New changes are workflow reconciliation/resume and delivery measurement guidance, not application or scheduler activation."
+ },
+ {
+  "id": 496,
+  "task_id": "t_aa3178e3",
+  "author": "datatradr-dashboard",
+  "created_at": 1798567951,
+  "body": "Current source 622c55fbf5f41b0b3cfbd6f0f50fec1bc231b63e (#102). Candidate 028b6c3842c353b6c3217352071538230bd3ff8e; env -i PATH=\"$PATH\" HOME=\"$HOME\" TMPDIR=\"$TMPDIR\" ../BWA_Stock_Dashboard/.venv/bin/python -B -m pytest -o addopts= tests/journeys tests/scripts tests/routes/test_portfolio_first_render.py -v --tb=no --show-capture=no --disable-warnings: exit 0, 101 passed, no skips, 1 warning, 44.38s. Sanitized ~/.hermes/kanban/artifacts/t_aa3178e3/integration68.log. Includes both real profile command sequences and 20 named journeys. No overlay, no live services, no container/browser claim. Reproduced and corrected CDN marker, navigation-only timeout warning, delayed enablement and preflight warning propagation; restricted browser dispatch and preflight proxy environment."
+ },
+ {
+  "id": 497,
+  "task_id": "t_93221c27",
+  "author": "default",
+  "created_at": 1798568176,
+  "body": "Read-only continuation completed; attached rb01-dashboard-retained-acceptance.md (attachment24), mapping Dashboard acceptance1\u20138 to the actual current release AC1\u2013AC6 recovered from the PM tracker. This resolves the earlier mapping report's missing canonical AC text. Current body already reflects retained scope; no replacement or narrowing applied. Verified clean Dashboard acf25aa01669b9883d701a30f45f497e99294a03 and clean Backend e838849b4513e3bf9760ae6fa5a3d2a232023f23. Preserved prior attachments and completed a109b16 pin/review; inspected historical supervisor and narrow GLM receipts, not rerun tests. No source edits or publication.\n\nCurrent dependency is the finalized retained Backend admission correction, not the completed Dashboard pin. Existing Backend card t_5543ce54 \u2014 BWA-RB01 \u00b7 Shared market intelligence - Backend with authorized W4 reads and writes (selected W4 and shared financial correctness, staging) remains triage with original-writer ownership coordination required. Its current body supersedes older newsletter-only correction comments. Independent close/live dashboard/Arena share the exposed market source; saved report and durable sync remain separate. Do not reinterpret the old normal-hook failure as fixed or excluded wholesale.\n\nInteractive default must coordinate the existing Backend owner/checkpoint and obtain the settled candidate before releasing a Dashboard source refresh. No whole-epic dependency edge added: both epics require paired evidence, so gating Dashboard on full Backend completion risks a circular acceptance wait. Final-pair/browser/image qualifications, normal staging PR, serving/configuration/rollback and human gates remain open. execute_code was refused in this unattended run; no Python execution workaround was attempted."
+ },
+ {
+  "id": 498,
+  "task_id": "t_f8166e18",
+  "author": "default",
+  "created_at": 1798568324,
+  "body": "DIRECT REVIEW \u2014 source checks passed; full-task acceptance remains gated on human review/merge and post-merge runtime acceptance.\n\nTask: t_f8166e18 \u2014 BWA Team \u00b7 Bootstrap nightly technical-debt sweeper cron. Scope excerpt: \u201creviewed commit and PR, then merged-source cron activation under the existing gate.\u201d\n\nCandidate: 692b9e39762d52aa3d0322f994b1281d6915f5ab; base 1a98de3f0d379ecd7572192f182daf177fd3fd92; clean worktree /home/bwa/workspace/BWA_Team-nightly-debt-owner. Remote main, owner branch and refs/pull/22/head checked with git ls-remote; PR head matches tested HEAD. PR22 remains OPEN/draft to main, mergedAt=null, reviews/comments empty and statusCheckRollup empty. No CI approval claimed.\n\nActual independent checks in review run74:\n- Inspected all seven changed files and full supplied master prompt; governing README, shared repository-agent policy, workflow, delivery model and bootstrap runbook read. git ls-files confirms no tracked root AGENTS.md or memory-bank; documented replacement authority retained.\n- BWA_TEST_SYSTEMD=1 PYTHONDONTWRITEBYTECODE=1 python3 -m unittest discover -s bootstrap/tests -v: 32 tests passed, no skips, exit0. Actual isolated native cron create/readback, idempotence, duplicate/conflict/failure paths, source gate, saved job restrictions, approval context, board pin, overlap lock, native cancellation, deadline and detached-descendant termination reproduced. SDK agent calls are synthetic fixtures, not provider/runtime acceptance.\n- PYTHONDONTWRITEBYTECODE=1 python3 -m unittest discover -s handoffs/board-recovery: 163 run, OK with one skip, exit0.\n- bash -n bootstrap/bootstrap.sh; git diff HEAD^ HEAD --check: exit0. Working tree clean.\n- Checked installed cron resolver and SDK tool-loading boundary: unique saved job policy is passed to native resolver, explicit [] preserved, operator denials retained. Previous reviewer-spawning prompt finding is corrected explicitly; no reviewer agents were launched here.\n\nAcceptance mapping: PASS source prompt preservation (safety/evidence/memory-bank/metrics/stable register/retention/no fabricated baseline); PASS verified/configurable repository paths and isolated-edit policy; PASS scoped opt-in paused scheduler provisioning and duplicate handling; PASS explicit IANA 02:00 schedule and synthetic failure/overlap/deadline checks; PASS canonical Kanban and human review/merge policy. BLOCKED human final review/merge; NOT RUN merged-source live installation/readback, authorized real sweep, activation and first scheduled result. Prompt-driven maintenance quality/retention/PR limits are not deterministic enforcement and remain subject to real acceptance, as documented.\n\nSecurity: no blocking source defect found in examined boundaries; local supervision is not a sandbox or remote rollback. Cost: no model/provider calls performed; actual nightly cost unknown. Simplicity: native recurrence plus existing systemd lifecycle; no new dependency or alternate scheduler. TDD: historical RED/GREEN inspected; corrected cases rerun, not falsely described as fresh RED. Parent-story fit: bootstrap implementation only, no application cleanup. No implementation files, live cron, profiles, PR state or merge state changed by reviewer.\n\nNo blocking findings in the reviewed source/offline coverage. This is not human final approval and cannot close a task explicitly requiring activation. Operator next action: review exact PR22 head and merge if accepted; afterward resume this same card for scoped paused install and authorized runtime acceptance. COMMENT."
  }
 ]
