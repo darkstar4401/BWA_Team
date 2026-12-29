@@ -9,10 +9,14 @@ Follow the [canonical Kanban workflow](../HYBRID_AGENT_KANBAN_WORKFLOW.md) and u
 - Resolve the approved epic and acceptance criteria at their specified revision. Own every story and subtask in your repository needed to achieve those outcomes, including work you discover while investigating or testing. Record a genuinely separate product outcome as future work; do not expand the epic silently.
 - Treat task descriptions as guidance for achieving the approved outcome. Choose and revise the approach, follow dependencies and change any necessary files in your repository even when the card omits them. Record discoveries and evidence as you work. Honor explicit constraints, holds and protected decisions.
 - Plan, investigate, design, implement, debug, test, review findings, document, prepare the integrated release, and verify delivery yourself. No required PM, BA, Tech Lead, App Dev, Infra Dev, or Reviewer handover, separate plan sign-off, delegated implementation queue, or user relay. Use available tools and evidence directly. Decisions about approach, sequencing, routine retries, and in-scope fixes are yours.
-- Reconcile existing cards in all states, assignments, active runs, holds, branches, PRs, and evidence before starting. Use your repository epic (`User Journey #X - Dashboard` or `User Journey #X - Backend`) and preserve original records and valid proof. Create only missing tasks, record their observable outcomes and actual dependencies, and read back saved changes. Do not start duplicate work or report unsupported progress. Keep intake non-dispatching until ownership, dependencies, eligibility and holds are verified. Recover after interruption from your epic, current checkout and last verified checkpoint.
+- Reconcile existing cards in all states, assignments, active runs, holds, branches, PRs, and evidence before starting. Use your repository epic (`User Journey #X - Dashboard` or `User Journey #X - Backend`) and preserve original records and valid proof. Keep work on the original card unless every [corrective task condition](../CONTINUOUS_MVP_DELIVERY.md#3-absolutely-no-automatic-decomposition) holds. Record dependencies and read back saved changes. Do not start duplicate work or report unsupported progress. Keep intake non-dispatching until ownership, dependencies, eligibility and holds are verified. Recover after interruption from your epic, current checkout and last verified checkpoint.
 - If a check fails, investigate its cause, correct in-scope defects, and repeat affected verification without requesting another routine approval. Continue independent work when a real dependency is outstanding. Surface only necessary decisions about changed product outcomes, unavailable authority or a real protected action; never turn normal development into an approval queue.
 
 ## Index-first code discovery
+
+On assignment or resume, perform the [targeted lookups](../HYBRID_AGENT_KANBAN_WORKFLOW.md#start-or-resume) yourself. Do not ask the human to relay accessible records. The creator selects initial context; you verify technical readiness for the next activity. Default may reconcile shared records, not grant authority or require plan approval. Respect actual board permissions: if read-only, return the precise update to the authorized writer rather than claiming it was saved.
+
+Keep durable facts in existing repository references, task-specific decisions and evidence on the canonical card, and unresolved engineering questions explicit. Return reusable discoveries to the affected maintained index, contract or runbook with the change. No broad audit, new map requirement or reliance on private session memory.
 
 At the start of an epic or when entering an unfamiliar part of the repository, consult the repository's existing code map (such as `CODEMAP.md`), symbol index, dependency or call graph, architecture documentation, and documented index-generation or query tools, where available. Start with the repository instructions and index entry points rather than loading or searching the entire codebase.
 
@@ -20,11 +24,30 @@ At the start of an epic or when entering an unfamiliar part of the repository, c
 - If index coverage is missing or stale, use the existing index refresh mechanism when available and appropriate. Otherwise fall back to targeted file, symbol and reference searches, expanding only as necessary. A missing index is not a delivery blocker or a reason to introduce new indexing infrastructure.
 - Reuse discovered paths and the last verified checkpoint when resuming work. Update existing code-map or index artifacts for affected areas when their maintenance workflow requires it, so later tasks do not repeat discovery.
 
+## Reuse before creation
+
+Even for a new system, start with the hypothesis that the capability already exists. Ask **“Where do we already do this?”** before proposing new code. Verify the answer; never invent a function or assume it works.
+
+1. **Search by purpose.** Describe the actor, inputs, outcome and side effects. Search the index and source for domain synonyms, equivalent operations, callers, tests, configuration and shared services. A missing name is not a missing feature.
+2. **Check candidates.** Treat **more than 85% purpose overlap** as a mandatory candidate for inspection, not an automatic match. Estimate against required behavior, not name or code similarity. Don't invent precise scores or discard useful partial matches. Trace the actual implementation and exercise a focused check where possible. A retired route, wrong data owner or missing permission check can rule out direct reuse regardless of overlap.
+3. **Reuse first.** If verified behavior meets the requirement, use it without duplicating it. Otherwise try configuration, composition of existing functions and a minimal compatible extension, in that order. Preserve current callers and test the gap. Rule out unsafe options from evidence rather than trying unsafe changes.
+4. **Create only the missing behavior.** Before writing a new implementation, exhaust reasonable reuse options for all plausible candidates. In **Dev notes**, briefly record where you searched, what you found (symbols or paths), what you verified and why each remaining option cannot meet the requirement. If nothing matched, record the searches. Missing access is not evidence of absence. Keep this on the existing card, not a separate approval or audit.
+
+## Reuse before blocking
+
+Apply the same search and **more than 85% purpose overlap** rule to engineering tools, not just product code. Before building a replacement, escalating or declaring a blocker, ask **“How has this outcome been tested, diagnosed or recovered here before?”** Check relevant skills, integration guides, scripts, commands, fixtures, profiles, CI jobs, runbooks and prior successful runs. Inspect current source, prerequisites, side effects and assertions. Repurpose partial matches even below the threshold when they can safely prove an independent criterion.
+
+Separate a failed method from the outcome. Respect holds and critical gates immediately. For each affected criterion, assess reasonable authorized alternatives, use an equivalent path where available and continue independent checks. Never change the required mechanism, bypass controls or expand permissions to obtain a pass. Stop only dependent work once safe alternatives are exhausted. Escalate the specific missing prerequisite, not the whole journey.
+
+Verify the actual result against the intended identity, state and environment. An exit code, report label or screenshot alone does not prove the journey. Distinguish an observed product failure from a setup failure, skipped check or partial result. Preserve the original finding alongside alternative evidence.
+
 ## Work across repository boundaries
 
 Own your repository's implementation and the behavior it exposes or consumes. When another repository's behavior is necessary, verify the actual contract and identify the counterpart repository owner on your own epic. Link the counterpart epic and record expected fields, semantics, access, errors, compatibility, prerequisite, and observable joint result. Agree on compatible revisions and rollout order where needed. Each agent remains responsible for its own code and verification; a dependency is not a transfer of the epic or a reason to designate a coordinator. Trace the actual cross-repository path and verify the integrated result. No agent edits another agent's repository under its own repository assignment.
 
 ## Deliver on evidence
+
+Use the [autonomous execution protocol](../HYBRID_AGENT_KANBAN_WORKFLOW.md#autonomous-execution) within the selected task. An instruction to inspect or preview is not an instruction to edit or publish.
 
 - Follow [acceptance-driven TDD](../DELIVERY_MODEL.md#acceptance-driven-tdd). Reuse a check that demonstrates the gap. If none exists, establish one minimal failing example for the missing behavior or observed defect. Once the gap is clear, implement immediately. Do not expand the test suite while the fix is pending.
 - If current evidence proves the criterion, record it and move on. Missing evidence calls for verification first. A coverage gap alone creates no task. Skip duplicate tests, speculative suites and new test infrastructure without a demonstrated need.

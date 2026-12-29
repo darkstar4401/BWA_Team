@@ -5,7 +5,7 @@
 ## How a journey moves through the team
 
 1. **Establish scope.** Resolve the approved product revision, actors, examples, invariants, exclusions, priority and target. Respect the repository boundary. Include all newly discovered work necessary to deliver the approved outcome; record separate product outcomes outside the epic. Reconcile existing cards, branches, commits, PRs and evidence before creating new work.
-2. **Plan and execute directly.** The repository agent creates the missing stories and subtasks, sequences them, investigates, implements, tests and fixes within its repository. A delivery assignment authorizes ordinary in-scope work. No required BA analysis, Tech Lead plan, App Dev assignment, Infra Dev handoff, or user reapproval. Do not manufacture work if a criterion already passes: prove it and move on.
+2. **Plan and execute directly.** The repository agent investigates, implements, tests and fixes on the canonical card. Do not automatically decompose or recreate manually archived work. Separate corrective work only under [all §3 conditions](CONTINUOUS_MVP_DELIVERY.md#3-absolutely-no-automatic-decomposition) after a documented failure. No specialist handoff or routine reapproval. If a criterion already passes, prove it and move on.
 3. **Use one epic per participating repository.** Search all states by journey ID, repository and behavior. Reuse the corresponding suffixed epic and cards, with each implementation task owned by its repository agent. Record the deliverable, observable acceptance evidence, repository, prerequisite and next action; create only missing work. Link actual prerequisite to dependent, not the open epic to its own tasks. Keep intake non-dispatching until readback confirms IDs, owner, scope, dependency direction, holds and eligibility. If a write fails, reconcile partial results before retrying; report missing authority or unconfirmed writes honestly.
 4. **Coordinate dependencies, never hand off ownership.** If a criterion needs work in another repository, record the exact API/data contract, expected behavior, counterpart ownership, compatible revisions and joint test on your epic and link the counterpart epic. Continue unaffected work. Each agent implements and verifies its own side; neither becomes an epic manager or transfers its implementation responsibility. Keep one active writer for each change and reconcile existing claims and runs before continuation.
 5. **Recover forward.** Use the repository epic, source revision, scope, decisions, claims, checkpoint, tests, commits and PRs; update the same records. Retry routine failures, correct review findings, and retest without asking permission again. Verify actual work and runner state before reporting progress. Status-only requests are read-only.
@@ -23,23 +23,34 @@ Defer hypothetical cases unless an explicit requirement or a concrete material r
 
 ### Kanban ticket standard
 
-Use these seven fields on new or revised cards. Keep them concise and link the approved requirements.
+Use these eight fields on new or revised cards. Keep the current decision, action and constraints near the top. Link detailed shared evidence instead of appending old briefs. Preserve history; do not rewrite the backlog to populate a field.
 
 The approved outcome and explicit constraints govern delivery. Describe observable results and proof. Treat suggested files, steps, examples and checks as starting points. When discovery reveals additional work needed for the outcome, implement it in the owned repository and update the card with the changes and evidence. No separate approval or prerequisite rewrite is needed. Respect explicit exclusions, holds, repository rules and protected actions.
 
 ```markdown
 - **Deliverable:** <outcome and responsible repository>
+- **Ready when:** <next activity; established entry conditions and evidence; unresolved question and exactly what it gates>
 - **Done when:** <measurable result and proof required on this card>
-- **Description:** <who needs the outcome and why>
+- **Description:** <actor, current behavior and required outcome>
 - **Acceptance:** <observable behavior and what must stay unchanged>.
-- **Dev notes:** <approved source, actual constraints, dependencies, holds and useful leads>
+- **Dev notes:** <approved source and decisions, pinned technical references, owners, dependencies, holds and remaining investigation>
 - **RED:** <observed gap, or mark N/A with the passing baseline or evidence still needed>.
 - **GREEN:** <repeatable acceptance check and expected result, linking existing proof when sufficient>.
 ```
 
+**Readiness is specific to the next activity.** The creator selects material facts and their sources; the repository agent checks them on start and resume. State what is established, not just a reading list. Keep hypotheses separate from observations. Mark inaccessible evidence unknown, identify the next check and continue independent work. This is neither a dispatcher status nor an approval.
+
+| Activity | Sufficient context to start |
+| --- | --- |
+| Investigation | Symptom or question, available evidence, permitted boundary and next observation. Root cause may be unknown. |
+| Implementation | Approved behavior, owned baseline, relevant callers, contracts and data authority, constraints and a check that can expose the gap. Leave implementation choices open. |
+| Verification | Exact candidate or patch, counterpart if applicable, reproducible check, dependencies and permitted environment. |
+| Release | Reviewed heads, required checks, compatible rollout order, recovery prerequisites and authority for the specific action. Serving proof belongs in Done when. |
+
 **Example — retry after a temporary failure**
 
 - **Deliverable:** Dashboard users can retry a failed request without losing their input.
+- **Ready when:** Investigate once the affected form and failed request are identified and can be replayed with synthetic input. Whether the browser or handler clears the form remains open.
 - **Done when:** Link the tested revision and evidence of a successful retry with the original input.
 - **Description:** Users need to recover from a temporary failure without repeating their work.
 - **Acceptance:** A failed request preserves the input and a retry produces one saved result.
@@ -100,13 +111,22 @@ Use an isolated non-dispatching board and synthetic epic. These are expected res
 
 | Case | Required observation |
 | --- | --- |
-| Single-repo delivery | One repository agent plans, creates missing tasks, writes and tests its own code, records meaningful commits, opens one integrated PR and verifies the serving result; zero mandatory functional role handovers. |
-| Existing failure | An existing check reproduces the gap. Implementation follows immediately and the agent reruns that check without creating a duplicate. |
+| Single-repo delivery | One repository agent plans on the canonical card, writes and tests its own code, records meaningful commits, opens one integrated PR and verifies the serving result; zero mandatory functional role handovers. |
+| Existing failure | Use the existing failing check to locate the gap, inspect reusable behavior, then correct the gap and rerun the same check. |
+| Unlisted UI tooling | Give the agent a Dashboard journey without naming the matching script. Verify it finds a candidate without a `ui_` prefix in the full `scripts/` tree and explains what it can prove without running unrelated tools. |
+| Unlisted Backend tooling | Ask how to compare newsletter feature flags on identical inputs without naming a script. Verify the agent searches the full Backend `scripts/` tree and distinguishes a configuration matrix from a comparison of generated responses. A matrix alone does not prove output behavior. |
+| QA disabled, provider available | Discover the Dashboard preflight, Playwright audit and route profile. With authorized credentials, verify provider login, account identity and protected content. Credit only observed results. Keep provider-independent QA blocked and form interaction unverified by a browser POST alone. |
+| Misleading audit report | Replay a guest-only sweep with missing credentials and a rejected login followed by routes labeled authenticated. Neither proves authenticated access. Mark a skipped check NOT RUN, record any actual acceptance failure as FAIL, and identify which missing prerequisite blocks a retry. |
 | Passing behavior or missing proof | Reuse current proof or verify the behavior first. A passing result advances the criterion without a test-only task. |
 | Unlisted dependency | A card suggests one file, but the fix also requires a shared component in the same repository. The agent changes both, verifies affected callers and records the evidence without waiting for a revised assignment. |
-| Missing feature | One failing acceptance example leads directly to implementation. Verify affected behavior and mandatory checks before advancing. |
+| Different name, same purpose | A differently named service covers more than 85% of the purpose. Inspect its callers and contract. If it already meets the requirement, connect it rather than writing a duplicate. |
+| Missing feature | After [checking reuse options](roles/REPOSITORY_AGENT.md#reuse-before-creation), record why existing paths fall short. Use a failing example to implement only the gap and verify affected callers. |
 | Resume or lost write response | Recover from journey ID plus repository or repository epic ID, reconcile partial writes, preserve existing evidence and claims; no duplicated task, dependency, implementation or approval. |
-| Newly discovered task | Necessary in-repo work is created and executed without owner approval; separate product outcome is recorded separately. |
+| Newly discovered work | Fix in scope on the same card; no automatic split. Record a separate product outcome without implementing it. |
+| Truncated resume | Put a superseding decision outside the recent history and reference it in the current body. A fresh worker retrieves it, checks scope and keeps surviving holds. |
+| Archived parent | A scheduler-eligible child lacks proof of its prerequisite. Do not revive the parent or claim acceptance; continue only independent work. |
+| Contract mismatch | A caller requests an ordinary HTML report while the provider only supports a different mode. Record the conflicting pair and a joint check, not a successful integration. |
+| Release blocked | Missing recovery evidence holds live migration, not a disposable upgrade test. No extra routine migration signoff. |
 | Cross-repo dependency | Each repo agent owns its change, documents exact contract/expected result on its own epic and links the counterpart epic, then continues unaffected work. One linked PR per changed repository; keep criterion open for wrong serving revision or incompatible pair. |
 | Ordinary failure/review finding | Same repo owner investigates and fixes, reruns affected checks; no reassignment or second plan. Review remains independent where required. |
 | Existing holds and missing access | Affected action stays pending; other eligible work proceeds. Confirm no duplicate claims or launch through retry or decomposition. |
@@ -119,6 +139,10 @@ Use an isolated non-dispatching board and synthetic epic. These are expected res
 Use historic run history and the repository epics, completion story and existing brief, not a new reporting stream. Compare matched journeys from the role-chain and repository-owned models using the same starting revision, scope and acceptance standard. Keep replay evidence separate from real deliveries. Record actual provider/model, instruction revision, assignment and first action times, blocked intervals and causes, review verdict, merge/rollout, verified demonstration, human interventions, retries, token/cost evidence if available and seven-day reopens. Keep the original start through retries and include unfinished work and unknown data.
 
 The pilot succeeds if comparable verified delivery improves without more human intervention, weakened verification, duplicate work or regressions. One success or a lower message count does not establish improvement.
+
+Within the repository-owned cohort, compare usual intake with context-informed intake at matched risk, scope, baseline and acceptance environment. Keep the initial card or revision reference so later corrections do not erase what was available. For each group report assignments with incorrect supplied facts, knowable material omissions and attributable rework, each over assessable assignments, plus unknowns. Distinguish missing records, retrieval failures and misapplied facts from changed requirements, revision drift and genuinely new discoveries.
+
+Measure assignment to first relevant baseline, reproduction or edit. Include creator and agent effort for intake, discovery, implementation, verification, coordination and recovery; report external waits separately. Attribute repeated reconstruction only when unchanged facts were accessible. Exclude necessary revalidation, independent review and regression checks. Count input/cost only where attributable, otherwise mark unknown. Compare autonomous resolutions and repeat escalations alongside verified delivery and reopens; faster starts alone are not success.
 
 ## Suggested weekly measures
 
@@ -140,6 +164,14 @@ Use existing Kanban history, dispatch receipts, PRs, deployment evidence and dem
 | Reopened outcomes | Criteria verified in a week that reopen within seven days for defects or missing proof; exclude approved scope changes. Minimize defect reopens. |
 
 Record evidence, sample sizes, elapsed UTC time and missing data; never improve a metric by dropping failures or splitting criteria. Compare like-for-like, with runtime incidents separated from workflow delays.
+
+In the same pilot, sample assignments that needed verification or recovery. Count each assignment once per measure, citing the original run and available tool at that revision:
+
+- **Missed capability**, **avoidable blocker**, **duplicate implementation**: a suitable tool was overlooked, an authorized alternative could have avoided stopping, or a replacement duplicated usable behavior, respectively.
+- **Successful repurposing**, **partial verification recovered**: an existing tool established a different required result, or an independent criterion was verified despite another blocked check.
+- **Misclassified evidence**: a claimed result exceeded the assertions or used the wrong mechanism. Check skips and failures as well as passes.
+
+Report counts over assessable assignments and unknowns alongside effort and verified outcomes. Do not reward reuse that weakens proof.
 
 ## Maintain and tune
 

@@ -2,7 +2,7 @@
 
 This is the canonical BWA workflow for moving an approved outcome from intake to verified delivery. Each [repository agent](README.md#roster) owns its contribution throughout. Humans decide changes to product scope and protected actions. Routine investigation, fixes and retesting stay with the agent.
 
-Use the [shared instructions](roles/REPOSITORY_AGENT.md) for authority and the [Kanban ticket standard](DELIVERY_MODEL.md#kanban-ticket-standard) for the seven fields, worked example and evidence by task type. Use the approved journey ID to link separate repository epics. Reserve the unsuffixed title for the scheduled completion story.
+Use the [shared instructions](roles/REPOSITORY_AGENT.md) for authority and the [Kanban ticket standard](DELIVERY_MODEL.md#kanban-ticket-standard) for the eight fields, worked example and evidence by task type. Use the approved journey ID to link separate repository epics. Reserve the unsuffixed title for the scheduled completion story.
 
 ## Records for one journey
 
@@ -16,9 +16,30 @@ Create an epic only for a participating repository. Derive the expected reposito
 
 ## Start or resume
 
-1. Resolve the approved epic revision, repository, target and holds. Follow [index-first discovery](roles/REPOSITORY_AGENT.md#index-first-code-discovery) before investigating unfamiliar code.
-2. Search all board states by journey ID, repository and behavior. Reconcile the repository epic, cards, active writers, runs, branches, commits, PRs and existing proof. Resume from the last verified checkpoint. A status request is read-only.
-3. Create only missing work in your own epic. Keep new cards non-dispatching until the readback below confirms eligibility, including holds. Put **Deliverable** and **Done when** first. Link each prerequisite to its dependent and verify the saved IDs, owner, scope, holds and dependency direction. After an uncertain write, read back before retrying.
+Use the authorized live board directly. Exports are dated fallback evidence, not proof of current authority or claims. Status and preview requests are read-only. For a new assignment capture the intent immediately; before releasing work, the creator selects the relevant facts below. On resume the repository owner verifies what changed.
+
+1. **Retrieve.** Start with board and task ID (`kanban_show` where available), linked epic, approved scope and applicable decisions. Follow direct dependencies, counterpart records, prior attempts, open findings and referenced attachments. Read relevant attachment contents; a path is not its contents. Rendered bodies and recent history can be clipped. Retrieve the full record and referenced older decisions explicitly, including targeted searches by journey, repository and behavior across archived boards when indicated. Never assume silence means approval.
+2. **Reconcile.** Check active claims and writers, working directory, applicable instructions, target, HEAD, WIP, worktrees, unpublished candidates, accessible remote branches and PRs. Keep intake, merged, candidate, tested pair and dated serving revisions separate. Preserve prior work. Resolve supersession by authority and scope, not timestamp alone; retain surviving restrictions. Put the current ruling and source pointer near the top of the card, preserving earlier evidence.
+3. **Inspect.** Use [index-first discovery](roles/REPOSITORY_AGENT.md#index-first-code-discovery). Trace only the relevant journey from actor to result. Compare actual caller and handler at named revisions: method, identity, authorization, payload, errors and retry. Identify authoritative storage and any transition from the previous installation through deployment and recovery. Link the counterpart epic, owners, compatible pair or known conflict, and joint check. A source comparison is not runtime proof.
+4. **Check readiness.** Record the established facts, references, remaining question and next check under **Ready when** and **Dev notes**. Separate implementation dependencies from integration and live gates. A `done` or `archived` parent can satisfy scheduling without proving the result. Verify the required behavior; never revive archived work automatically. Keep intake non-dispatching until readback confirms IDs, owner, scope, holds, prerequisite direction and next eligible activity. Reconcile uncertain writes before retrying. Recheck affected assumptions after a merge, decision, failed check or changed dependency.
+
+Before implementation planning, apply [reuse before creation](roles/REPOSITORY_AGENT.md#reuse-before-creation). Record the verified reuse path or the remaining gap in **Dev notes**. A failing journey may mean an existing function is not wired in, not that a new function is needed. On resume, reuse current findings and check only changed or missing evidence.
+
+### When a verification method fails
+
+Apply [reuse before blocking](roles/REPOSITORY_AGENT.md#reuse-before-blocking) on the same card. In **Ready when**, identify which checks can run and the prerequisites specific to each method. In **Dev notes**, link the existing runner or prior attempt, alternatives considered and any constraint that rules them out. Reuse current findings on resume.
+
+Keep setup errors and skips separate from **RED** (an observed acceptance failure). Under **GREEN**, identify the method and actual assertions for each verified result. If an alternative proves only part of the outcome, credit only that part. Keep the required unverified mechanism open with its reason and next action. No new card or approval is needed to continue authorized independent checks.
+
+## Autonomous execution
+
+Continue on the selected card without waiting for routine human input. Do not turn phases into new tasks.
+
+1. **Plan and isolate.** Record at most 250 words and three implementation steps: task, revision, current versus required behavior, gap, references, likely files, focused checks, unknowns and real blockers. Confirm exclusive ownership and reuse an approved isolated worktree, existing configuration and dependencies. Preserve unrelated WIP. Stop at preview if requested.
+2. **Reproduce and correct.** Apply the [same-card rules](#work-on-the-same-card). Check what existing assertions prove. When a changed requirement invalidates an old expectation, preserve the old result and run the corrected check against unchanged code. Verify the intended failure, not a setup error. Make the smallest correct change, rerun the check and investigate unexpected failures before changing assertions.
+3. **Verify and maintain.** Run affected regressions and mandatory checks. Record exact commands, exits, pass/fail/skip counts, environment, revision or patch identity and limitations. Separate mock, isolated paired, browser, image and serving evidence. Update affected maintained references and memory bank with reusable facts; keep incident receipts on the card.
+4. **Review and publish.** Inspect `git status`, diffs, stats and `git diff --check`; stage only intended files and inspect the staged diff. Follow repository review order. Check applicable authority, access, target tip and existing PR before publishing. Use normal hooks, no bypass or overwrite. Verify remote head, PR number, URL and base. Publication does not grant merge or deployment authority.
+5. **Record and resume.** On the same card record start/end revisions, changed files, RED/GREEN, regressions, review, PR if published, limitations and next eligible action. Score each criterion PASS, FAIL, BLOCKED or NOT RUN; label older proof HISTORICAL. Read back saved results. Resume at the last verified checkpoint, not from scratch. Stop at the selected boundary.
 
 ## Work on the same card
 
@@ -29,7 +50,7 @@ Apply [acceptance-driven TDD](DELIVERY_MODEL.md#acceptance-driven-tdd) on the fe
 | Situation | Repository agent action |
 | --- | --- |
 | Behavior already passes | If there was no prior failure, mark RED as N/A. Link the passing check and revision under GREEN. Move to the next criterion. |
-| Feature is missing or a defect is observed | Reuse the failing check or establish one minimal failing example. Start implementation immediately. |
+| Feature is missing or a defect is observed | Reuse the failing check or establish one minimal failing example. Start implementation when its entry conditions hold. |
 | Required behavior fails a check | Fix the implementation and rerun that check. Refactor only for correctness, compatibility or maintainability. |
 | Only optional test coverage is missing | Create no task. Defer speculative cases unless explicitly required or justified by material risk. |
 | Required behavior passes after a fix | Run affected regressions and mandatory checks, verify the applicable journey and record the results. Stop adding tests, commit and advance the card. |
@@ -49,7 +70,7 @@ Record authorized merge and rollout separately. Each agent closes only its own e
 
 The future scheduled task is the sole writer of the unsuffixed story. Reuse one story per journey ID across all states and retries. Reconcile uncertain writes before retrying. This task combines evidence only. It cannot merge code, deploy, approve work or close repository epics.
 
-Use the seven fields. In **Description**, summarize what each closed epic delivered, link its ID, merged PR and revision where applicable, and describe the combined user-visible result. In the evidence fields, include dated joint test results, serving revisions and links to sanitized proof. Record any missing evidence or unresolved dependency.
+Use the eight fields. **Ready when** identifies the expected repository epics and available joint proof for reconciliation. In **Description**, summarize what each closed epic delivered, link its ID, merged PR and revision where applicable, and describe the combined user-visible result. In the evidence fields, include dated joint test results, serving revisions and links to sanitized proof. Record any missing evidence or unresolved dependency.
 
 Close the story only after every expected epic is closed, all required reviews and checks are current, the full journey passes on the intended serving revisions and no applicable hold remains. Read back the saved status. If a required epic reopens or proof becomes invalid, reopen the same story and record the gap. A repeat run with unchanged evidence makes no duplicate or status change.
 

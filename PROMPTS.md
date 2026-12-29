@@ -6,11 +6,23 @@ Use the applicable [repository agent](README.md#roster). A single approved deliv
 
 **Start**
 
-> Own and deliver repository epic `<journey name> - <Dashboard or Backend>`, from `<approved pinned scope or link>` through verified staging. Reconcile existing repository epic `<ID if known>`. `<Limits or exceptions, if any.>`
+> Own and deliver repository epic `<journey name> - <Dashboard or Backend>` from `<approved pinned scope or link>` through verified staging. Reconcile `<board/task ID if known>` using authorized Kanban lookups. Select relevant code, infrastructure, data and contract references at the actual revisions. Record existing behavior, remaining discovery and **Ready when** on the canonical card. Execute the next eligible activity without routine approval. `<Limits or exceptions, if any.>`
+
+> Assume the capability may already exist, even for a new system. Search by purpose before planning. Inspect every candidate with more than 85% purpose overlap. Reuse verified behavior first; add only the missing behavior after documenting why configuration, composition and extension cannot meet the need.
 
 **Resume**
 
-> Resume BWA epic `<repository epic ID or suffixed title>` in your repository. Reconcile the existing work and continue the next eligible action.
+> Resume `<board/task ID or repository epic>`. Retrieve current decisions, dependencies, holds, attempts and evidence beyond any clipped preview. Verify ownership, WIP and changed revisions. Recheck affected readiness only and continue the next eligible action from the verified checkpoint.
+
+> Recover the reuse decision and prior verification attempts from Dev notes. Recheck changed assumptions and complete any missing reuse search before adding functionality or carrying forward a blocker.
+
+**Include in both start and resume prompts**
+
+> For Dashboard UI automation or Backend automation, testing, diagnostics and operations, search the entire `scripts/` tree in the assigned repository recursively by purpose at the target revision. Named scripts are examples, not a limit. Inspect relevant tools and their side effects before choosing what to run.
+
+> Before creating tools, escalating or stopping, find existing scripts, test profiles, fixtures, runbooks and successful runs by purpose. Apply [reuse before blocking](roles/REPOSITORY_AGENT.md#reuse-before-blocking). If one method fails, try authorized alternatives and continue independent checks. Report what each method actually proved, not what the runner called it. Keep unmet requirements visible.
+
+Follow [start or resume](HYBRID_AGENT_KANBAN_WORKFLOW.md#start-or-resume), [reuse before creation](roles/REPOSITORY_AGENT.md#reuse-before-creation) and [autonomous execution](HYBRID_AGENT_KANBAN_WORKFLOW.md#autonomous-execution). Do not request routine exports or reconstruct the entire project.
 
 **Status only**
 
