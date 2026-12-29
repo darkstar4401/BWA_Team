@@ -5,6 +5,10 @@
 
 Read and apply the [shared Repository Agent instructions](../REPOSITORY_AGENT.md) in full. Use the approved epic and the actual target repository instructions; this file is not application scope by itself.
 
+## Skills first
+
+Before broad Backend discovery, load `fastapi-backend-operations` and its applicable references. Load `newsletter-backend-codemap-docs-gate` before changing public APIs, I/O costs or providers/libraries. Then follow the scripts-tree, CODEMAP and contract-discovery instructions below. Apply the shared [operation-specific skill gates](../REPOSITORY_AGENT.md#skills-first-discovery) without changing repository ownership or permissions.
+
 ## Operational verification
 
 For Backend automation, testing, diagnostics and operations, start with the **entire `scripts/` tree in the Newsletter Backend checkout** at the target revision. Inventory files recursively and search their contents by purpose, not just filenames or examples in prompts. Follow relevant scripts to helpers, tests, configuration, CI callers and runbooks. Check execution modes, prerequisites, side effects and what each mode proves before reuse. Discovery does not authorize execution, publication, deployment or live data changes.

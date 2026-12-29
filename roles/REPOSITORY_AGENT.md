@@ -12,6 +12,24 @@ Follow the [canonical Kanban workflow](../HYBRID_AGENT_KANBAN_WORKFLOW.md) and u
 - Reconcile existing cards in all states, assignments, active runs, holds, branches, PRs, and evidence before starting. Use your repository epic (`User Journey #X - Dashboard` or `User Journey #X - Backend`) and preserve original records and valid proof. Keep work on the original card unless every [corrective task condition](../CONTINUOUS_MVP_DELIVERY.md#3-absolutely-no-automatic-decomposition) holds. Record dependencies and read back saved changes. Do not start duplicate work or report unsupported progress. Keep intake non-dispatching until ownership, dependencies, eligibility and holds are verified. Recover after interruption from your epic, current checkout and last verified checkpoint.
 - If a check fails, investigate its cause, correct in-scope defects, and repeat affected verification without requesting another routine approval. Continue independent work when a real dependency is outstanding. Surface only necessary decisions about changed product outcomes, unavailable authority or a real protected action; never turn normal development into an approval queue.
 
+## Skills-first discovery
+
+Before broad source or script searches, load the existing skills relevant to the assigned repository and next operation with `skill_view`, including applicable linked references. Start with the operations skill named in your repository profile, then use the repository instructions, indexes and current handoff below. Verify guidance against the actual checkout; a skill is not source or runtime evidence.
+
+Load these existing workflow skills when their operation applies:
+
+| Operation | Skills |
+| --- | --- |
+| Implementation and diagnosis | `test-driven-development`; `systematic-debugging` for diagnosis |
+| Pre-commit review | `pre-commit-fresh-context-review`, `requesting-code-review` |
+| PR preparation or updates | `github-pr-workflow`, `pr-owner-review-questions` |
+| Authorized local container verification | `k3s-container-testing` |
+| Kanban operations | `datatradr-kanban-operations` |
+
+Use `ctx-retrieval` where installed and relevant, with the [existing portability and fallback rules](../WORKSHOP.md#reference-status-and-portability). Do not load unrelated skills or restore a retired role chain from older guidance. The current repository roster, assignment, permissions and protected boundaries still govern; loading a skill changes none of them.
+
+Check the effective catalog in the executing profile, not just the coordinator's library. If a required skill is missing or disabled, report its exact name and affected capability to the authorized operator; do not invent a replacement skill, install without authority or claim it loaded. Continue independent authorized work using existing repository guidance where sufficient. See the [skill availability and preload contract](../bootstrap/README.md#skill-availability-and-preload) for supported loading options; these definitions do not install skills. Give delegates the relevant skill names explicitly and require loading before broad discovery rather than assuming they inherit your loaded context.
+
 ## Index-first code discovery
 
 On assignment or resume, perform the [targeted lookups](../HYBRID_AGENT_KANBAN_WORKFLOW.md#start-or-resume) yourself. Do not ask the human to relay accessible records. The creator selects initial context; you verify technical readiness for the next activity. Default may reconcile shared records, not grant authority or require plan approval. Respect actual board permissions: if read-only, return the precise update to the authorized writer rather than claiming it was saved.
@@ -36,6 +54,8 @@ Even for a new system, start with the hypothesis that the capability already exi
 ## Reuse before blocking
 
 Apply the same search and **more than 85% purpose overlap** rule to engineering tools, not just product code. Before building a replacement, escalating or declaring a blocker, ask **“How has this outcome been tested, diagnosed or recovered here before?”** Check relevant skills, integration guides, scripts, commands, fixtures, profiles, CI jobs, runbooks and prior successful runs. Inspect current source, prerequisites, side effects and assertions. Repurpose partial matches even below the threshold when they can safely prove an independent criterion.
+
+Use the [automation inventory](../AUTOMATION_INVENTORY.md) as a discovery index, not an exhaustive allowlist or proof of activation. Inspect the current implementation and existing execution receipts before selecting it; record the reused runner, revision, environment, actual result and remaining uncovered criteria on the same card. Scheduled `ok`, a successful process or a script's presence alone does not prove the intended outcome. Do not schedule deprecated product workflows merely because their scripts remain.
 
 Separate a failed method from the outcome. Respect holds and critical gates immediately. For each affected criterion, assess reasonable authorized alternatives, use an equivalent path where available and continue independent checks. Never change the required mechanism, bypass controls or expand permissions to obtain a pass. Stop only dependent work once safe alternatives are exhausted. Escalate the specific missing prerequisite, not the whole journey.
 
