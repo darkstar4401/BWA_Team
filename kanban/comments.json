@@ -3106,5 +3106,40 @@
   "author": "default",
   "created_at": 1798535118,
   "body": "Snapshot follow-up VERIFIED: BWA_Team kanban/board-state commit 6c3b6ac992ba58e6f831692751eab80f88b8ea69 updates scripts/kanban_snapshot.py to bwa-rb01 read-only source and derives manifest source_db from DB_PATH; README updated. Normal execution committed/pushed; repeat returned no board changes, exit 0. Fetched remote source, manifest, target task body and all manifest counts verified; worktree clean. Live crontab directly invokes this exact modified file using /usr/bin/python3 at 26 */4 * * *; executed that exact scheduled command manually, exit 0/no changes. No second installed copy or scheduler change needed. Future cron firing not yet observed. Staging application acceptance remains pending."
+ },
+ {
+  "id": 445,
+  "task_id": "t_935e0313",
+  "author": "default",
+  "created_at": 1798536339,
+  "body": "RECONCILED: gh pr view 19 independently confirms MERGED head 6d9d3210bd6ec9cbedb41decbec23e0439362a3c -> main merge e8d2cb981b83e20f1febd89e82f8be16f6d0614c. Fetched origin/main includes candidate; diff --check passes. Recorded exact-tree REVIEW_CLEAN and publication receipts satisfy source deliverable; human merge hold is stale. Read-only board query confirms no parent/child links, no downstream release. Complete source-policy task; unrelated automation gaps and application acceptance are not claimed."
+ },
+ {
+  "id": 446,
+  "task_id": "t_5cccbf36",
+  "author": "default",
+  "created_at": 1798536358,
+  "body": "RECONCILED: PR16 independently verified MERGED at 18a1f05a9275ce0910cc483506634c2572498df9, final head 2c5b059f87fbbbfbd6f5571f2b225b283f2e6e2a. Fetched main retains shared lifecycle and workshop artifacts; CONTINUOUS_MVP_DELIVERY.md now contains Mission and sections 1-14, superseding old comment-only/omitted status. Earlier exact-tree workshop/source review and link receipts preserved; human merge now observed. No parent/child links in active board. Documentation-only outcome complete, not runtime acceptance or permission to reactivate retired roles."
+ },
+ {
+  "id": 447,
+  "task_id": "t_586d94ea",
+  "author": "default",
+  "created_at": 1798536615,
+  "body": "LIVE ACCEPTANCE UPDATE (default, no delegation): Chromium run 20261229T092858Z exited 0, passed=true. Real staging QA login POST 200; /portfolio landing; authenticated report 200; refresh 200 with identical rendered content; private, no-store. Ten persisted QA allocations each 10%, rendered model return 6.77% (Backend 6.7668%), source=custom/data_kind=model, no demo. Post-rollout Backend connection freshly verified portfolio_np.staging; /portfolio and /portfolio/analytics both 200; dedicated portfolio-staging-hosted-db Secret reference verified and rollout ready. CSV browser preview POST 200, SPY and unknown ZZZZZ retained, unknown warning shown, Discard cleared preview; DB holdings and revision 1/custom unchanged afterward. Fresh separate hosted connection verified portfolio_np.dev persists with six empty tables; dev privilege role NOLOGIN, own-schema USAGE true and staging USAGE false. Dev application runtime/credentials remain untouched. Foreign unmapped principal requesting the known QA portfolio received 404 with no portfolio payload; full two-existing-owner fixture test NOT performed (only one dedicated authorized QA account available). Missing bearer previously returned 401. Evidence directory: /home/bwa/.hermes/kanban/artifacts/t_586d94ea/20261229T092858Z (results.json, screenshots, runtime-proof.json, dev-schema-proof.json). Earlier 500 repaired after scoped staging table ownership correction for runtime DDL. NOT full acceptance: profile flow still calls retired POST /portfolio/metrics (410), though report uses current endpoints; source/CI durability PR remains outstanding; two-owner fixture verification pending. Preserve human source-review/merge gates and do not close this card."
+ },
+ {
+  "id": 448,
+  "task_id": "t_2c3215d0",
+  "author": "default",
+  "created_at": 1798537573,
+  "body": "Candidate implemented in isolated worktree, source writer stopped for independent review. Parent independently executed python3 -B -m unittest test_board_recovery_check test_board_monitor test_board_decision_formatter test_exception_handovers -q:159 tests OK,1 skipped, exit0; ResourceWarning unclosed SQLite connections observed. Author RED receipts and installed-resolver/silent-repeat probes in /home/bwa/.hermes/reports/bwa-reporter-v2/. Independent review deleg_d33da3e2 running. No commit/push, installed scripts or jobs changed; live handover not yet proven."
+ },
+ {
+  "id": 449,
+  "task_id": "t_2c3215d0",
+  "author": "default",
+  "created_at": 1798538137,
+  "body": "PUBLISHED reviewed candidate: https://github.com/darkstar4401/BWA_Team/pull/20 OPEN -> main, head42810617e57752338df68e768b3ded75f089ba6e independently matches local HEAD, remote branch and pull ref. Normal commit/push, clean worktree. Independent review r2 APPROVE;163 tests run OK1 skipped; exact probes confirmed hold/run evidence and fail-closed malformed checkpoints. Evidence /home/bwa/.hermes/reports/bwa-reporter-v2/. Awaiting human merge; source-only completion, no live scripts/jobs changed. Remaining install and real execution/receipt/v2-room/reply/disposition proof plus unattended tick. Card not complete."
  }
 ]
