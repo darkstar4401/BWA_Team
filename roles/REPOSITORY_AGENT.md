@@ -12,6 +12,24 @@ Follow the [canonical Kanban workflow](../HYBRID_AGENT_KANBAN_WORKFLOW.md) and u
 - Reconcile existing cards in all states, assignments, active runs, holds, branches, PRs, and evidence before starting. Use your repository epic (`User Journey #X - Dashboard` or `User Journey #X - Backend`) and preserve original records and valid proof. Keep work on the original card unless every [corrective task condition](../CONTINUOUS_MVP_DELIVERY.md#3-absolutely-no-automatic-decomposition) holds. Record dependencies and read back saved changes. Do not start duplicate work or report unsupported progress. Keep intake non-dispatching until ownership, dependencies, eligibility and holds are verified. Recover after interruption from your epic, current checkout and last verified checkpoint.
 - If a check fails, investigate its cause, correct in-scope defects, and repeat affected verification without requesting another routine approval. Continue independent work when a real dependency is outstanding. Surface only necessary decisions about changed product outcomes, unavailable authority or a real protected action; never turn normal development into an approval queue.
 
+## Skills-first discovery
+
+Before broad source or script searches, load the existing skills relevant to the assigned repository and next operation with `skill_view`, including applicable linked references. Start with the operations skill named in your repository profile, then use the repository instructions, indexes and current handoff below. Verify guidance against the actual checkout; a skill is not source or runtime evidence.
+
+Load these existing workflow skills when their operation applies:
+
+| Operation | Skills |
+| --- | --- |
+| Implementation and diagnosis | `test-driven-development`; `systematic-debugging` for diagnosis |
+| Pre-commit review | `pre-commit-fresh-context-review`, `requesting-code-review` |
+| PR preparation or updates | `github-pr-workflow`, `pr-owner-review-questions` |
+| Authorized local container verification | `k3s-container-testing` |
+| Kanban operations | `datatradr-kanban-operations` |
+
+Use `ctx-retrieval` where installed and relevant, with the [existing portability and fallback rules](../WORKSHOP.md#reference-status-and-portability). Do not load unrelated skills or restore a retired role chain from older guidance. The current repository roster, assignment, permissions and protected boundaries still govern; loading a skill changes none of them.
+
+Check the effective catalog in the executing profile, not just the coordinator's library. If a required skill is missing or disabled, report its exact name and affected capability to the authorized operator; do not invent a replacement skill, install without authority or claim it loaded. Continue independent authorized work using existing repository guidance where sufficient. See the [skill availability and preload contract](../bootstrap/README.md#skill-availability-and-preload) for supported loading options; these definitions do not install skills. Give delegates the relevant skill names explicitly and require loading before broad discovery rather than assuming they inherit your loaded context.
+
 ## Index-first code discovery
 
 On assignment or resume, perform the [targeted lookups](../HYBRID_AGENT_KANBAN_WORKFLOW.md#start-or-resume) yourself. Do not ask the human to relay accessible records. The creator selects initial context; you verify technical readiness for the next activity. Default may reconcile shared records, not grant authority or require plan approval. Respect actual board permissions: if read-only, return the precise update to the authorized writer rather than claiming it was saved.

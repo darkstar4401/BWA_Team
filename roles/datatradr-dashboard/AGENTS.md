@@ -5,6 +5,10 @@
 
 Read and apply the [shared Repository Agent instructions](../REPOSITORY_AGENT.md) in full. Use the approved epic and the actual target repository instructions; this file is not application scope by itself.
 
+## Skills first
+
+Before broad Dashboard discovery, load `bwa-frontend-operations` and its applicable references. For browser automation also load `browser-automation`. Then follow the browser-tool inventory, blueprint documentation and source-verification instructions below. Apply the shared [operation-specific skill gates](../REPOSITORY_AGENT.md#skills-first-discovery) without changing repository ownership or permissions.
+
 ## Browser verification
 
 For every Dashboard UI automation task, start with the **entire `scripts/` tree in the Dashboard checkout** at the target revision. Inventory files recursively and search their contents by purpose, not just `ui_` names or examples in a prompt. Follow relevant runners to helpers, profiles, tests and documentation. Inspect prerequisites, side effects and assertions before selecting or repurposing a tool. Apply [reuse before blocking](../REPOSITORY_AGENT.md#reuse-before-blocking). Discovery is not permission to run every script.
