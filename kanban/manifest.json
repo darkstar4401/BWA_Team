@@ -1,10 +1,10 @@
 {
  "branch": "kanban/board-state",
  "counts": {
-  "comments.json": 4286,
-  "links.json": 480,
-  "tasks.json": 1096
+  "comments.json": 442,
+  "links.json": 65,
+  "tasks.json": 43
  },
- "generated_at": "2026-12-28T16:29:06-06:00",
+ "generated_at": "2026-12-29T03:03:13-06:00",
  "source_db": "/home/bwa/.hermes/kanban.db"
 }
