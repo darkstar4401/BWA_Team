@@ -21,6 +21,17 @@ BWA_ORIGIN="https://github.com/darkstar4401/BWA_Team.git"
 say()  { printf '\n[bootstrap] %s\n' "$*"; }
 warn() { printf '[bootstrap] WARN: %s\n' "$*" >&2; }
 
+# Optional, scoped cron provisioning. Never run the whole bootstrap for a reload.
+install_nightly_debt() {
+  "${BWA_HERMES_PYTHON:?Set BWA_HERMES_PYTHON to the existing Hermes Python}" \
+    "$(dirname "${BASH_SOURCE[0]}")/nightly_debt.py" "$@"
+}
+if [[ "${1:-}" == "--nightly-debt-only" ]]; then
+  shift
+  install_nightly_debt "$@"
+  exit $?
+fi
+
 # ---------------------------------------------------------------- 0. preflight
 for cmd in hermes git python3; do
   command -v "$cmd" >/dev/null || { echo "missing command: $cmd" >&2; exit 1; }
@@ -171,7 +182,17 @@ else
   warn "scripts/kanban_snapshot.py not on $SNAP_BRANCH — snapshot cron skipped"
 fi
 
-# ------------------------------------------------------------------- 5. summary
+# ------------------------------------------------------- 5. nightly debt (opt-in)
+if [[ "${BWA_INSTALL_NIGHTLY_SWEEPER:-0}" == "1" ]]; then
+  install_nightly_debt \
+    --backend "${BWA_BACKEND_DIR:?Set verified Backend root}" \
+    --dashboard "${BWA_DASHBOARD_DIR:?Set verified Dashboard root}" \
+    --state-dir "${BWA_DEBT_STATE_DIR:?Set external register root}" \
+    --timezone "${BWA_DEBT_TIMEZONE:?Set explicit local IANA timezone}" \
+    --hermes-home "$HERMES_HOME" --python "$BWA_HERMES_PYTHON"
+fi
+
+# ------------------------------------------------------------------- 6. summary
 say "bootstrap complete"
 hermes profile list | grep datatradr- || true
 hermes kanban boards

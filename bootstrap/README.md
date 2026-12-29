@@ -11,6 +11,190 @@ step checks before it creates. What it instantiates:
 | 3 | Continuous monitoring: the standing `BWA standing board-health and continuous-delivery tracker` card (blocked, non-dispatching, seven-field standard) and the hourly `bwa-board-health` watcher cron on the default profile | routine metrics monitoring |
 | 4 | The 4-hourly Kanban board snapshot into this repo on `kanban/board-state` (worktree + system cron `26 */4 * * *`), commit-only-on-change, secret-scan-before-commit, never touching `main` or PR branches | shared-context tracking |
 
+## Nightly technical-debt sweeper (source first, opt-in)
+
+The complete [master policy](nightly-debt/prompt.md) covers both application
+repositories, SAFE_PR (at most one PR per repository per local night), mandatory
+memory-bank assessment, evidence, immutable measured baseline, stable finding IDs,
+30-day detailed-run retention and compact permanent history. Historical audit
+numbers are not seeded: missing history is N/A. All generated state stays outside
+**all** Git repositories, including Team. The policy drives the agent; metrics,
+retention, PR limits and Kanban reconciliation are not deterministic enforcement
+by the installer. No application cleanup is performed by bootstrap.
+
+`nightly_debt.py` installs one **paused** native Hermes cron job named
+`bwa-nightly-tech-debt`, schedule `0 2 * * *`, explicit IANA timezone, no catch-up,
+local delivery. The native gateway/ticker owns recurrence; no OS cron or second
+scheduler is added. Local timezone is an explicit operator choice, e.g.
+`America/Chicago` (DST-aware, not fixed CST). Native cron determines DST skipped
+or repeated wall-clock occurrences; missed runs are not backfilled. At launch the
+runner freezes the calendar-date night identifier in the configured zone and
+passes it to publication deduplication, branch names and register/report keys.
+
+After the governing PR is merged, verify its merge revision in fetched
+`origin/main`, use a clean merged Team checkout and run **only** this stage:
+
+```bash
+BWA_HERMES_PYTHON=/absolute/path/to/existing/hermes/python \
+  bash bootstrap/bootstrap.sh --nightly-debt-only \
+  --python /absolute/path/to/existing/hermes/python \
+  --backend /absolute/path/to/Newsletter_Backend \
+  --dashboard /absolute/path/to/BWA_Stock_Dashboard \
+  --state-dir "$HOME/.hermes/tech-debt-sweeper" \
+  --timezone America/Chicago
+```
+
+Use the installed Hermes interpreter with its existing dependencies, not an
+application venv; preserve its symlink path (resolving it loses the venv). An
+existing Linux systemd user manager and `systemd-run`/`systemctl` are required for
+crash-independent local supervision. No dependencies are installed. Both application paths must
+resolve to repository roots with the expected GitHub origins; the prompt fetches
+and verifies staging before edits, never silently uses a stale primary checkout.
+Installer verifies clean merged bootstrap source itself and refuses profile homes.
+For a separately authorized blank-client **whole** bootstrap, the optional fifth
+stage is selected by `BWA_INSTALL_NIGHTLY_SWEEPER=1` with `BWA_HERMES_PYTHON`,
+`BWA_BACKEND_DIR`, `BWA_DASHBOARD_DIR`, `BWA_DEBT_STATE_DIR`, and
+`BWA_DEBT_TIMEZONE`. Default bootstrap does not install this job.
+
+Installation copies a content-addressed prompt/config/runner bundle and the six
+required governing Team documents under the
+default home's `scripts/bwa-nightly-tech-debt/`. Policy bytes participate in its
+digest. Both executable/prompt payloads and governing policies are read using
+`git show SOURCE_SHA:path`, never from mutable working-tree files (including
+changes hidden by index flags). Runtime reads bundled policies. It uses supported `hermes cron
+create` options and reads `cron/jobs.json` for structured verification because
+this installed CLI has no JSON list flag. It never writes that store directly.
+Exact repeats preserve job ID and enabled/paused state. Duplicate names, changed
+configuration, missing bundles or drift fail closed: reconcile the exact job ID
+manually, never create a second job or overwrite an existing one silently. An
+uncertain create failure retains the bundle and any paused job; rerun only after
+readback. Upgrades require an operator-scoped pause/reconciliation, not automatic
+editing of a running schedule. Unrelated jobs and profiles remain untouched.
+
+The installed config pins canonical board `bwa-rb01`. Before starting an agent,
+the runner reads existing board metadata and opens its database read-only; it
+never initializes or repairs a board. Missing, archived or unverified access
+produces only a BLOCKED read-only preflight report, with no agent/application
+work. A verified worker also pins the board environment; the prompt requires
+`hermes kanban --board bwa-rb01` on every operation and renewed reconciliation
+before application writes. Mutable current-board selection is never authority.
+
+### Runtime supervision and limits
+
+Hermes native cron's agent watchdog is **inactivity**, not a 45-minute wall-clock
+limit. Its script timeout is a separate global setting (normally 3600 seconds),
+not a supported per-job budget. A pre-run script's lock would end before the agent.
+Therefore the native **no-agent** job runs a thin local supervisor, which invokes
+the supported `run_agent.AIAgent` Python API in its own child process. It does not
+launch `hermes chat`: a CLI frontend may hand work to the gateway, where killing
+that frontend would not stop the agent. Model/provider are resolved from the
+existing default profile at runtime; no settings or credentials are changed.
+
+Linux `flock` covers the complete run; a persistent `interrupted.json` marker
+fences retries after timeout, failure or supervisor crash. An existing systemd
+user manager owns each run as a unique **transient service** (not a timer):
+`RuntimeMaxSec=2695`, `TimeoutStopSec=3`, `KillMode=control-group`. It terminates
+the whole cgroup if the inner supervisor dies, and independently enforces the
+wall-clock cap independently. A Linux pidfd watcher binds the service main
+process to the exact launcher's process identity: native SIGKILL cancellation
+or launcher death exits the service, which stops its entire cgroup. This does not
+depend on the killed launcher's signal handler. Linux `os.pidfd_open` support is
+required; failure prevents worker startup. No persistent units or timers are installed;
+`--collect` releases the transient unit after exit. A Linux subreaper also tracks
+and kills owned descendants, including setsid grandchildren, before lock release.
+Worker execution is capped at 2680 seconds, with twenty seconds reserved inside the
+45-minute envelope; the agent's 2400-second cooperative budget is only a wrap-up
+aid. A shorter native script timeout/cancellation can stop it earlier. Installer
+and runs use separate locks. Never delete an interruption marker just to retry:
+first verify no worker/descendant remains, reconcile partial state, unpublished
+worktrees and uncertain GitHub writes, preserve the receipt, then explicitly
+clear the marker under the run lock.
+
+This is local process supervision, **not** a sandbox, transactional rollback or
+remote cancellation guarantee. It cannot undo an already accepted GitHub request,
+stop a remote service, or bound an uninterruptible kernel task. Remote terminal
+backends/ACP agents and approvals-off settings are rejected; delegation, browser,
+code execution and cron tools are excluded.
+The worker uses native cron tool-policy resolution, intersects the result with
+terminal/file/skills, and retains all operator `agent.disabled_toolsets`. It reads
+the unique saved native job matching its content-addressed script at each startup,
+including during a direct paused acceptance run. Explicit per-job empty or narrowed
+`enabled_toolsets` stay restricted; absent/duplicate jobs, malformed policy and
+policy-resolution errors fail closed before model startup. These internal native resolver APIs are version-sensitive: re-run the
+fixture suite and paused acceptance after a Hermes upgrade. The prompt prohibits detached tools,
+remote execution and supervision edits. Existing approved shell commands and file
+permissions still determine authority; no `--yolo` or approval bypass is added.
+A missing approval/check blocks the affected remediation. Default memory is not
+loaded; application memory-bank review is explicitly mandatory in the prompt.
+
+### Activation, verification and rollback
+
+Source tests do **not** establish unattended model access, skill availability,
+application validation, report accuracy or maintenance acceptance. After merge,
+installation/readback still leaves the job paused. The operator must inspect the
+actual runtime configuration, native script timeout, tool/approval access and
+required skills, and authorize an initial real sweep separately. Keep recurrence
+paused for that acceptance run: read back `hermes cron list --all`, then invoke
+**the installed content-addressed `run.py`**, with its saved interpreter, in the
+foreground (no `--worker` argument), redirecting stdout to an external owned run
+receipt. For example, after resolving the exact saved paths:
+
+```bash
+"$INSTALLED_HERMES_PYTHON" "$INSTALLED_SWEEPER_RUN_PY" > "$EXTERNAL_ACCEPTANCE_REPORT"
+```
+
+This direct supervisor invocation does not call cron create/run/resume and cannot
+change the saved job's enabled state. Recheck `hermes cron list --all` immediately
+afterward: the exact ID must still be paused. Inspect the receipt, process exit,
+external register and any `interrupted.json`; missing/blocked output is not a
+pass. Do not use `hermes cron run` for a paused acceptance run: installed run-now
+semantics can enable recurrence. Read the full report and register, not only
+scheduler `ok`. Resume only the verified ID through
+`hermes cron resume JOB_ID`, then read back `hermes cron list --all` and inspect
+`hermes cron runs JOB_ID` after the first scheduled occurrence. Local output is
+intentional; no Discord destination has been authorized. If delivery is later
+approved, use bullet reports and reconcile the changed job configuration.
+
+To stop recurrence use `hermes cron pause JOB_ID`; cancel an active native script
+with `hermes cron cancel JOB_ID`. Cancellation is a request, not settlement proof.
+The service pidfd watcher handles even native SIGKILL independently. Each admitted
+service persists its exact unit/launcher identity under external `STATE/owners/`
+before spawning work. No receipt is issued by a not-yet-submitted launcher:
+missing admission evidence refuses settlement rather than declaring an inactive,
+not-yet-created unit stopped. Cancel the native script and reconcile first.
+Read the relevant receipt(s), then independently stop and verify each exact unit:
+
+```bash
+"$INSTALLED_HERMES_PYTHON" "$INSTALLED_SWEEPER_RUN_PY" --stop "$EXACT_OWNED_UNIT"
+```
+
+This command requires a matching owned receipt, requests `systemctl --user stop`,
+and verifies inactive/failed state. Unknown identity or unreadable/active state
+fails closed; never use a wildcard or native cancellation acknowledgment as proof.
+Also reconcile the native run receipt and preserve interruption markers/evidence.
+Rollback leaves the job paused and
+retains registers and prior immutable bundles. Never run the entire bootstrap as
+a rollback or profile reload, and never infer merge/deployment from an opened PR.
+
+Offline tests (scratch `TMPDIR`, no scheduler tick, model or application calls):
+
+Use the existing Hermes Python and an explicit external scratch directory:
+
+```bash
+export TMPDIR="$HOME/.hermes/cache/scratch"
+mkdir -p "$TMPDIR"
+PYTHONDONTWRITEBYTECODE=1 "$HERMES_PYTHON" -m unittest discover -s bootstrap/tests -v
+bash -n bootstrap/bootstrap.sh
+# Opt-in synthetic process fixtures through the existing local user manager;
+# no agent/model, scheduler tick, recurring job, application or provider calls:
+BWA_TEST_SYSTEMD=1 PYTHONDONTWRITEBYTECODE=1 "$HERMES_PYTHON" \
+  -m unittest discover -s bootstrap/tests -v
+```
+
+The fixture suite exercises the real installed native cron create/store in an
+isolated Hermes home as well as create/repeat/conflict/duplicate/failure readback,
+full-run lock, timeout and descendant termination. It does not execute an agent.
+
 ## What is deliberately not automated
 
 - **Model/provider and credentials per profile** — run
