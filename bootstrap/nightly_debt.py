@@ -73,9 +73,9 @@ def prepare(args):
     command([python, '-c', 'import psutil; from run_agent import AIAgent; '
              'from hermes_cli.runtime_provider import resolve_runtime_provider'])
     # Fetch/read only; no checkout, reset or pull of the primary workspace.
-    command(['git', '-C', str(team), 'fetch', 'origin', 'main'])
+    command(['git', '-C', str(team), 'fetch', 'origin', 'refs/heads/main'])
     sha = command(['git', '-C', str(team), 'rev-parse', 'HEAD'])
-    command(['git', '-C', str(team), 'merge-base', '--is-ancestor', sha, 'origin/main'])
+    command(['git', '-C', str(team), 'merge-base', '--is-ancestor', sha, 'FETCH_HEAD'])
     if command(['git', '-C', str(team), 'status', '--porcelain', '--untracked-files=all',
                 '--', 'bootstrap']):
         raise ValueError('Bootstrap source must be clean and merged before installation')
@@ -149,6 +149,8 @@ def install(settings, run=command):
                 raise ValueError('Symlink in managed installation path')
         for name, content in payload.items():
             p = dest / name
+            if any(parent.is_symlink() for parent in p.parents if parent.is_relative_to(dest)):
+                raise ValueError('Symlink in nested managed installation path')
             if p.is_symlink() or (p.exists() and p.read_text() != content):
                 raise ValueError('Installed bundle drift; refusing overwrite')
         if existing:

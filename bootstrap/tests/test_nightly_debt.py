@@ -141,6 +141,34 @@ class InstallerTests(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, 'drift'):
             installer.install(self.settings, self.fake_cli)
 
+    def test_nested_policy_symlink_rejected(self):
+        import shutil
+        installer.install(self.settings, self.fake_cli)
+        dest = (self.home / 'scripts' / installer.job_rows(self.home)[0]['script']).parent
+        external = Path(self.tmp.name) / 'redirected-policy'
+        shutil.move(str(dest / 'team'), str(external))
+        (dest / 'team').symlink_to(external, target_is_directory=True)
+        with self.assertRaisesRegex(ValueError, 'Symlink'):
+            installer.install(self.settings, self.fake_cli)
+
+    def test_prepare_checks_explicitly_fetched_main(self):
+        from types import SimpleNamespace
+        from unittest.mock import patch
+        args = SimpleNamespace(backend='backend', dashboard='dashboard',
+                               hermes_home=str(self.home), state_dir=self.settings['state'],
+                               timezone='UTC', python=sys.executable)
+        calls = []
+        def probe(argv, **kwargs):
+            calls.append(argv)
+            return 'fixture-sha' if 'rev-parse' in argv else ''
+        with patch.object(installer, 'verified_repo', return_value=ROOT.parent), \
+             patch.object(installer, 'command', side_effect=probe):
+            installer.prepare(args)
+        self.assertIn(['git', '-C', str(ROOT.parent), 'fetch', 'origin',
+                       'refs/heads/main'], calls)
+        self.assertIn(['git', '-C', str(ROOT.parent), 'merge-base', '--is-ancestor',
+                       'fixture-sha', 'FETCH_HEAD'], calls)
+
     def test_external_state_check(self):
         with self.assertRaises(ValueError):
             installer.outside_git(ROOT / 'not-created-state')
@@ -179,7 +207,10 @@ class InstallerTests(unittest.TestCase):
                                timezone='UTC', python=sys.executable)
         real_command = installer.command
         def offline_command(argv, **kwargs):
-            if 'fetch' in argv or argv[0] == sys.executable:
+            if 'fetch' in argv:
+                return real_command(['git', '-C', str(self.fixture), 'fetch', '.',
+                                     'refs/remotes/origin/main'])
+            if argv[0] == sys.executable:
                 return ''  # no network or heavyweight import; Git gates remain real
             return real_command(argv, **kwargs)
         subprocess.run(['git', '-C', str(self.fixture), 'update-ref',
@@ -252,6 +283,15 @@ class InstallerTests(unittest.TestCase):
 
 
 class RunnerTests(unittest.TestCase):
+    @unittest.skipUnless(os.environ.get('BWA_TEST_SYSTEMD') == '1', 'requires user systemd')
+    def test_service_preserves_proxy_and_trust_without_values_in_argv(self):
+        from unittest.mock import patch
+        with patch.dict(os.environ, {'HTTPS_PROXY': 'http://fixture.invalid:9999',
+                                     'SSL_CERT_FILE': '/fixture-ca.pem'}):
+            code = ('import os; assert os.environ["HTTPS_PROXY"] == "http://fixture.invalid:9999"; '
+                    'assert os.environ["SSL_CERT_FILE"] == "/fixture-ca.pem"')
+            self.assertEqual(runner.launch_service([sys.executable, '-c', code], self.state, budget=4), 0)
+
     def setUp(self):
         self.tmp = tempfile.TemporaryDirectory(prefix='debt-run-', dir=os.environ['TMPDIR'])
         self.addCleanup(self.tmp.cleanup)

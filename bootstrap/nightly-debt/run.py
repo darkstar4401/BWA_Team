@@ -97,9 +97,14 @@ def launch_service(argv, state, *, unit=None, budget=2695):
                '--property=RuntimeMaxSec=' + str(budget),
                '--property=TimeoutStopSec=3', '--property=KillMode=control-group',
                '--working-directory=' + str(state)]
-    for key in ('PATH', 'HOME', 'HERMES_HOME', 'TMPDIR', 'PYTHONPATH', 'VIRTUAL_ENV'):
+    for key in ('PATH', 'HOME', 'HERMES_HOME', 'TMPDIR', 'PYTHONPATH', 'VIRTUAL_ENV',
+                'HTTP_PROXY', 'HTTPS_PROXY', 'ALL_PROXY', 'NO_PROXY',
+                'http_proxy', 'https_proxy', 'all_proxy', 'no_proxy',
+                'SSL_CERT_FILE', 'SSL_CERT_DIR', 'REQUESTS_CA_BUNDLE', 'CURL_CA_BUNDLE'):
         if key in os.environ:
-            command.append('--setenv=' + key + '=' + os.environ[key])
+            # systemd-run copies the named variable from its own environment;
+            # do not expose proxy credentials in command-line arguments.
+            command.append('--setenv=' + key)
     command.extend([sys.executable, str(HERE / 'run.py'), '--owned-service',
                     str(owner_pid), str(owner_birth), str(state), unit, *argv])
     def cancel(signum, frame):
