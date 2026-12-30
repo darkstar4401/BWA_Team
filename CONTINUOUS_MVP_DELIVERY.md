@@ -462,15 +462,15 @@ unverified mandatory acceptance criterion.
 
 ## 10. Operational ownership and authority
 
-The PM owns the outcome, prioritization, scope enforcement,
-incident disposition and continuity.
+The BWA Project Owner implements and verifies the approved application
+outcome across Dashboard and Backend. That same owner enforces scope,
+prioritizes eligible work, resolves routine incidents, fixes code and tests,
+and resumes from the last verified result. Keep existing assignments and
+explicit continuous-improvement responsibilities until authorized transfer.
 
-The authorized orchestrator executes permitted board mutations
-and worker dispatch.
-
-The implementing owner performs code and test corrections.
-
-Infra handles authorized CI, deployment and runtime verification.
+The authorized operator or orchestrator retains board and dispatch powers
+within existing permissions. Infrastructure and release operations stay with
+their authorized executors. No PM relay is required for ordinary corrections.
 
 The reviewer provides independent verification.
 

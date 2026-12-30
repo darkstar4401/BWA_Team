@@ -1,15 +1,39 @@
 # BWA Team bootstrap
 
 `bootstrap.sh` is the first-run initializer for a **blank client that already
-has Hermes installed**. It is idempotent — safe to re-run at any time; every
-step checks before it creates. What it instantiates:
+has Hermes installed**. Repeat runs check for existing resources. For legacy installations,
+read [migration guidance](#existing-installations-and-rollback) first.
 
 | # | Component | Source |
 |---|---|---|
-| 1 | Repository-agent profiles `datatradr-dashboard` and `datatradr-newsletter-backend`, each with SOUL.md = shared `roles/REPOSITORY_AGENT.md` + its own `roles/<agent>/AGENTS.md`, pinned to the checked-out revision | `README.md` roster |
+| 1 | One BWA project owner and implementer, `datatradr-bwa`. Its SOUL.md combines `roles/REPOSITORY_AGENT.md` and `roles/datatradr-bwa/AGENTS.md` at the checked-out revision. | [Roster](../README.md#roster) |
 | 2 | The Kanban board plus gateway tuning: `auto_decompose=false`, `max_in_progress_per_profile=2`, `dispatch_interval_seconds=60` | operating standard |
-| 3 | Continuous monitoring: the standing `BWA standing board-health and continuous-delivery tracker` card (blocked, non-dispatching, seven-field standard) and the hourly `bwa-board-health` watcher cron on the default profile | routine metrics monitoring |
+| 3 | Continuous monitoring: the standing `BWA standing board-health and continuous-delivery tracker` card (blocked, non-dispatching, [eight-field standard](../DELIVERY_MODEL.md#kanban-ticket-standard)) and the hourly `bwa-board-health` watcher cron on the default profile | routine metrics monitoring |
 | 4 | The 4-hourly Kanban board snapshot into this repo on `kanban/board-state` (worktree + system cron `26 */4 * * *`), commit-only-on-change, secret-scan-before-commit, never touching `main` or PR branches | shared-context tracking |
+
+## Existing installations and rollback
+
+Full bootstrap targets a blank Hermes client or a repeat of the project setup.
+If either legacy application profile is present, it exits before changing profiles,
+Kanban, configuration or schedules. The scoped nightly-only entry point stays separate.
+A Team merge neither migrates the running instance nor rewrites an existing tracker.
+
+1. For a separately authorized migration, record the actual loaded policy, roster,
+   routing, active claims, reservations, both worktrees, pending review, holds and
+   rollback settings. Preserve unrelated jobs, approved recipients and credentials.
+2. Validate the project profile from reviewed source in isolation. Verify both sets
+   of skills and application checks, an independent reviewer, and resume after
+   interruption. Keep existing assignments with their writer until a handoff is authorized.
+3. After the outgoing writer stops and explicitly releases its saved checkpoint,
+   reconcile stale routing and prevent dual dispatch. Enable the new mapping for
+   the approved scope and read it back in a fresh session. Preserve current task IDs
+   and links. Never run full bootstrap as a migration or delete a legacy profile to
+   bypass this check.
+4. If the new route fails, pause affected launches, save and release the new writer
+   safely, restore the verified prior configuration and routing, and recheck ownership.
+
+Run `python3 -m unittest discover -s bootstrap -p 'test_project_bootstrap.py'`
+from the Team root with PyYAML available for isolated regression checks.
 
 ## Nightly technical-debt sweeper (source first, opt-in)
 
@@ -198,46 +222,47 @@ full-run lock, timeout and descendant termination. It does not execute an agent.
 ## What is deliberately not automated
 
 - **Model/provider and credentials per profile** — run
-  `hermes -p <profile> model` for each agent profile after bootstrap.
+  `hermes -p datatradr-bwa model` for the project owner after bootstrap.
   Installed provider, fallback and access settings must be checked, not
   inferred from this repo (see README.md).
 - **Epic intake** — continuous MVP delivery starts when the operator sends the
-  [repository epic prompt](../PROMPTS.md#deliver-or-resume-an-epic) for a
+  [project epic prompt](../PROMPTS.md#deliver-or-resume-an-epic) for a
   journey; approved product outcomes live in [BOOT.md](../BOOT.md).
 - **Application repositories** — clone `BWA_Stock_Dashboard` and
-  `Newsletter_Backend` (each agent's ownership boundary).
+  `Newsletter_Backend` (both under the project owner within approved scope).
 - **Protected release decisions** — merges, deployment and rollout stay with
   the operator (see [DELIVERY_MODEL.md](../DELIVERY_MODEL.md)).
 
 ## Skill availability and preload
 
-The bootstrap installs shared and repository-specific identity prose; it **does not distribute custom skills or configure their preload**. The definitions require the existing skills below to be available in the executing profile. Availability, actual loading and following the guidance are separate checks. This documentation does not change installed profiles.
+The bootstrap installs shared and project-specific instructions; it **does not distribute custom skills or configure their preload**. The definitions require the existing skills below to be available in the executing profile. Availability, actual loading and following the guidance are separate checks. This documentation does not change installed profiles.
 
-| Profile | Repository-specific skills |
+| Application in `datatradr-bwa` | Required skills |
 | --- | --- |
-| `datatradr-dashboard` | `bwa-frontend-operations`; `browser-automation` for browser work |
-| `datatradr-newsletter-backend` | `fastapi-backend-operations`; `newsletter-backend-codemap-docs-gate` for public API, I/O-cost or provider/library changes |
+| Dashboard | `bwa-frontend-operations`; `browser-automation` for browser work |
+| Backend | `fastapi-backend-operations`; `newsletter-backend-codemap-docs-gate` for public API, I/O-cost or provider/library changes |
 
-Both profiles use the [shared operation-specific skill mapping](../roles/REPOSITORY_AGENT.md#skills-first-discovery). Keep `ctx-retrieval` optional as described in [WORKSHOP.md](../WORKSHOP.md#reference-status-and-portability). The active roster remains the two [repository agents](../README.md#roster), not the retired functional profiles.
+The project owner uses the [shared operation-specific skill mapping](../roles/REPOSITORY_AGENT.md#skills-first-discovery). Keep `ctx-retrieval` optional as described in [WORKSHOP.md](../WORKSHOP.md#reference-status-and-portability). See the [current roster](../README.md#roster).
 
 Before a separately authorized installation, inventory the executing profile with `hermes --profile <profile> skills list`. Reuse the approved existing skill library, including each selected skill's references and scripts; do not author another workflow skill or broadly synchronize unrelated skills. Review name collisions and platform disablement rather than overwriting them. Preserve models, providers, credentials, tools, ownership and existing holds. A skill present in the coordinator's library is not proof it is available to a worker.
 
 After availability is verified, `skill_view` loads relevant guidance on demand. For an explicit fresh-session preload, use the supported `-s` option, for example:
 
 ```bash
-hermes --profile datatradr-dashboard -s bwa-frontend-operations chat
-hermes --profile datatradr-newsletter-backend -s fastapi-backend-operations chat
+hermes --profile datatradr-bwa -s bwa-frontend-operations chat
+hermes --profile datatradr-bwa -s fastapi-backend-operations chat
 ```
 
-An operator can separately configure persistent preload with [`skills.auto_load`](https://hermes-agent.nousresearch.com/docs/user-guide/configuration/#auto-loading-skills-every-session). This is a profile-scoped list of existing skill names, not an installer. A minimal Dashboard example is:
+An operator can separately configure persistent preload with [`skills.auto_load`](https://hermes-agent.nousresearch.com/docs/user-guide/configuration/#auto-loading-skills-every-session). This is a profile-scoped list of existing skill names, not an installer. The following example loads guidance for both applications.
 
 ```yaml
 skills:
   auto_load:
     - bwa-frontend-operations
+    - fastapi-backend-operations
 ```
 
-For Backend, use `fastapi-backend-operations` as the operations entry point. Load the remaining mapped skills when their operation applies; merge any approved configuration change without replacing unrelated settings or existing preload entries.
+Load the remaining mapped skills when their operation applies; merge any approved configuration change without replacing unrelated settings or existing preload entries.
 
 Auto-load resolves once per session; edits require a fresh session. Missing or disabled skills warn and are skipped, and `--ignore-rules` suppresses auto-load. Delegated children may skip automatic context loading: pass required names explicitly. Inspect actual loaded/missing startup evidence or `skill_view` calls before broad discovery; a successful startup or an `OK` response is not loading or behavioral proof. See the [Hermes skills documentation](https://hermes-agent.nousresearch.com/docs/user-guide/features/skills/) for discovery and precedence.
 
@@ -246,8 +271,8 @@ Do not run the complete bootstrap to test skill loading: its other stages change
 ## Usage
 
 ```bash
-./bootstrap/bootstrap.sh            # defaults: ~/workspace/BWA_Team, ~/.hermes
-BWA_TEAM_DIR=/path/to/repo ./bootstrap/bootstrap.sh
+bash bootstrap/bootstrap.sh            # defaults: ~/workspace/BWA_Team, ~/.hermes
+BWA_TEAM_DIR=/path/to/repo bash bootstrap/bootstrap.sh
 ```
 
 The board snapshot mechanism documents the operator convention

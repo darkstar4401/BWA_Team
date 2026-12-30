@@ -55,9 +55,9 @@ SAFETY_INSTRUCTIONS = (
     "Read-only observation, not authorization. Verify current evidence and "
     "existing claims before any decision. Preserve single-writer ownership, "
     "dependencies, human/security holds and protected-operation consent. "
-    "Never retry or release work merely for age or rate limits. Default "
-    "coordinates; datatradr-dashboard and datatradr-newsletter-backend retain "
-    "their repository ownership. Do not revive archived work or expand scope. "
+    "Never retry or release work merely for age or rate limits. Return findings "
+    "to the current writer. Preserve existing assignments until authorized "
+    "transfer. Do not revive archived work or expand scope. "
     "Reply with verified findings, an authorized disposition or a concrete "
     "blocker; distinguish response, action and verified outcome."
 )
