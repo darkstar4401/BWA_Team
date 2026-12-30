@@ -3659,5 +3659,12 @@
   "author": "default",
   "created_at": 1798576486,
   "body": "Dashboard continuation local-675ad2db24f0ba8dbcbc349a14c646e0bad28001f7b4187af359eca788eaedfc stopped at consent refusal: script execution via -e/-c flagged dangerous in single-query mode. No retry/bypass. Worker reported HEAD622c55fbf5f41b0b3cfbd6f0f50fec1bc231b63e,16 staged files,index66b41f710f689c4900e773540fb517f2652522bd preserved. No edits/tests/review/publication; prior112 passes are historical, outstanding review NOT APPROVED. Clarification from parent launcher receipts: PID3561117 was this parent launched Backend continuation, PID3561311 this Dashboard continuation, not evidence of two Dashboard writers. Both have now returned stopped outputs; other interactive ownership still unverified. Preserve triage, PR92 overlap/publication hold. Next: inspect exact refused admission-check operation and seek scoped consent in an interactive session, not automatic rerun. PM coordination retained."
+ },
+ {
+  "id": 524,
+  "task_id": "t_4160a6aa",
+  "author": "default",
+  "created_at": 1798589480,
+  "body": "Scheduled read-only sync check 2026-12-29 18:10 CST: fetched refs/heads/main from verified BWA_Team origin; pinned FETCH_HEAD bc69221901f895d9e0e3cef90e1726b97ee04d43. New commits since 1a98de3 affect automation inventory and bootstrap/nightly-debt files only; README, shared/role definitions, hybrid workflow, delivery model and continuous policy are byte-identical between those revisions. Read governing files from existing clean detached 1a98de3 source after verifying equivalence; root AGENTS/memory-bank remain absent in current Git tree. Existing pinned installed e8d2cb9 source worktree remains clean; all four live SOUL/AGENTS SHA256 and regular-file mode0664 match installed-verification.json exactly, preserving prefixes and holds. Prior 12:12 protected rollback AGENTS refusal remains unresolved; no newer renewed approval on this card, no denied write retried, no new candidate/worktree or instruction writes. New-main installation and fresh-session verification NOT RUN. Historical done state retained; it does not mean current-main synchronization. No config, scheduler, skills, application or restart changes. Pending policy drift and authorization blocker are unchanged from prior output; source advance does not authorize bootstrap execution."
  }
 ]
