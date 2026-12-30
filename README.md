@@ -26,6 +26,10 @@ The [approved continuous MVP delivery, incident recovery and scope control instr
 
 Use the [automation inventory](AUTOMATION_INVENTORY.md) to discover existing verification and monitoring candidates, their safety boundaries and dated runtime evidence. Recheck the target revision and execution receipts; an inventory entry is not proof that a tool is installed, safe to run or successfully scheduled.
 
+## Resume continuous improvement
+
+Give the [reporting cycle assignment](bootstrap/continuous-improvement.md) to the existing owner. Use [the read-only check](bootstrap/README.md#existing-bwa-reporting-cycle) on the Default host. The first-run installer does not implement or verify this cycle.
+
 ## Using profile instructions
 
 [Bootstrap](bootstrap/README.md) provisions the project owner for new installations. Existing installations need a separately authorized transition. Check [activation and rollback](DELIVERY_MODEL.md#enable-or-revert) and [migration guidance](bootstrap/README.md#existing-installations-and-rollback) before changing live routes. Never dispatch a second writer for an existing assignment. A source merge alone does not install a profile, change access or reroute work.

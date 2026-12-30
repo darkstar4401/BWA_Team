@@ -11,6 +11,37 @@ read [migration guidance](#existing-installations-and-rollback) first.
 | 3 | Continuous monitoring: the standing `BWA standing board-health and continuous-delivery tracker` card (blocked, non-dispatching, [eight-field standard](../DELIVERY_MODEL.md#kanban-ticket-standard)) and the hourly `bwa-board-health` watcher cron on the default profile | routine metrics monitoring |
 | 4 | The 4-hourly Kanban board snapshot into this repo on `kanban/board-state` (worktree + system cron `26 */4 * * *`), commit-only-on-change, secret-scan-before-commit, never touching `main` or PR branches | shared-context tracking |
 
+## Existing BWA reporting cycle
+
+**Check the revision first.** Older copies of `bootstrap.sh` can ignore an unfamiliar flag and start provisioning. Use the direct helper below. Do not pass new flags to an older installer.
+
+Give the [agent prompt](continuous-improvement.md) to the current cycle owner in Hermes. It resumes the reporting correction on `bwa-rb01 / t_c48e5985`, checks the existing installation, follows the ordinary Default job through real delivery to BWA Team V3 and requires a measured decision and verified action. Use the same assignment after a wait. The agent owns follow-through.
+
+```bash
+# Print the assignment for the agent. This does not submit a job.
+cat bootstrap/continuous-improvement.md
+
+# Inspect local evidence on the authorized Default host.
+bash bootstrap/continuous-improvement.sh
+```
+
+In this revision, `bash bootstrap/bootstrap.sh --agent-prompt` and `bash bootstrap/bootstrap.sh --continuous-improvement` are the equivalent shortcuts. Both exit before provisioning, including the opt-in nightly installer. The separate [shell helper](continuous-improvement.sh) also runs directly with Bash and Python 3.9+ with Chicago timezone data. It reads the current Default Hermes home, reports selected presence flags and checks job identity, schedule, enabled state, equal delivery settings, stable preimage fields and the exact reviewed prompt pin. It looks for a receipt with `job_id` or `id` plus `prompt_sha256`. Reconcile other receipt formats privately. It never prints prompts, recipients, raw receipts or board contents. Ownership, actual skill loading, destination identity, review and receipt contents require the agent's independent readback. A legacy install can continue this cycle without a profile transfer.
+
+For a later ordinary report, use the prompt's optional `--observation RUN_ID SCHEDULED_AT REPORT` check. This bounds the report to the supplied Chicago schedule slot, rejects the baseline execution, duplicate baseline content and a bare `SILENT` marker, and hashes the private scorecard. It recognizes the recorded 32-hex execution format and `reports/bwa-routine/health/YYYYMMDDTHHMMSSZ/scorecard.md`. Other layouts require direct verification. The CLI cannot prove a supplied ID produced a file. Confirm that binding from the execution and delivery ledgers.
+
+- Exit 0 means the local checks matched. The helper never declares cycle completion.
+- Exit 2 means evidence needs reconciliation. A newer approved pin, missing Default access or a new layout calls for inspection, never an automatic reinstall.
+- Exit 64 means invalid arguments. Unknown flags cannot fall back to provisioning.
+
+The helper has no Hermes API client, scheduler, state store or delivery action. An ordinary quiet run may legitimately suppress a daily report. The owner follows later receipts through the existing notification path. Never fire a live job to test setup. Keep old evidence, access restrictions and protected holds intact.
+
+Run the two isolated suites from the Team root with Python and PyYAML.
+
+```bash
+python3 -B -m unittest discover -s bootstrap -p test_project_bootstrap.py
+python3 -B -m unittest discover -s bootstrap -p test_continuous_improvement.py
+```
+
 ## Existing installations and rollback
 
 Full bootstrap targets a blank Hermes client or a repeat of the project setup.
@@ -268,7 +299,7 @@ Auto-load resolves once per session; edits require a fresh session. Missing or d
 
 Do not run the complete bootstrap to test skill loading: its other stages change board, gateway and cron state. Verify later runtime application separately through an authorized fresh session with no live board or application action; source publication alone does not establish installation or compliance.
 
-## Usage
+## Fresh client usage
 
 ```bash
 bash bootstrap/bootstrap.sh            # defaults: ~/workspace/BWA_Team, ~/.hermes
