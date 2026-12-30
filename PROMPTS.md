@@ -6,6 +6,10 @@ Assign one [BWA Project Owner](roles/datatradr-bwa/AGENTS.md), `datatradr-bwa`, 
 
 For work in flight, keep the existing records, including any `User Journey #X - Dashboard` and `User Journey #X - Backend` epics. Do not create a parallel project epic. The current owners retain their claims until an explicit operator transfer is confirmed under [writer continuity](HYBRID_AGENT_KANBAN_WORKFLOW.md#writer-continuity). A prompt alone cannot change assignments or expand access.
 
+**For both start and resume**
+
+> Apply the [prerequisite check](HYBRID_AGENT_KANBAN_WORKFLOW.md#before-creating-dependent-work) before creating dependent work. Keep the outcome on the epic until each prerequisite is implemented and verified. Do not create a blocked placeholder. Inspect the actual outputs, link passing evidence and reassess what remains. Continue on the original card unless all separate correction conditions hold.
+
 **Start**
 
 > Own and implement `User Journey #X - BWA` from `<approved pinned scope or link>` through verified staging. Reconcile `<board/task ID if known>` through authorized Kanban lookups. Trace the actual user action across the affected applications. Check the source, infrastructure, data ownership and contracts at the relevant revisions. Record existing behavior, remaining discovery and **Ready when** on the canonical card. Implement and test the necessary changes in either or both repositories. Continue the next eligible activity without routine approval. `<Limits or exceptions, if any.>`
