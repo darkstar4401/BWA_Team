@@ -354,10 +354,13 @@ Action:
 
 - Block only the affected operation.
 - Continue all independent authorized work.
-- Present one concise decision with a recommendation,
-  consequence and exact release condition.
-- Do not repeatedly request the same decision.
-- Resume eligible work when the decision is recorded and verified.
+- Apply the [routine decision rule](HYBRID_AGENT_KANBAN_WORKFLOW.md#routine-decisions).
+  For an execution-only block, record the owner, observed effects,
+  missing capability and next check. Do not seek scope reapproval.
+- Only if a human choice remains, present it once with a
+  recommendation, consequence and exact release condition.
+- Resume eligible work once the owner records and verifies that
+  the release condition is met.
 
 ## 7. Minimize human intervention
 
