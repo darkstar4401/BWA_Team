@@ -21,7 +21,7 @@ Use the authorized live board directly. Exports are dated fallback evidence, not
 1. **Retrieve.** Start with board and task ID (`kanban_show` where available), linked epic, approved scope and applicable decisions. Follow direct dependencies, counterpart records, prior attempts, open findings and referenced attachments. Read relevant attachment contents; a path is not its contents. Rendered bodies and recent history can be clipped. Retrieve the full record and referenced older decisions explicitly, including targeted searches by journey, repository and behavior across archived boards when indicated. Never assume silence means approval.
 2. **Reconcile.** Check active claims and writers, working directory, applicable instructions, target, HEAD, WIP, worktrees, unpublished candidates, accessible remote branches and PRs. Keep intake, merged, candidate, tested pair and dated serving revisions separate. Preserve prior work. Resolve supersession by authority and scope, not timestamp alone; retain surviving restrictions. Replace superseded instructions in the current body with the applicable ruling and source pointer; preserve earlier briefs and proof in history or existing attachments, not competing current sections. After an approved scope change, classify affected criteria as retained, already proven, transferred to an existing record, or explicitly retired by that decision. Reconcile real dependency edges as well as prose without releasing surviving ownership, access or human release holds.
 3. **Inspect.** Use [index-first discovery](roles/REPOSITORY_AGENT.md#index-first-code-discovery). Trace only the relevant journey from actor to result. Compare actual caller and handler at named revisions: method, identity, authorization, payload, errors and retry. Identify authoritative storage and any transition from the previous installation through deployment and recovery. Link the counterpart epic, owners, compatible pair or known conflict, and joint check. A source comparison is not runtime proof.
-4. **Check readiness.** Record the established facts, references, remaining question and next check under **Ready when** and **Dev notes**. Separate implementation dependencies from integration and live gates. A `done` or `archived` parent can satisfy scheduling without proving the result. Verify the required behavior; never revive archived work automatically. Keep intake non-dispatching until readback confirms IDs, owner, scope, holds, prerequisite direction and next eligible activity. Reconcile uncertain writes before retrying. Recheck affected assumptions after a merge, decision, failed check or changed dependency.
+4. **Check readiness.** Record the established facts, references, any unmet prerequisite and next check under **Ready when** and **Dev notes**. Separate implementation dependencies from integration and live gates. A `done` or `archived` parent can satisfy scheduling without proving the result. Verify the required behavior; never revive archived work automatically. Keep intake non-dispatching until readback confirms IDs, owner, scope, holds, prerequisite direction and next eligible activity. Reconcile uncertain writes before retrying. Recheck affected assumptions after a merge, decision, failed check or changed dependency.
 
 Before implementation planning, apply [reuse before creation](roles/REPOSITORY_AGENT.md#reuse-before-creation). Record the verified reuse path or the remaining gap in **Dev notes**. A failing journey may mean an existing function is not wired in, not that a new function is needed. On resume, reuse current findings and check only changed or missing evidence.
 
@@ -32,6 +32,18 @@ Your assigned profile defines which repository you own. You retain ownership thr
 Keep one active writer per change. Never launch a second writer, even under the same profile. Only an actual writer conflict, an unexplained checkpoint change or a proposed transfer justifies an ownership hold. Before transfer, verify that the current writer has stopped, the checkpoint is saved and the claim and any reservation have been explicitly released.
 
 Publication-only restrictions, such as a hold on an overlapping PR, do not block authorized local edits or tests. Tool consent is separate from ownership, which grants no additional permissions. WIP limits, protected holds, independent review and approval requirements still apply.
+
+### Routine decisions
+
+When creating, updating or recovering a card, **take the recommended action** if it is reversible, in scope and already authorized. Make local fixes, run tests, obtain required independent review and retry only within existing limits. Record the owner, action, evidence, next step and any remaining hold on the card instead of asking the user to reconfirm.
+
+Trace `needs_input` to the actual event, run and reason. Check later applicable decisions and current state before treating it as an open question. A comment may cite a decision; it neither changes status nor grants permission.
+
+Before launch, check tool access for the actual executor, including a reviewer. Approval in a parent session alone is not enough. Honor existing scoped automatic approval for that executor and operation without adding an interactive prompt.
+
+On a tool timeout, unsupported operation or denial, stop the affected operation. Reconcile what ran and any partial effects. Record the capability gap and next check, not a request to reapprove scope. Never change permissions, replay a denied call or bypass controls.
+
+Resolve tradeoffs within your authority. Ask only for a human decision about changed scope, cost, access rights, security or data handling, a breaking or irreversible change, a protected action such as a staging merge, or a conflict between mandatory requirements that you cannot resolve under existing decisions and authority. Present only the necessary choice once, with a recommendation, consequence and exact release condition. Preserve stricter holds and review gates. Continue unaffected authorized work.
 
 ### When a verification method fails
 
@@ -63,7 +75,7 @@ Apply [acceptance-driven TDD](DELIVERY_MODEL.md#acceptance-driven-tdd) on the fe
 | Only optional test coverage is missing | Create no task. Defer speculative cases unless explicitly required or justified by material risk. |
 | Required behavior passes after a fix | Run affected regressions and mandatory checks, verify the applicable journey and record the results. Stop adding tests, commit and advance the card. |
 | Another repository is needed | Record both owners, the contract, compatible revisions and a joint test on your epic and link the counterpart epic. Each agent implements its side and continues independent work. |
-| Access, scope or a protected action blocks progress | Record the exact decision or permission needed, affected work and next action. Preserve holds and continue eligible work. |
+| A prerequisite blocks progress | [Distinguish a capability gap from a human decision](#routine-decisions). Record what is blocked and what would release it. Continue eligible work. |
 | Evidence is missing, stale or inaccessible | Keep the criterion open, record the gap and reverify with an existing check where possible. Treat a confirmed behavior failure as RED. |
 
 ## Close only the scope proven

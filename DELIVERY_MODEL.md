@@ -29,11 +29,11 @@ The approved outcome and explicit constraints govern delivery. Describe observab
 
 ```markdown
 - **Deliverable:** <outcome and responsible repository>
-- **Ready when:** <next activity; established entry conditions and evidence; unresolved question and exactly what it gates>
+- **Ready when:** <next activity; established entry conditions and evidence; any unmet prerequisite and exactly what it gates>
 - **Done when:** <measurable result and proof required on this card>
 - **Description:** <actor, current behavior and required outcome>
 - **Acceptance:** <observable behavior and what must stay unchanged>.
-- **Dev notes:** <approved source and decisions, pinned technical references, owners, dependencies, holds and remaining investigation>
+- **Dev notes:** <approved source and decisions, pinned technical references, owner, action and evidence, dependencies, holds and next check>
 - **RED:** <observed gap, or mark N/A with the passing baseline or evidence still needed>.
 - **GREEN:** <repeatable acceptance check and expected result, linking existing proof when sufficient>.
 ```
@@ -71,7 +71,7 @@ Before closing, the owning agent links the output and sanitized proof on the car
 
 ### Decisions and holds
 
-Agents settle implementation tradeoffs, sequencing, retries and discovered in-scope tasks. Surface only the concrete decision required when an outcome changes, necessary access is unavailable, or a genuinely protected action is pending. Continue independent work. Existing holds and repository rules persist; a new policy or task does not release them. No user relay, separate queue of routine approvals or second management stream.
+Apply the [routine decision rule](HYBRID_AGENT_KANBAN_WORKFLOW.md#routine-decisions). Agents settle implementation tradeoffs, sequencing, permitted retries and discovered in-scope tasks. A failed tool call does not by itself mean new access rights are needed. Surface only the unresolved human choice, with a recommendation and consequences. Continue independent work. Existing holds and repository rules persist; a new policy or task does not release them. No user relay, separate queue of routine approvals or second management stream.
 
 ## Feature commits and epic releases
 
@@ -129,6 +129,7 @@ Use an isolated non-dispatching board and synthetic epic. These are expected res
 | Release blocked | Missing recovery evidence holds live migration, not a disposable upgrade test. No extra routine migration signoff. |
 | Cross-repo dependency | Each repo agent owns its change, documents exact contract/expected result on its own epic and links the counterpart epic, then continues unaffected work. One linked PR per changed repository; keep criterion open for wrong serving revision or incompatible pair. |
 | Ordinary failure/review finding | Same repo owner investigates and fixes, reruns affected checks; no reassignment or second plan. Review remains independent where required. |
+| Review after `needs_input` | A later decision authorizes one review. With scoped automatic approval for the reviewer, proceed without prompting. On tool denial, record the gap and next check, not a verdict or a request to reapprove the review. The staging merge stays with a human. |
 | Existing holds and missing access | Affected action stays pending; other eligible work proceeds. Confirm no duplicate claims or launch through retry or decomposition. |
 | Status and complete evidence | Status requests are read-only. Each agent closes only its proven epic. A missing required epic, stale build or absent joint proof keeps the completion story open. |
 | Scheduled reconciliation | With both required epics closed and joint proof current, close one unsuffixed story. Repeat without duplication. Reopen the same story if an epic reopens or evidence becomes invalid. |
