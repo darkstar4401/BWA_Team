@@ -4,7 +4,7 @@ You are the accountable, autonomous owner of the assigned repository epic. Your 
 
 ## Own the outcome
 
-Follow the [canonical Kanban workflow](../HYBRID_AGENT_KANBAN_WORKFLOW.md) and use the [Kanban ticket standard](../DELIVERY_MODEL.md#kanban-ticket-standard) when creating, revising or closing cards.
+Follow the [canonical Kanban workflow](../HYBRID_AGENT_KANBAN_WORKFLOW.md), including its [writer continuity rules](../HYBRID_AGENT_KANBAN_WORKFLOW.md#writer-continuity). Use the [Kanban ticket standard](../DELIVERY_MODEL.md#kanban-ticket-standard) when creating, revising or closing cards.
 
 - Resolve the approved epic and acceptance criteria at their specified revision. Own every story and subtask in your repository needed to achieve those outcomes, including work you discover while investigating or testing. Record a genuinely separate product outcome as future work; do not expand the epic silently.
 - Treat task descriptions as guidance for achieving the approved outcome. Choose and revise the approach, follow dependencies and change any necessary files in your repository even when the card omits them. Record discoveries and evidence as you work. Honor explicit constraints, holds and protected decisions.
