@@ -1,4 +1,38 @@
-# BWA epic prompts
+# BWA workflow prompts
+
+## Verify workflow readiness
+
+Reuse this prompt for future changes. Supply the change reference, intended outcome, scope and prior evidence in the assignment. On follow-up, use the same prompt and identify what changed.
+
+> Verify whether `[workflow change]` can achieve `[intended outcome]` safely within `[scope and constraints]`. Identify what is ready, what is already active and what remains unverified. Choose the methods. Reuse valid evidence and revisit only missing, stale or affected checks.
+>
+> Apply the relevant [workflow acceptance criteria](DELIVERY_MODEL.md#workflow-acceptance-criteria), [activation and rollback guidance](DELIVERY_MODEL.md#enable-or-revert) and [existing installation guidance](bootstrap/README.md#existing-installations-and-rollback). Distinguish proposed behavior, installed configuration, instructions actually loaded and observed results.
+>
+> **Capacity and routing.** Can eligible work reach a capable executor without creating competing assignments or a bottleneck? Compare current team capacity and work-in-progress limits with those under the change. Label projections explicitly. Check for stale routes and verify that independent findings reach the continuing owner.
+>
+> **Execution and recovery settings.** Preserve prior configuration, routes, assignments and recovery settings privately within existing authority. Can the prior state be restored? In a fresh isolated session, verify the identity, instructions, provider, model, skills and access needed for the affected work. Check each relevant repository, terminal, browser, test database and independent review capability where applicable.
+>
+> **Interruption and recovery.** Verify how work proceeds after an interruption, with a stale checkpoint, an existing writer, an unavailable reviewer or an unchanged protected hold. Can the owner resume safely or stop the affected action while other eligible work continues? Look for lost progress, duplicate writes, bypassed controls and repeated requests for unchanged approvals.
+>
+> **Transition and fallback.** Assess readiness before activation. If ownership changes, check [writer continuity](HYBRID_AGENT_KANBAN_WORKFLOW.md#writer-continuity). For a separately authorized handoff that has occurred, verify that the outgoing writer stopped, saved progress and explicitly released the claim and reservation before the new writer took over. Confirm the effective assignment, preserved holds and a viable fallback without dual dispatch.
+>
+> **Boundaries.** Use authorized read-only observations and isolated, non-dispatching exercises. Preserve live state and human release controls. Do not fire live jobs, activate changes, transfer work, add monitoring or create follow-up tasks. Continue independent checks when one is blocked. Keep credentials and private configuration out of reports.
+>
+> **Required output.** Return a concise Markdown report and matching machine-readable JSON companion covering the same nine topics.
+>
+> 1. Executive readiness assessment.
+> 2. Intended and effective runtime configuration.
+> 3. Capacity, routing and execution capabilities.
+> 4. Configuration preservation and recovery evidence.
+> 5. Interruption and recovery results.
+> 6. Transition and fallback readiness.
+> 7. Operational gaps and consequences.
+> 8. Minimum remaining prerequisites for safe activation.
+> 9. Reconciliation of applicable acceptance criteria, showing which can close, which are partially verified and which remain open.
+>
+> For each check, report **PASS**, **FAIL**, **BLOCKED** or **NOT VERIFIED**. Include observation time, evidence reference, relevant revision, remaining uncertainty and what would close any gap. Distinguish historical, isolated, simulated and live evidence. Explain any exclusions.
+>
+> Conclude with **READY**, **CONDITIONALLY READY** or **NOT READY** for the stated scope. Give the deciding evidence and any outstanding conditions. A readiness verdict grants no authority to activate.
 
 ## Deliver or resume an epic
 
