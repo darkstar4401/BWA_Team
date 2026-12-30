@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# BWA Team agent-runtime bootstrap — idempotent, safe to re-run.
+# BWA Team first-run initializer and scoped operator entry points.
 #
 # Provisions, on a blank client with Hermes installed:
 #   1. one BWA project owner for Dashboard and Backend, with shared and project guidance in SOUL.md
@@ -11,6 +11,27 @@
 # delivering an epic via PROMPTS.md. See bootstrap/README.md.
 
 set -euo pipefail
+
+# Existing installs must never fall through to the modifying first-run path.
+case "${1-}" in
+  --continuous-improvement)
+    shift
+    exec bash "$(dirname "${BASH_SOURCE[0]}")/continuous-improvement.sh" "$@"
+    ;;
+  --agent-prompt)
+    [[ $# == 1 ]] || exit 64
+    exec cat "$(dirname "${BASH_SOURCE[0]}")/continuous-improvement.md"
+    ;;
+  --nightly-debt-only) ;; # existing, separate opt-in below
+  *)
+    if [[ $# != 0 ]]; then
+      echo 'Usage: bash bootstrap/bootstrap.sh [--agent-prompt | --continuous-improvement [--observation RUN_ID SCHEDULED_AT REPORT] | --nightly-debt-only ...]' >&2
+      echo 'No arguments provisions a fresh client and changes settings and schedules.' >&2
+      [[ $# == 1 && ( $1 == --help || $1 == -h ) ]] && exit 0
+      exit 64
+    fi
+    ;;
+esac
 
 HERMES_HOME="${HERMES_HOME:-$HOME/.hermes}"
 BWA_TEAM_DIR="${BWA_TEAM_DIR:-$HOME/workspace/BWA_Team}"
