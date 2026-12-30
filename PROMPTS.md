@@ -1,5 +1,7 @@
 # BWA epic prompts
 
+[Continuous-improvement cycle](prompts/continuous-improvement-cycle.md) — resume a measured correction and verify whether to retain, refine or revert it.
+
 ## Deliver or resume an epic
 
 Use the applicable [repository agent](README.md#roster). A single approved delivery instruction per participating repository covers the ordinary work needed to deliver that repository's portion, including newly discovered stories. Use the same journey ID with separate epic titles `User Journey #X - Dashboard` and `User Journey #X - Backend`. Reserve `User Journey #X` for the [scheduled completion story](HYBRID_AGENT_KANBAN_WORKFLOW.md#scheduled-completion-story).
