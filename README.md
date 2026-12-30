@@ -12,6 +12,8 @@ The [shared operating instructions](roles/REPOSITORY_AGENT.md) and project profi
 
 ## Delivery
 
+Before drafting a prompt, check the [existing prompts](PROMPTS.md) for the same purpose. For workflow changes, reuse [Verify workflow readiness](PROMPTS.md#verify-workflow-readiness) and supply the change, intended outcome and evidence in the assignment. Extend the shared prompt if a recurring need is missing.
+
 Use [BOOT.md](BOOT.md) to locate the product intent. Only approved scope and decisions govern work. The owner [reconciles context](HYBRID_AGENT_KANBAN_WORKFLOW.md#start-or-resume), checks [Ready when](DELIVERY_MODEL.md#kanban-ticket-standard) and [executes autonomously](HYBRID_AGENT_KANBAN_WORKFLOW.md#autonomous-execution). Continue from the current evidence on one card. Keep discovery, fixes, verification and review corrections together without routine reapproval.
 
 Use one `User Journey #X - BWA` epic for a new journey. Retain existing repository epics, assignments and holds until completion or authorized transfer. Reserve `User Journey #X` for the [scheduled completion story](HYBRID_AGENT_KANBAN_WORKFLOW.md#scheduled-completion-story). Keep one writer per change, [one integrated staging PR per changed application](DELIVERY_MODEL.md#feature-commits-and-epic-releases), independent review of affected revisions and protected human release decisions. Measure [verified outcomes and delays](DELIVERY_MODEL.md#measure-the-pilot) using existing records.
