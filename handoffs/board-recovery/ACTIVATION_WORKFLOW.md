@@ -15,8 +15,10 @@ revive archived trackers, PM ownership, pilots or temporary test jobs.
 - Install the reviewed `board_recovery_check.py` beside unchanged `board_monitor.py`
   in the existing BA script directory; the now-versioned `board_reporter_liveness.py`
   replaces the existing PM script. Parent updates both existing jobs' delivery to
-  `room:conduit-9cd1e70e-fc07-4562-9723-67756b98fec5@default` (**BWA TEAM v2**).
-  Only the literal `@hermes` summons a member. No room routing changes needed.
+  `room:conduit-1cd94afa-0b1f-4196-8e30-209f1a20fe52@default` (**BWA Team V3**,
+  repointed 2026-12-30 from the retired BWA TEAM v2 room
+  `room:conduit-9cd1e70e-fc07-4562-9723-67756b98fec5@default`).
+  Only the literal `@datatradr-pm` summons a member. No room routing changes needed.
 - Reporter explicitly reads `/home/bwa/.hermes/kanban/boards/bwa-rb01/kanban.db`,
   never the ambient/default board. Defaults put receipts and checkpoint under
   `/home/bwa/workspace/BWA_Team/handoffs/board-recovery/bwa-rb01/`.

@@ -351,7 +351,7 @@ class ReceiptTests(FixtureBase):
         first = self.receipts()
         self.assertEqual(len(first), 1)
         content = first[0].read_text()
-        self.assertIn("@hermes", content)
+        self.assertIn("@datatradr-pm", content)
         self.assertIn("Event watermark: 12", content)
         self.add_events([event(20, "t_b", "status", {"status": "todo"},
                                created_at=NOW - 3600)],
@@ -412,7 +412,7 @@ class PreservedShapeTests(FixtureBase):
         code, out = invoke(self.db, self.receipt_dir)
         self.assertEqual(code, 0)
         self.assertTrue(out.startswith(
-            "@hermes — Four-hour board recovery check (bwa-rb01). "))
+            "@datatradr-pm — Four-hour board recovery check (bwa-rb01). "))
         self.assertIn("running: 0 (none)", out)
         self.assertIn("ready: 1 (t_b)", out)
         self.assertIn("blocked: 0 (none)", out)
@@ -595,9 +595,9 @@ class DynamicMentionRoutingTests(FixtureBase):
         con.close()
         code, out = invoke(self.db, self.receipt_dir)
         self.assertEqual(code, 0)
-        # The only mention token left is the literal Hermes prefix.
+        # The only mention token left is the literal PM prefix.
         self.assertEqual(out.count("@"), 1)
-        self.assertIn("@hermes", out)
+        self.assertIn("@datatradr-pm", out)
         # Creator handle, hold handle and newline group handle are de-fanged.
         self.assertIn("(at)datatradr-appdev", out)
         self.assertIn("waiting for (at)datatradr-ba", out)
