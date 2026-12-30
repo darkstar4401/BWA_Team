@@ -105,6 +105,9 @@ Prefer correcting the existing task over creating a new task.
 A new corrective task is permitted only when ALL of the following
 are true:
 
+- Every prerequisite the proposed correction consumes has been implemented
+  and verified under the [prerequisite check](HYBRID_AGENT_KANBAN_WORKFLOW.md#before-creating-dependent-work).
+  Until then, keep the outcome on the epic, even if a blocked task could be created.
 - A previous run produced a specific, documented failure.
 - The failure prevents an approved MVP acceptance criterion.
 - The failure has not already been resolved.

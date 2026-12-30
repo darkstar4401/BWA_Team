@@ -14,9 +14,21 @@ Follow the [shared instructions](roles/REPOSITORY_AGENT.md), the applicable inst
 | Existing repository epics | `User Journey #X - Dashboard`, `User Journey #X - Backend` | Preserve existing records, claims and evidence. Do not create these for new journeys. |
 | Completion story | `User Journey #X` | Reserved for the scheduled task to reconcile verified delivery. |
 
-For a new journey, use one project epic even if only one repository needs changes. Derive required behavior, repositories and proof from approved scope. Link actual prerequisites to dependent work. Implementation never waits for the completion story.
+For a new journey, use one project epic even if only one repository needs changes. Derive required behavior, repositories and proof from approved scope. Apply the [prerequisite check](#before-creating-dependent-work) before writing any dependent card. Implementation never waits for the completion story.
 
 For existing work, search every state by journey ID and behavior. Continue on the original records. Preserve assignments, IDs, links, valid proof, holds and checkpoints. An active repository assignment stays with its writer until completion or [authorized transfer](#writer-continuity). Never dispatch the same work to a repository profile and the project owner. After transfer, the project owner resumes on the retained records and links joint proof across them. Do not create a replacement epic to migrate a journey.
+
+## Before creating dependent work
+
+**Keep dependent work on the epic until every prerequisite it relies on is implemented and verified.** Check before creating a dependent task manually or through automation, including on retries and recovery. A draft, backlog entry, blocked placeholder or dependency link still creates a task. Readiness for dispatch is a later check.
+
+1. **Identify the dependency.** Could the actual result change whether the work is needed, its scope, implementation or acceptance criteria? Does the work require that result to proceed? If either answer is yes or uncertain, keep the intended outcome, prerequisite, required proof and next check in the epic’s **Ready when** and **Dev notes**. Work on the prerequisite and continue independent work within existing limits.
+2. **Verify the result.** At each prerequisite checkpoint, inspect the delivered behavior or contract. Record the implementation revision or artifact, the check run, its observed result and a link to the evidence on the epic. Require current passing proof for each required output at the boundary the dependent work uses. A plan, mock of the missing output, merge, status change or elapsed time alone cannot satisfy this check. Missing, failed, stale or inaccessible proof keeps the work on the epic.
+3. **Reassess before writing.** Compare the actual result with the approved outcome. Drop obsolete work, revise changed assumptions and continue any in-scope gap on the original card by default. Verification never automatically creates a child. Only if a separate correction still meets [every corrective-task condition](CONTINUOUS_MVP_DELIVERY.md#3-absolutely-no-automatic-decomposition), search all states and reconcile uncertain writes, then create only that correction using the [eight fields](DELIVERY_MODEL.md#kanban-ticket-standard). Link the epic and verified prerequisite evidence, record why separate work remains necessary and read back the saved record.
+
+If a dependent card already exists, preserve its ID, evidence, claims and holds. Record the unresolved dependency on the epic and pause the affected work. Revalidate before dispatch or resumption, including when a prerequisite changes or reopens. Reuse the existing record if still needed. Do not duplicate, delete or automatically revive it.
+
+**Example.** The epic calls for recovery after a lost portfolio creation response. Until the handler’s retry behavior is implemented and tested, keep the recovery outcome on the epic. If replay returns the original portfolio, test the caller against that behavior. If recovery already works, record the proof and create nothing.
 
 ## Start or resume
 
@@ -98,12 +110,12 @@ Staging merges require a human decision. Record authorized merge and rollout sep
 
 ## Scheduled completion story
 
-The future scheduled task is the sole writer of the unsuffixed story. Reuse one story per journey ID across all states and retries. Reconcile uncertain writes before retrying. This task combines evidence only. It cannot merge code, deploy, approve work or close implementation epics.
+The future scheduled task is the sole writer of the unsuffixed story. Reuse one story per journey ID across all states and retries. Before first creation, apply the [prerequisite check](#before-creating-dependent-work) to the required implementation outputs. While proof is incomplete, record gaps on the applicable epics. Reconcile uncertain writes before retrying. This task combines evidence only. It cannot merge code, deploy, approve work or close implementation epics.
 
 Use the eight fields. Under **Ready when**, identify the project epic or required retained epics and the joint proof needed for reconciliation. Under **Description**, link each applicable epic, merged PR and revision and describe the combined user-visible result. Include dated journey tests, serving revisions and sanitized evidence. Record missing proof or unresolved dependencies.
 
 Before closure, confirm that every required implementation record for the journey is closed, whether one project epic or the retained repository epics. Close the story only when all required reviews and checks are current, the full journey passes on the intended serving revisions and no applicable hold remains. Read back the saved status. If a required epic reopens or proof becomes invalid, reopen the same story and record the gap. A repeat run with unchanged evidence makes no duplicate or status change.
 
-**Example.** Dashboard and Backend pass a joint local test. Staging still serves an older Backend build. Retain the local result and leave the journey open until the reviewed pair passes on staging and the required epic records close.
+**Example.** Dashboard and Backend pass a joint local test. Staging still serves an older Backend build. Retain the local result on the epic. Defer story creation or keep an existing story open until the reviewed pair passes on staging and the required epic records close.
 
 This policy defines the future task. Scheduling and activation remain separate operator work.
