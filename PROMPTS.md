@@ -33,3 +33,9 @@ Follow [start or resume](HYBRID_AGENT_KANBAN_WORKFLOW.md#start-or-resume), [reus
 For start and resume requests, describe the outcome, observable acceptance criteria and explicit constraints. Let the agent choose and adapt the implementation, including necessary work omitted from existing task descriptions. Keep product details in the linked scope.
 
 The same owner diagnoses, implements, tests and fixes independent findings. Keep a single active writer for the change and use the existing records and brief. Preserve required independent review of the affected revision pair, one linked staging PR per changed application repository and human release decisions. Follow the [delivery rules](DELIVERY_MODEL.md#feature-commits-and-epic-releases). A routine continuation needs no repeat approval.
+
+## Measure a continuous improvement cycle
+
+Use the [measurement prompt](prompts/continuous-improvement-measurement.md) to establish a baseline, assess a proposed change or evaluate an observed result. Apply the [existing measurement rules](DELIVERY_MODEL.md#measure-the-pilot) where relevant.
+
+> Measure how `[problem or change]` affects `[intended outcome]`. Start from `[cycle or evidence reference]` and use any agreed scope or time window. Return the Markdown report and JSON companion.
