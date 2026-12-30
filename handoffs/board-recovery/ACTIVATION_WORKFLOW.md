@@ -3,8 +3,9 @@
 ## Current candidate: bwa-rb01 exception handovers
 
 **t_2c3215d0 — Adjust existing BWA reporter to bwa-rb01 exception handovers in
-BWA TEAM v2.** Description: reuse the existing reporter/watcher, emit material
-board changes to Hermes, and verify observation, delivery and response separately.
+BWA Team V3.** Description: reuse the existing reporter/watcher, emit material
+board changes to @datatradr-pm in the V3 room, and verify observation, delivery
+and response separately.
 Default owns board mutations and installation; source changes alone are not activation.
 The historical procedure below is retained as evidence, not instructions to
 revive archived trackers, PM ownership, pilots or temporary test jobs.
@@ -57,8 +58,8 @@ restore the captured scripts/job definitions together if rollback is authorized.
 Do not blindly resume the retired destination as part of rollback.
 
 Trigger the **existing** reporter, keeping its normal configuration. Match its
-execution ID and receipt to the actual v2 room event/thread and the associated
-Hermes reply. Require a disposition or concrete blocker, not merely a posted
+execution ID and receipt to the actual BWA Team V3 room event/thread and the
+associated datatradr-pm reply. Require a disposition or concrete blocker, not merely a posted
 message. Read back any claimed action and its source outcome independently;
 for a baseline smoke, no operational action is requested. Repeat unchanged:
 another local receipt, no addressed discussion. Observe an unattended firing
