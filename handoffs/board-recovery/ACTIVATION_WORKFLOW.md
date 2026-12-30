@@ -3,8 +3,9 @@
 ## Current candidate: bwa-rb01 exception handovers
 
 **t_2c3215d0 — Adjust existing BWA reporter to bwa-rb01 exception handovers in
-BWA TEAM v2.** Description: reuse the existing reporter/watcher, emit material
-board changes to Hermes, and verify observation, delivery and response separately.
+BWA Team V3.** Description: reuse the existing reporter/watcher, emit material
+board changes to @datatradr-pm in the V3 room, and verify observation, delivery
+and response separately.
 Default owns board mutations and installation; source changes alone are not activation.
 The historical procedure below is retained as evidence, not instructions to
 revive archived trackers, PM ownership, pilots or temporary test jobs.
@@ -15,8 +16,10 @@ revive archived trackers, PM ownership, pilots or temporary test jobs.
 - Install the reviewed `board_recovery_check.py` beside unchanged `board_monitor.py`
   in the existing BA script directory; the now-versioned `board_reporter_liveness.py`
   replaces the existing PM script. Parent updates both existing jobs' delivery to
-  `room:conduit-9cd1e70e-fc07-4562-9723-67756b98fec5@default` (**BWA TEAM v2**).
-  Only the literal `@hermes` summons a member. No room routing changes needed.
+  `room:conduit-1cd94afa-0b1f-4196-8e30-209f1a20fe52@default` (**BWA Team V3**,
+  repointed 2026-12-30 from the retired BWA TEAM v2 room
+  `room:conduit-9cd1e70e-fc07-4562-9723-67756b98fec5@default`).
+  Only the literal `@datatradr-pm` summons a member. No room routing changes needed.
 - Reporter explicitly reads `/home/bwa/.hermes/kanban/boards/bwa-rb01/kanban.db`,
   never the ambient/default board. Defaults put receipts and checkpoint under
   `/home/bwa/workspace/BWA_Team/handoffs/board-recovery/bwa-rb01/`.
@@ -55,8 +58,8 @@ restore the captured scripts/job definitions together if rollback is authorized.
 Do not blindly resume the retired destination as part of rollback.
 
 Trigger the **existing** reporter, keeping its normal configuration. Match its
-execution ID and receipt to the actual v2 room event/thread and the associated
-Hermes reply. Require a disposition or concrete blocker, not merely a posted
+execution ID and receipt to the actual BWA Team V3 room event/thread and the
+associated datatradr-pm reply. Require a disposition or concrete blocker, not merely a posted
 message. Read back any claimed action and its source outcome independently;
 for a baseline smoke, no operational action is requested. Repeat unchanged:
 another local receipt, no addressed discussion. Observe an unattended firing

@@ -31,7 +31,7 @@ class ExceptionHandoverTests(FixtureBase):
     def test_baseline_is_honest_single_recipient_handover(self):
         code, out = invoke(self.db, self.receipt_dir)
         self.assertEqual(code, 0)
-        self.assertTrue(out.startswith('@hermes —'))
+        self.assertTrue(out.startswith('@datatradr-pm —'))
         self.assertIn('bwa-rb01', out)
         self.assertIn('Initial baseline', out)
         self.assertIn('delivery, response, action and outcome: unverified', out)
@@ -79,7 +79,7 @@ class ExceptionHandoverTests(FixtureBase):
     def test_hold_and_owner_change_are_material(self):
         invoke(self.db, self.receipt_dir)
         self.add_events([event(20, 't_a', 'dependency_wait', {'reason': 'human gate'})])
-        self.assertTrue(invoke(self.db, self.receipt_dir)[1].startswith('@hermes'))
+        self.assertTrue(invoke(self.db, self.receipt_dir)[1].startswith('@datatradr-pm'))
         self.assertEqual(invoke(self.db, self.receipt_dir)[1], '')
         with closing(sqlite3.connect(self.db)) as con, con:
             con.execute("UPDATE tasks SET assignee='new-owner' WHERE id='t_a'")
@@ -189,7 +189,7 @@ class ExceptionHandoverTests(FixtureBase):
             con.execute('UPDATE task_events SET created_at=?', (NOW,))
         invoke(self.db, self.receipt_dir, NOW)
         self.assertEqual(invoke(self.db, self.receipt_dir, NOW+60)[1], '')
-        self.assertTrue(invoke(self.db, self.receipt_dir, NOW+86400)[1].startswith('@hermes'))
+        self.assertTrue(invoke(self.db, self.receipt_dir, NOW+86400)[1].startswith('@datatradr-pm'))
         self.assertEqual(invoke(self.db, self.receipt_dir, NOW+86460)[1], '')
 
 
@@ -226,7 +226,7 @@ class WatcherTests(unittest.TestCase):
         path = self.receipt(age=7*3600)
         code, text = self.call()
         self.assertEqual(code, 0)
-        self.assertTrue(text.startswith('@hermes'))
+        self.assertTrue(text.startswith('@datatradr-pm'))
         self.assertIn('STALE', text)
         self.assertEqual(self.call(), (0, ''))
         os.utime(path, None)
@@ -238,7 +238,7 @@ class WatcherTests(unittest.TestCase):
         self.directory.rmdir()
         code, out = self.call()
         self.assertEqual(code, 0)
-        self.assertIn('@hermes', out)
+        self.assertIn('@datatradr-pm', out)
         self.assertIn('MISSING', out)
         self.assertEqual(self.call(), (0, ''))
 

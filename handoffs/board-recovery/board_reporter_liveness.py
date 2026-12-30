@@ -15,7 +15,7 @@ import time
 from pathlib import Path
 
 DEFAULT_DIR = "/home/bwa/workspace/BWA_Team/handoffs/board-recovery/bwa-rb01"
-PREFIX = "@hermes — board-reporter liveness (bwa-rb01):"
+PREFIX = "@datatradr-pm — board-reporter liveness (bwa-rb01):"
 MAX_AGE_MIN = 330
 RECEIPT_NAME = re.compile(r"\d{8}T\d{6}\.\d{6}Z\.txt")
 SUCCESS_MARKER = "Observer: completed; board: bwa-rb01."

@@ -5,7 +5,7 @@ Keep the reviewed staged-receipt recovery and TODO event reconciliation. The
 first observation is an explicit baseline handover, not an invented incident.
 Later unchanged observations write receipts but emit no scheduler payload.
 
-Only @hermes may be addressed. Receipt publication proves observation only;
+Only @datatradr-pm may be addressed. Receipt publication proves observation only;
 room delivery, recipient response, authorized action and outcome need separate
 native scheduler/room/source evidence. No operational actions occur here.
 
@@ -48,7 +48,7 @@ __all__ = [
 BOARD = "bwa-rb01"
 DEFAULT_DB = Path("/home/bwa/.hermes/kanban/boards/bwa-rb01/kanban.db")
 DEFAULT_RECEIPT_DIR = Path("/home/bwa/workspace/BWA_Team/handoffs/board-recovery/bwa-rb01")
-MENTION_PREFIX = "@hermes — Four-hour board recovery check (bwa-rb01). "
+MENTION_PREFIX = "@datatradr-pm — Four-hour board recovery check (bwa-rb01). "
 SNAPSHOT_STATUSES = ("running", "ready", "blocked", "triage", "todo", "review", "scheduled")
 TERMINAL_STATUSES = {"done", "archived"}
 SAFETY_INSTRUCTIONS = (
