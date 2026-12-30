@@ -3666,5 +3666,33 @@
   "author": "default",
   "created_at": 1798589480,
   "body": "Scheduled read-only sync check 2026-12-29 18:10 CST: fetched refs/heads/main from verified BWA_Team origin; pinned FETCH_HEAD bc69221901f895d9e0e3cef90e1726b97ee04d43. New commits since 1a98de3 affect automation inventory and bootstrap/nightly-debt files only; README, shared/role definitions, hybrid workflow, delivery model and continuous policy are byte-identical between those revisions. Read governing files from existing clean detached 1a98de3 source after verifying equivalence; root AGENTS/memory-bank remain absent in current Git tree. Existing pinned installed e8d2cb9 source worktree remains clean; all four live SOUL/AGENTS SHA256 and regular-file mode0664 match installed-verification.json exactly, preserving prefixes and holds. Prior 12:12 protected rollback AGENTS refusal remains unresolved; no newer renewed approval on this card, no denied write retried, no new candidate/worktree or instruction writes. New-main installation and fresh-session verification NOT RUN. Historical done state retained; it does not mean current-main synchronization. No config, scheduler, skills, application or restart changes. Pending policy drift and authorization blocker are unchanged from prior output; source advance does not authorize bootstrap execution."
+ },
+ {
+  "id": 525,
+  "task_id": "t_f8166e18",
+  "author": "default",
+  "created_at": 1798610082,
+  "body": "BLOCKED: Administrative transition from stale triage for user-authorized completion; prior human gate satisfied by explicit merge/activation approval. Scheduled builtin execution observed; no new blocker."
+ },
+ {
+  "id": 526,
+  "task_id": "t_9754a7c9",
+  "author": "datatradr-dashboard",
+  "created_at": 1798610126,
+  "body": "QA-012 consumer evidence (t_f7bfc989): Dashboard 622c55f (#102 contains #100 275b515) staging generation 65/65 ready EndpointSlice UID matches pod. Backend 0b17ce9. Isolated exports, separate interpreters: tests/test_portfolio_route.py 30 passed; main.app TestClient both PUT aliases no redirects same fixture ID 0\u21921\u21922 zero pricing; same app via loopback uvicorn, tests/routes/test_portfolio_first_render.py user fixture + CSRF Flask PUT /portfolio/editor \u2192 validated: unavailable pricing 503, controlled coverage 200 saved=True (same ID, 2\u21923), stale 409, all private/no-store. Synthetic in-memory only, not hosted writes. No direct editor env key; envFrom makes effective state unknown. Keep activation held pending authorized runtime gate and hosted evidence."
+ },
+ {
+  "id": 527,
+  "task_id": "t_f8166e18",
+  "author": "default",
+  "created_at": 1798610178,
+  "body": "Night 2026-12-29 America/Chicago; retry-4139545. Runtime evidence only, not application implementation or bootstrap acceptance.\nDeliverable: refreshed read-only inventory and preserved external debt register; runs/2026-12-29/retry-4139545/report.json under /home/bwa/.hermes/tech-debt-sweeper.\nReady when: pinned bundled Team policy read, explicit bwa-rb01 stats/all-state inventory available; supervisor PID4139545 observed holding run.lock; remote staging and open PRs reconciled.\nDone when: coordinator inspects this bounded receipt; comprehensive semantic inventory and all-entry memory accuracy remain incomplete. No baseline/latest-success established or replaced.\nDescription: fresh Backend0b17ce9 and Dashboard622c55f tracked-blob measurements; earlier same-night Backend179 and Dashboard102 reverified MERGED, so no additional PR permitted.\nAcceptance: no application edits, new PRs, merges, deployment, provider/DB/Kubernetes tests or reviewer launches. Primary worktrees preserved; existing writers/holds unchanged; target staging.\nDev notes: reused existing inventory without source changes; atomic report/history/state/register updates external only. Six Dashboard routes imports are INTENTIONAL blueprint-registration side effects, proven by reference plus AST decorator inspection. No duplicate maintenance task. Existing/open retired-metrics PRs177/99 retained. Preserve editor/migration/paired verification gates.\nRED: Backend activeContext1185/progress2260; PR164 still in review at line47 despite verified merged state. Backend broad Docker COPY with no tracked dockerignore remains review-required, not proven secret exposure. Full semantic debt, regression suite and live accuracy are unverified, not passing.\nGREEN: fresh inventory482/204 files;42949076/13611278 bytes; bytecode0/0; AST parse errors0/0. Exported-staging capability check exit0,8 routers; CODEMAP exit0,105 modules. Six false-positive imports reclassified, not six code fixes. Register204 records preserved. No safe automatic remediation identified tonight; no source/documentation/file/byte reduction this retry. No card scope/status/owner/dependency transition requested."
+ },
+ {
+  "id": 528,
+  "task_id": "t_ea333004",
+  "author": "datatradr-infradev",
+  "created_at": 1798611386,
+  "body": "Follow-up verification to #395: do not implement the retired automatic-migration recovery path for #168. Canonical card is already done (run 62), and merged PR #175 (ef28a3abe11858693d34a634730b624facad83a0) is an ancestor of the verified remote staging head 0b17ce9ea1b63aedbaff15eadd40e68ea01da21c. Pinned staging runbook data/portfolio_model_state_upgrade.md:42\u201344 makes schema changes operator-run before rollout; scripts/ci-deploy-staging-lan.sh:128\u2013137 applies manifests and does not run the old migration; bash -n passed. Closure receipt cites serving d37efba generation 84/84 and hosted model/analytics plus login/report/refresh success; that is historical recovery evidence, not new E2E for 0b17ce9. No code, backup, grant, deploy, migration or downstream change made; this does not verify backup or restore coverage for the current hosted database. If that is the intended work, scope it separately against the current hosted target and authorized backup destination."
  }
 ]
