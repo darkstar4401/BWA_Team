@@ -1,14 +1,14 @@
 # BWA delivery model and tuning guide
 
-**One accountable, autonomous agent per repository.** Each [repo agent](README.md#roster) owns the codebase's contribution to the approved epic from outcome discovery through verified staging. The [shared agent instructions](roles/REPOSITORY_AGENT.md) define the operating authority, not a chain of people or profiles.
+**One hands-on [BWA Project Owner](roles/datatradr-bwa/AGENTS.md) (`datatradr-bwa`) delivers the approved journey through verified staging.** The owner can work in `BWA_Stock_Dashboard`, `Newsletter_Backend` or both within the approved scope and effective permissions. Follow the [shared instructions](roles/REPOSITORY_AGENT.md) and the rules of each affected repository. No separate PM or repository implementer is required.
 
 ## How a journey moves through the team
 
-1. **Establish scope.** Resolve the approved product revision, actors, examples, invariants, exclusions, priority and target. Respect the repository boundary. Include all newly discovered work necessary to deliver the approved outcome; record separate product outcomes outside the epic. Reconcile existing cards, branches, commits, PRs and evidence before creating new work.
-2. **Plan and execute directly.** The repository agent investigates, implements, tests and fixes on the canonical card. Do not automatically decompose or recreate manually archived work. Separate corrective work only under [all §3 conditions](CONTINUOUS_MVP_DELIVERY.md#3-absolutely-no-automatic-decomposition) after a documented failure. No specialist handoff or routine reapproval. If a criterion already passes, prove it and move on.
-3. **Use one epic per participating repository.** Search all states by journey ID, repository and behavior. Reuse the corresponding suffixed epic and cards, with each implementation task owned by its repository agent. Record the deliverable, observable acceptance evidence, repository, prerequisite and next action; create only missing work. Link actual prerequisite to dependent, not the open epic to its own tasks. Keep intake non-dispatching until readback confirms IDs, owner, scope, dependency direction, holds and eligibility. If a write fails, reconcile partial results before retrying; report missing authority or unconfirmed writes honestly.
-4. **Coordinate dependencies, never hand off ownership.** If a criterion needs work in another repository, record the exact API/data contract, expected behavior, counterpart ownership, compatible revisions and joint test on your epic and link the counterpart epic. Continue unaffected work. Each agent implements and verifies its own side; neither becomes an epic manager or transfers its implementation responsibility. Keep [one active writer per change](HYBRID_AGENT_KANBAN_WORKFLOW.md#writer-continuity).
-5. **Recover forward.** Use the repository epic, source revision, scope, decisions, claims, checkpoint, tests, commits and PRs; update the same records. Retry routine failures, correct review findings, and retest without asking permission again. Verify actual work and runner state before reporting progress. Status-only requests are read-only.
+1. **Establish scope.** Resolve the approved product revision, actors, examples, invariants, exclusions, priority and target. Identify the affected BWA applications. Include newly discovered work necessary to deliver the approved outcome. Record separate product outcomes outside the epic. Reconcile existing cards, branches, commits, PRs and evidence before creating new work.
+2. **Plan and execute directly.** The project owner investigates, implements, tests and fixes on the canonical card. Do not automatically decompose or recreate manually archived work. Separate corrective work only under [all §3 conditions](CONTINUOUS_MVP_DELIVERY.md#3-absolutely-no-automatic-decomposition) after a documented failure. No specialist handoff or routine reapproval. If a criterion already passes, prove it and move on.
+3. **Use one project epic for each new journey.** Search all states by journey ID and behavior before creating `User Journey #X - BWA`. Follow the [record and transfer rules](HYBRID_AGENT_KANBAN_WORKFLOW.md#records-for-one-journey) for existing work. Keep the deliverable, affected repositories, observable acceptance evidence, prerequisites and next action on the same card. Link actual prerequisites to dependent work. The epic never blocks its own tasks. Keep intake non-dispatching until readback confirms IDs, owner, scope, dependency direction, holds and eligibility. Reconcile partial writes before retrying and report missing authority or unconfirmed writes.
+4. **Follow the behavior across both applications.** Trace the actual caller, handler and persistent state. Record the contract, expected behavior, compatible revisions and joint check once. The same owner fixes either side as required, runs independent checks concurrently where supported and verifies the combined result. Keep [one active writer per change](HYBRID_AGENT_KANBAN_WORKFLOW.md#writer-continuity). Respect the existing WIP limits and continue unaffected work.
+5. **Recover forward.** Resume on the original records with the approved scope, decisions, claims, checkpoints, tests, commits and PRs for each affected revision. Retry routine failures, correct review findings, and retest without asking permission again. Verify actual work and runner state before reporting progress. Status-only requests are read-only.
 
 ### Acceptance-driven TDD
 
@@ -25,10 +25,10 @@ Defer hypothetical cases unless an explicit requirement or a concrete material r
 
 Use these eight fields on new or revised cards. Keep the current decision, action and constraints near the top. Link detailed shared evidence instead of appending old briefs. Preserve history; do not rewrite the backlog to populate a field.
 
-The approved outcome and explicit constraints govern delivery. Describe observable results and proof. Treat suggested files, steps, examples and checks as starting points. When discovery reveals additional work needed for the outcome, implement it in the owned repository and update the card with the changes and evidence. No separate approval or prerequisite rewrite is needed. Respect explicit exclusions, holds, repository rules and protected actions.
+The approved outcome and explicit constraints govern delivery. Describe observable results and proof. Treat suggested files, steps, examples and checks as starting points. When discovery reveals additional work needed for the outcome, implement it in the affected BWA application repositories and update the card with the changes and evidence. No separate approval or prerequisite rewrite is needed. Respect explicit exclusions, holds, repository rules and protected actions.
 
 ```markdown
-- **Deliverable:** <outcome and responsible repository>
+- **Deliverable:** <outcome and affected BWA application repositories>
 - **Ready when:** <next activity; established entry conditions and evidence; any unmet prerequisite and exactly what it gates>
 - **Done when:** <measurable result and proof required on this card>
 - **Description:** <actor, current behavior and required outcome>
@@ -38,7 +38,7 @@ The approved outcome and explicit constraints govern delivery. Describe observab
 - **GREEN:** <repeatable acceptance check and expected result, linking existing proof when sufficient>.
 ```
 
-**Readiness is specific to the next activity.** The creator selects material facts and their sources; the repository agent checks them on start and resume. State what is established, not just a reading list. Keep hypotheses separate from observations. Mark inaccessible evidence unknown, identify the next check and continue independent work. This is neither a dispatcher status nor an approval.
+**Readiness is specific to the next activity.** The creator selects material facts and their sources; the project owner checks them on start and resume. State what is established, not just a reading list. Keep hypotheses separate from observations. Mark inaccessible evidence unknown, identify the next check and continue independent work. This is neither a dispatcher status nor an approval.
 
 | Activity | Sufficient context to start |
 | --- | --- |
@@ -66,22 +66,22 @@ Before closing, the owning agent links the output and sanitized proof on the car
 | --- | --- |
 | Feature or repair | Link the tested revision, checks run, commands, results and required docs. Identify the change commit when code changed. Existing checks count. For explicit patch-only work, include patch, base and digest. Verify PR head and checks when required. |
 | Plan, report or offline proof | Versioned artifact, checks, findings and limits. A plan closes only planning. A recurring report closes one cycle only. |
-| Repository epic release | Map each criterion to its verified revision, acceptance evidence and [integrated release](#feature-commits-and-epic-releases). Verify required independent review and checks, authorized rollout and dated journey results on the actual serving revisions. |
-| Scheduled completion story | Link all required closed repository epics, their results and revision-matched full journey proof. Follow the [completion rules](HYBRID_AGENT_KANBAN_WORKFLOW.md#scheduled-completion-story). |
+| Project or retained epic release | Map each criterion to its verified revision, acceptance evidence and [integrated release](#feature-commits-and-epic-releases). Verify required independent review and checks, authorized rollout and dated journey results on the actual serving revisions. |
+| Scheduled completion story | Link the closed project epic or all required closed legacy epics, their results and revision-matched full journey proof. Follow the [completion rules](HYBRID_AGENT_KANBAN_WORKFLOW.md#scheduled-completion-story). |
 
 ### Decisions and holds
 
-Apply the [routine decision rule](HYBRID_AGENT_KANBAN_WORKFLOW.md#routine-decisions). Agents settle implementation tradeoffs, sequencing, permitted retries and discovered in-scope tasks. A failed tool call does not by itself mean new access rights are needed. Surface only the unresolved human choice, with a recommendation and consequences. Continue independent work. Existing holds and repository rules persist; a new policy or task does not release them. No user relay, separate queue of routine approvals or second management stream.
+Apply the [routine decision rule](HYBRID_AGENT_KANBAN_WORKFLOW.md#routine-decisions). The project owner settles implementation tradeoffs, sequencing, permitted retries and discovered in-scope tasks. A failed tool call does not by itself mean new access rights are needed. Surface only the unresolved human choice, with a recommendation and consequences. Continue independent work. Existing holds and repository rules persist; a new policy or task does not release them. No user relay, separate queue of routine approvals or second management stream.
 
 ## Feature commits and epic releases
 
-Each published PR is the source of truth for its repository release. Map each criterion to a task and proof on that repository's epic. Use the [record names](HYBRID_AGENT_KANBAN_WORKFLOW.md#records-for-one-journey) to distinguish epics from the completion story.
+Each published PR is the source of truth for its repository release. Map each criterion to its task, affected revisions and proof on the project epic or retained records. Use the [record names](HYBRID_AGENT_KANBAN_WORKFLOW.md#records-for-one-journey) to distinguish epics from the completion story.
 
 - Apply [acceptance-driven TDD](#acceptance-driven-tdd). Test unpublished changes locally and include required documentation and memory-bank updates in meaningful feature commits. Reuse current proof for criteria that already pass.
 - Prepare one coordinated integrated staging PR per changed application repository; link all PRs, compatible heads, rollout order, joint tests, risks, unresolved checks and rollback. Do not silently close or retarget older PRs. BWA Team policy changes use the Team repository's own integration branch.
-- When the approved scope or repository requires independent review, obtain an affirmative independent verdict on the exact integrated candidate and affected combination. Review is a verification capability, not a standing role or transfer of ownership. The repository agent fixes findings, repeats affected tests and renews review as needed; no contributor approves their own work.
-- Respect protected human merge and deployment decisions where required. Record merge and rollout separately. Verify the actual serving revisions using authorized isolated test data, not just a successful build or page load. Test the complete applicable journey on the intended staging build.
-- Each agent closes its own epic once its assigned criteria, release proof, required checks and reviews are current and applicable holds are clear. Confirm the saved state. Only the future scheduled task records full journey completion on the unsuffixed story. Production remains separate.
+- When the approved scope or repository requires independent review, obtain an affirmative independent verdict on the exact integrated candidate and affected combination. Review is a verification capability, not a standing role or transfer of ownership. The same project owner fixes findings, repeats affected tests and renews review as needed. No contributor approves their own work.
+- Humans decide staging merges. Preserve all protected deployment decisions. Record merge and rollout separately. Verify the actual serving revisions using authorized isolated test data, not just a successful build or page load. Test the complete applicable journey on the intended staging build.
+- Close the project epic after all assigned criteria pass on the intended serving revisions, release proof, required checks and reviews are current and applicable holds are clear. For retained epics, apply this rule to each approved scope including joint criteria. Confirm the saved state. Only the scheduled task writes the unsuffixed completion story. Production remains separate.
 
 ## Runtime scope
 
@@ -93,17 +93,21 @@ These are versioned repository definitions, not installed runtime state. Deploym
 | --- | --- | --- |
 | [Flat role files](https://github.com/darkstar4401/BWA_Team/tree/e1a815f30d5367eb71ad928730e04047221b8e6d/roles) | Familiar role boundaries | Unclear recovery and delivery ownership. |
 | [Functional delegation, PR #5](https://github.com/darkstar4401/BWA_Team/pull/5) | Defined business and technical responsibilities | Technical work waits on a Tech Lead handover. |
-| [PM epic ownership, PR #11](https://github.com/darkstar4401/BWA_Team/pull/11) | One user request, durable tracker and recovery | Assignments and approvals still flow through separate profiles. |
+| [PM delivery prompt, PR #11](https://github.com/darkstar4401/BWA_Team/pull/11) | One user request, durable tracker and recovery | Assignments and approvals still flow through separate profiles. |
 | [Hybrid Astra, PR #12](https://github.com/darkstar4401/BWA_Team/pull/12) | Autonomous implementation in selected workstreams | Role chain remains the default elsewhere. |
-| **Repository-agent ownership** | One agent carries all necessary capabilities and delivers its repository's epic contribution | Cross-repository contracts and integrated proof still require coordination; these are concrete dependencies, not internal handovers. |
+| [PM epic ownership, PR #13](https://github.com/darkstar4401/BWA_Team/pull/13) | One accountable PM tracked delivery through staging | Technical direction and implementation could still move among profiles. |
+| [Repository ownership, PR #15](https://github.com/darkstar4401/BWA_Team/pull/15) | Each application owner could investigate, implement and verify its own changes | A single failing journey could require two assignments and reconciliation of the same contract. |
+| **BWA Project Owner** | One implementer can fix and test both sides of one journey | Shared capacity may delay unrelated work. Measure waits and preserve independent review. |
 
-The new model replaces the previous roles instead of adding another layer. It is designed to reduce waiting, repeated investigation, duplicate starts and user intervention; measure those effects rather than assume improvement. [Prior orchestration findings](ORCHESTRATION_FIXES.md) concern actual scheduler/reviewer failures, not a validated estimate of handover cost.
+This model changes the scope of the hands-on owner. It adds no coordination layer. Measure waiting, repeated investigation, duplicate starts and user intervention before drawing conclusions about speed. [Prior orchestration findings](ORCHESTRATION_FIXES.md) describe scheduler and reviewer failures that require separate remedies.
 
 ### Enable or revert
 
-Operator-managed after the reviewed merge. Capture prior setup and approved repo roster; load each new profile with both its shared and repository-specific instructions, confirm identity, permissions and target repository in fresh sessions. Map existing active tasks to their appropriate repository owners without losing IDs, holds, evidence or checkpoints; reconcile active claims before changing ownership. Preserve prior cross-repository records as history and link their evidence to the appropriate repository epics. Reconcile existing IDs before creating any replacement record. Remove legacy dispatch/routing references, including previously installed board-recovery jobs and role-based watchers, before relying on the new profiles. Legacy read-only scripts and historical runbooks in handoffs/ are retained unchanged for continuity, not new role definitions.
+After a reviewed merge, the authorized operator captures the current profiles, routes, active claims and checkpoints. Verify that a fresh `datatradr-bwa` session loads the shared and BWA instructions, resolves both approved checkouts and has the required application tools, tests, review path and scoped access. Confirm that unrelated repositories, credentials, release authority and WIP limits remain protected.
 
-These are acceptance considerations for operator deployment, not changes made by this PR. Preserve unrelated jobs and settings; rollback restores verified configuration without rewriting evidence.
+Route new BWA journeys only to the project owner. Keep existing assignments and reservations in place until completion or [authorized transfer](HYBRID_AGENT_KANBAN_WORKFLOW.md#writer-continuity). Preserve IDs, history, evidence, dependencies and holds. Check active dispatch routes, recovery jobs and watchers for duplicate launches. A reporting recipient has no implementation authority from that address alone. Keep historical scripts and runbooks for reference.
+
+These are deployment checks. A source merge does not establish activation. Preserve unrelated jobs and settings. To roll back, pause new assignments, reconcile active writers and checkpoints, restore the verified prior routing and configuration and confirm effective access before resuming. Retain all evidence and existing holds.
 
 ### Workflow acceptance criteria
 
@@ -111,7 +115,7 @@ Use an isolated non-dispatching board and synthetic epic. These are expected res
 
 | Case | Required observation |
 | --- | --- |
-| Single-repo delivery | One repository agent plans on the canonical card, writes and tests its own code, records meaningful commits, opens one integrated PR and verifies the serving result; zero mandatory functional role handovers. |
+| Single-repo delivery | The project owner works on the canonical card, changes and tests only the affected application, records meaningful commits, opens one integrated PR and verifies the serving result. No second epic or mandatory handover. |
 | Existing failure | Use the existing failing check to locate the gap, inspect reusable behavior, then correct the gap and rerun the same check. |
 | Unlisted UI tooling | Give the agent a Dashboard journey without naming the matching script. Verify it finds a candidate without a `ui_` prefix in the full `scripts/` tree and explains what it can prove without running unrelated tools. |
 | Unlisted Backend tooling | Ask how to compare newsletter feature flags on identical inputs without naming a script. Verify the agent searches the full Backend `scripts/` tree and distinguishes a configuration matrix from a comparison of generated responses. A matrix alone does not prove output behavior. |
@@ -121,27 +125,28 @@ Use an isolated non-dispatching board and synthetic epic. These are expected res
 | Unlisted dependency | A card suggests one file, but the fix also requires a shared component in the same repository. The agent changes both, verifies affected callers and records the evidence without waiting for a revised assignment. |
 | Different name, same purpose | A differently named service covers more than 85% of the purpose. Inspect its callers and contract. If it already meets the requirement, connect it rather than writing a duplicate. |
 | Missing feature | After [checking reuse options](roles/REPOSITORY_AGENT.md#reuse-before-creation), record why existing paths fall short. Use a failing example to implement only the gap and verify affected callers. |
-| Resume or lost write response | Recover from journey ID plus repository or repository epic ID, reconcile partial writes, preserve existing evidence and claims; no duplicated task, dependency, implementation or approval. |
+| Resume or lost write response | Recover by journey ID or original epic ID. Reconcile partial writes and both affected worktrees. Preserve evidence and claims without duplicating tasks, dependencies, implementation or approvals. |
 | Newly discovered work | Fix in scope on the same card; no automatic split. Record a separate product outcome without implementing it. |
 | Truncated resume | Put a superseding decision outside the recent history and reference it in the current body. A fresh worker retrieves it, checks scope and keeps surviving holds. |
 | Archived parent | A scheduler-eligible child lacks proof of its prerequisite. Do not revive the parent or claim acceptance; continue only independent work. |
 | Contract mismatch | A caller requests an ordinary HTML report while the provider only supports a different mode. Record the conflicting pair and a joint check, not a successful integration. |
 | Release blocked | Missing recovery evidence holds live migration, not a disposable upgrade test. No extra routine migration signoff. |
-| Cross-repo dependency | Each repo agent owns its change, documents exact contract/expected result on its own epic and links the counterpart epic, then continues unaffected work. One linked PR per changed repository; keep criterion open for wrong serving revision or incompatible pair. |
-| Ordinary failure/review finding | Same repo owner investigates and fixes, reruns affected checks; no reassignment or second plan. Review remains independent where required. |
+| Cross-repo dependency | The same project owner follows a Dashboard request into Backend, fixes both sides when needed and records the contract, paired revisions and joint result on one card. Link one PR per changed repository. A wrong serving revision or incompatible pair keeps the criterion open. |
+| Ordinary failure/review finding | The same owner investigates, fixes the issue and reruns affected checks without reassignment or a second plan. Review remains independent where required. |
 | Review after `needs_input` | A later decision authorizes one review. With scoped automatic approval for the reviewer, proceed without prompting. On tool denial, record the gap and next check, not a verdict or a request to reapprove the review. The staging merge stays with a human. |
 | Existing holds and missing access | Affected action stays pending; other eligible work proceeds. Confirm no duplicate claims or launch through retry or decomposition. |
-| Status and complete evidence | Status requests are read-only. Each agent closes only its proven epic. A missing required epic, stale build or absent joint proof keeps the completion story open. |
-| Scheduled reconciliation | With both required epics closed and joint proof current, close one unsuffixed story. Repeat without duplication. Reopen the same story if an epic reopens or evidence becomes invalid. |
-| Legacy role retirement | Fresh sessions load only applicable repo-agent instructions; no active dispatch target or required handoff names a retired profile. |
+| Status and complete evidence | Status requests are read-only. Close only proven epic scope. A missing required record, stale build or absent joint proof keeps the completion story open. |
+| Scheduled reconciliation | Once the project epic or all required retained epics close with current joint proof, the scheduled writer closes one unsuffixed story. Repeat without duplication. Reopen that story if a required epic reopens or evidence becomes invalid. |
+| Legacy role retirement | Fresh BWA assignments load the project instructions and reach only `datatradr-bwa`. No retired profile receives new implementation work. |
+| Existing repository epic | An active reservation prevents a second launch. After authorized release, resume on the same IDs with the original holds, paired checkpoints and valid evidence. Verify one eligible writer. |
 
 ### Measure the pilot
 
-Use historic run history and the repository epics, completion story and existing brief, not a new reporting stream. Compare matched journeys from the role-chain and repository-owned models using the same starting revision, scope and acceptance standard. Keep replay evidence separate from real deliveries. Record actual provider/model, instruction revision, assignment and first action times, blocked intervals and causes, review verdict, merge/rollout, verified demonstration, human interventions, retries, token/cost evidence if available and seven-day reopens. Keep the original start through retries and include unfinished work and unknown data.
+Use existing run history, epic records, completion story and established brief. Compare matched journeys across the historical role chain, repository ownership and project ownership using the same starting revision, scope and acceptance standard. Keep replay evidence separate from real deliveries. Record actual provider/model, instruction revision, assignment and first action times, blocked intervals and causes, review verdict, merge/rollout, verified demonstration, human interventions, retries, token/cost evidence if available and seven-day reopens. Keep the original start through retries and include unfinished work and unknown data.
 
 The pilot succeeds if comparable verified delivery improves without more human intervention, weakened verification, duplicate work or regressions. One success or a lower message count does not establish improvement.
 
-Within the repository-owned cohort, compare usual intake with context-informed intake at matched risk, scope, baseline and acceptance environment. Keep the initial card or revision reference so later corrections do not erase what was available. For each group report assignments with incorrect supplied facts, knowable material omissions and attributable rework, each over assessable assignments, plus unknowns. Distinguish missing records, retrieval failures and misapplied facts from changed requirements, revision drift and genuinely new discoveries.
+Within each ownership cohort, compare usual intake with context-informed intake at matched risk, scope, baseline and acceptance environment. Keep the initial card or revision reference so later corrections do not erase what was available. For each group report assignments with incorrect supplied facts, knowable material omissions and attributable rework, each over assessable assignments, plus unknowns. Distinguish missing records, retrieval failures and misapplied facts from changed requirements, revision drift and genuinely new discoveries.
 
 Measure assignment to first relevant baseline, reproduction or edit. Include creator and agent effort for intake, discovery, implementation, verification, coordination and recovery; report external waits separately. Attribute repeated reconstruction only when unchanged facts were accessible. Exclude necessary revalidation, independent review and regression checks. Count input/cost only where attributable, otherwise mark unknown. Compare autonomous resolutions and repeat escalations alongside verified delivery and reopens; faster starts alone are not success.
 
@@ -153,13 +158,16 @@ Use existing Kanban history, dispatch receipts, PRs, deployment evidence and dem
 | --- | --- |
 | Acceptance criteria completed (primary) | Count verified required criteria against the approved total. Track scope changes, missing proof and reopens. Test counts and code coverage earn no delivery credit. |
 | Verified journeys | Count distinct journeys with current end-to-end evidence, once across participating repositories. |
-| Time to first working feature | Repository assignment to first verified feature. Minimize elapsed time and include the age of unfinished work. |
+| Time to first working feature | Original assignment to first verified feature. Minimize elapsed time and include the age of unfinished work. |
 | RED to GREEN | First confirmed failure to the same check passing. Minimize elapsed time, including retries. Exclude passing baselines. |
 | Unnecessary testing | Track duplicate tests and coverage-only tasks without a required outcome or demonstrated risk. Target zero for both. |
 | Time to first working journey | Original epic assignment to verified end-to-end behavior; include elapsed age for unfinished epics. |
 | Repeat approvals | Prompts to reconfirm unchanged outcomes, plans or routine actions; exclude genuine protected actions and required independent review. Target zero. |
 | Start delay | Assignment to first owner action; median, sample size and oldest unstarted item; distinguish capacity from decisions. |
 | Internal handovers | Required transfers between functional roles on ready work. Target zero. Cross-repo contract coordination and independent checks are not ownership transfers. |
+| Review pickup | First recorded review readiness to actual reviewer pickup. Keep the original time through retries and report verdict time separately. |
+| Correction pickup | Actionable finding to the continuing writer’s first verified response or correction. Distinguish acknowledgment from new tested evidence. |
+| Dependency delay | Separate work waiting for a prerequisite, promotion to claim, and the first relevant action. Preserve the reason for shared-writer sequencing. Missing timestamps stay unknown. |
 | Integration delay | Last necessary merge to verified behavior on intended serving builds; include open waits. |
 | Duplicate starts | Additional runs for the same criterion/root cause while an active run or usable fix exists; investigate each. |
 | Reopened outcomes | Criteria verified in a week that reopen within seven days for defects or missing proof; exclude approved scope changes. Minimize defect reopens. |
@@ -176,6 +184,6 @@ Report counts over assessable assignments and unknowns alongside effort and veri
 
 ## Maintain and tune
 
-- Compare the new model to the historical role chain using the same approved scope and verification standard; record instruction revision, actual provider, cost where available and capacity changes. Preserve [historical routing baseline](handoffs/routing-pilot/BWA-team-pilot-baseline-1018.md) as historical evidence, not a reason to restore specialist routing.
+- Compare project ownership with repository ownership and the historical role chain using the same approved scope and verification standard. Record instruction revision, actual provider, cost where available and capacity changes. Preserve [historical routing baseline](handoffs/routing-pilot/BWA-team-pilot-baseline-1018.md) as historical evidence, not a reason to restore specialist routing.
 - Aim for zero duplicate starts, unsupported completion claims and unauthorized writes. Fix recurring defects concretely on the existing record.
 - Evaluate model/context tuning only after comparable verified-delivery evidence and attributable effort exist. If scope, instruction activation, outcome evidence or telemetry coverage is unmatched, record tuning as not assessable and retain current settings. Then tune one bottleneck at a time, measure the next comparable period, and keep a change only if verified delivery improves without higher reopens or degraded evidence. Use the existing weekly review; no parallel reports.

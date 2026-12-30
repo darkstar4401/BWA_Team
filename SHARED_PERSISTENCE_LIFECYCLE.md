@@ -5,7 +5,7 @@ migration pipeline, defect fix, live database operation or release approval.**
 The direction is to replace ad hoc database management with reviewed, versioned,
 repeatable changes using existing facilities first.
 
-Follow the [repository-agent instructions](roles/REPOSITORY_AGENT.md),
+Follow the [project owner instructions](roles/REPOSITORY_AGENT.md),
 [delivery model](DELIVERY_MODEL.md) and [Kanban workflow](HYBRID_AGENT_KANBAN_WORKFLOW.md).
 Application repositories retain their own writers and release gates. This Team
 artifact targets `main`; application staging policy does not retarget Team work.
@@ -62,11 +62,12 @@ below. This document installs neither that path nor unattended migration.
 
 ## Ownership and necessity review
 
-- **Newsletter Backend repository owner:** accountable database-operations owner
-  and schema steward; owns Backend migrations, schema compatibility and recovery
-  evidence, not self-approval of protected operations.
-- **Dashboard repository owner:** independently challenges necessity, duplication,
-  reuse and consumer compatibility; owns its local persistence and caller changes.
+- **BWA Project Owner** implements Backend schema, compatibility and recovery
+  work along with Dashboard persistence and caller changes within scope.
+  Backend remains responsible for canonical portfolio data.
+- **Independent reviewer** challenges necessity, duplication, reuse, migration
+  safety and consumer compatibility across the pair. The implementer cannot
+  approve their own work or protected operations.
 - **Default:** helps reconcile shared evidence without a mandatory handoff.
 - **Release authority (bwa-rb01 decision #381):** human-reviewed merge to
   `staging` or `main` and deployment through the normal branch pipeline authorize
@@ -185,7 +186,7 @@ At the 2026-12-28 discussion checkpoint:
   writers; it is not a database permission blocker or evidence of automation.
 
 Keep live status and protected execution receipts on the canonical cards. Continue
-ordinary authorized development under repository ownership; do not interpret this
+ordinary authorized development under the assigned owner; do not interpret this
 shared direction as permission to migrate, deploy, merge or close release gates.
 
 [dashboard-auth]: https://github.com/darkstar4401/BWA_Stock_Dashboard/blob/65d0b7c176704d183dc53e91185472f04caed6c5/app/auth/routes.py

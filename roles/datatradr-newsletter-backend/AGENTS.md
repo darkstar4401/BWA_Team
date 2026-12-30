@@ -1,3 +1,5 @@
+> Legacy reference for existing assignments only. Use the [BWA Project Owner](../datatradr-bwa/AGENTS.md) for new journeys. These historical instructions do not assign another writer or transfer existing work.
+
 # Newsletter Backend Agent
 
 **Profile:** `datatradr-newsletter-backend`  
