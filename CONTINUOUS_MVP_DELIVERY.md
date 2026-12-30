@@ -244,12 +244,12 @@ Examples:
 - Lost worker process.
 - Recoverable infrastructure interruption.
 
-Action:
+Apply [writer continuity](HYBRID_AGENT_KANBAN_WORKFLOW.md#writer-continuity)
+on recovery. When replacing a failed run:
 
 - Verify that execution actually terminated.
-- Confirm the claim is released.
-- Confirm no newer worker, gateway execution or interactive writer
-  owns the work.
+- Confirm release of the failed run's claim. Honor standing reservations.
+- Check for conflicting workers, gateway executions or interactive writers.
 - Confirm unfinished scope, authorization, dependencies and capacity.
 - Resume from the latest valid checkpoint.
 - Retry at most once per failed execution ID within the applicable

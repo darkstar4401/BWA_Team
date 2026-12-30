@@ -25,6 +25,14 @@ Use the authorized live board directly. Exports are dated fallback evidence, not
 
 Before implementation planning, apply [reuse before creation](roles/REPOSITORY_AGENT.md#reuse-before-creation). Record the verified reuse path or the remaining gap in **Dev notes**. A failing journey may mean an existing function is not wired in, not that a new function is needed. On resume, reuse current findings and check only changed or missing evidence.
 
+### Writer continuity
+
+Your assigned profile defines which repository you own. You retain ownership through pauses, review and recovery. Check active claims and runs, then compare the worktree, HEAD and local changes with the last verified checkpoint. Resume your own work without renewed clearance or cross-session proof of exclusivity. A standing reservation protects the named writer until explicitly released.
+
+Keep one active writer per change. Never launch a second writer, even under the same profile. Only an actual writer conflict, an unexplained checkpoint change or a proposed transfer justifies an ownership hold. Before transfer, verify that the current writer has stopped, the checkpoint is saved and the claim and any reservation have been explicitly released.
+
+Publication-only restrictions, such as a hold on an overlapping PR, do not block authorized local edits or tests. Tool consent is separate from ownership, which grants no additional permissions. WIP limits, protected holds, independent review and approval requirements still apply.
+
 ### When a verification method fails
 
 Apply [reuse before blocking](roles/REPOSITORY_AGENT.md#reuse-before-blocking) on the same card. In **Ready when**, identify which checks can run and the prerequisites specific to each method. In **Dev notes**, link the existing runner or prior attempt, alternatives considered and any constraint that rules them out. Reuse current findings on resume.
@@ -35,7 +43,7 @@ Keep setup errors and skips separate from **RED** (an observed acceptance failur
 
 Continue on the selected card without waiting for routine human input. Do not turn phases into new tasks.
 
-1. **Plan and isolate.** Record at most 250 words and three implementation steps: task, revision, current versus required behavior, gap, references, likely files, focused checks, unknowns and real blockers. Confirm exclusive ownership and reuse an approved isolated worktree, existing configuration and dependencies. Preserve unrelated WIP. Stop at preview if requested.
+1. **Plan and isolate.** Record at most 250 words and three implementation steps: task, revision, current versus required behavior, gap, references, likely files, focused checks, unknowns and real blockers. Follow [writer continuity](#writer-continuity) and reuse an approved isolated worktree, existing configuration and dependencies. Preserve unrelated WIP. Stop at preview if requested.
 2. **Reproduce and correct.** Apply the [same-card rules](#work-on-the-same-card). Check what existing assertions prove. When a changed requirement invalidates an old expectation, preserve the old result and run the corrected check against unchanged code. Verify the intended failure, not a setup error. Make the smallest correct change, rerun the check and investigate unexpected failures before changing assertions.
 3. **Verify and maintain.** Run affected regressions and mandatory checks. Record exact commands, exits, pass/fail/skip counts, environment, revision or patch identity and limitations. Separate mock, isolated paired, browser, image and serving evidence. Update affected maintained references and memory bank with reusable facts; keep incident receipts on the card.
 4. **Review and publish.** Inspect `git status`, diffs, stats and `git diff --check`; stage only intended files and inspect the staged diff. Follow repository review order. Check applicable authority, access, target tip and existing PR before publishing. Use normal hooks, no bypass or overwrite. Verify remote head, PR number, URL and base. Publication does not grant merge or deployment authority.
