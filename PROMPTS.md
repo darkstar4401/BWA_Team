@@ -14,7 +14,7 @@ Reuse this prompt for future changes. Supply the change reference, intended outc
 >
 > **Interruption and recovery.** Verify how work proceeds after an interruption, with a stale checkpoint, an existing writer, an unavailable reviewer or an unchanged protected hold. Can the owner resume safely or stop the affected action while other eligible work continues? Look for lost progress, duplicate writes, bypassed controls and repeated requests for unchanged approvals.
 >
-> **Transition and fallback.** Assess readiness before activation. If ownership changes, check [writer continuity](HYBRID_AGENT_KANBAN_WORKFLOW.md#writer-continuity). For a separately authorized handoff that has occurred, verify that the outgoing writer stopped, saved progress and explicitly released the claim and reservation before the new writer took over. Confirm the effective assignment, preserved holds and a viable fallback without dual dispatch.
+> **Transition and fallback.** Assess readiness before activation. For a separately authorized change of executor, verify [writer continuity](HYBRID_AGENT_KANBAN_WORKFLOW.md#writer-continuity): stopped writers, saved work, claims cleared, obsolete reservations superseded by the operator, matching assignments and routes, preserved holds and fallback without dual dispatch. Do not require former-profile acknowledgment.
 >
 > **Boundaries.** Use authorized read-only observations and isolated, non-dispatching exercises. Preserve live state and human release controls. Do not fire live jobs, activate changes, transfer work, add monitoring or create follow-up tasks. Continue independent checks when one is blocked. Keep credentials and private configuration out of reports.
 >
@@ -38,7 +38,7 @@ Reuse this prompt for future changes. Supply the change reference, intended outc
 
 Assign one [BWA Project Owner](roles/datatradr-bwa/AGENTS.md), `datatradr-bwa`, to implement the approved outcome across Dashboard and Newsletter Backend. For a new journey use one epic titled `User Journey #X - BWA`. Reserve `User Journey #X` for the [scheduled completion story](HYBRID_AGENT_KANBAN_WORKFLOW.md#scheduled-completion-story) and its designated writer.
 
-For work in flight, keep the existing records, including any `User Journey #X - Dashboard` and `User Journey #X - Backend` epics. Do not create a parallel project epic. The current owners retain their claims until an explicit operator transfer is confirmed under [writer continuity](HYBRID_AGENT_KANBAN_WORKFLOW.md#writer-continuity). A prompt alone cannot change assignments or expand access.
+For work in flight, retain the original Dashboard and Backend epics. Do not create a parallel project epic. Follow [writer continuity](HYBRID_AGENT_KANBAN_WORKFLOW.md#writer-continuity) for project-wide succession, not per-ticket permission requests. A prompt alone cannot change assignments or expand access.
 
 **For both start and resume**
 

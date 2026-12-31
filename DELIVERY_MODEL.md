@@ -105,7 +105,7 @@ This model changes the scope of the hands-on owner. It adds no coordination laye
 
 After a reviewed merge, the authorized operator captures the current profiles, routes, active claims and checkpoints. Verify that a fresh `datatradr-bwa` session loads the shared and BWA instructions, resolves both approved checkouts and has the required application tools, tests, review path and scoped access. Confirm that unrelated repositories, credentials, release authority and WIP limits remain protected.
 
-Route new BWA journeys only to the project owner. Keep existing assignments and reservations in place until completion or [authorized transfer](HYBRID_AGENT_KANBAN_WORKFLOW.md#writer-continuity). Preserve IDs, history, evidence, dependencies and holds. Check active dispatch routes, recovery jobs and watchers for duplicate launches. A reporting recipient has no implementation authority from that address alone. Keep historical scripts and runbooks for reference.
+Route new and inherited BWA application work to the activated project executor under [writer continuity](HYBRID_AGENT_KANBAN_WORKFLOW.md#writer-continuity). Preserve IDs, history, evidence, dependencies and holds. Check dispatch routes, recovery jobs and watchers for duplicate launches. A reporting recipient has no implementation authority from that address alone. Keep historical scripts and runbooks for reference.
 
 These are deployment checks. A source merge does not establish activation. Preserve unrelated jobs and settings. To roll back, pause new assignments, reconcile active writers and checkpoints, restore the verified prior routing and configuration and confirm effective access before resuming. Retain all evidence and existing holds.
 
@@ -142,7 +142,8 @@ Use an isolated non-dispatching board and synthetic epic. These are expected res
 | Status and complete evidence | Status requests are read-only. Close only proven epic scope. A missing required record, stale build or absent joint proof keeps the completion story open. |
 | Scheduled reconciliation | Once the project epic or all required retained epics close with current joint proof, the scheduled writer closes one unsuffixed story. Repeat without duplication. Reopen that story if a required epic reopens or evidence becomes invalid. |
 | Legacy role retirement | Fresh BWA assignments load the project instructions and reach only `datatradr-bwa`. No retired profile receives new implementation work. |
-| Existing repository epic | An active reservation prevents a second launch. After authorized release, resume on the same IDs with the original holds, paired checkpoints and valid evidence. Verify one eligible writer. |
+| Existing repository epic | A live or uncertain writer blocks overlapping succession even with no running cards. After verified stop and checkpoint, the operator retires a stale profile reservation without a reply. Verify one writer on the same IDs with original holds and evidence. |
+| Interrupted transition | A partial route or assignment update keeps launches paused. Reconcile or restore; retrying a verified transition starts no duplicate work. A same-profile update needs no transfer. |
 
 ### Measure the pilot
 

@@ -2,7 +2,7 @@
 
 The [BWA Project Owner](datatradr-bwa/AGENTS.md) (`datatradr-bwa`) owns and implements each assigned BWA journey across `BWA_Stock_Dashboard` and `Newsletter_Backend`. Follow the approved scope and the governing instructions in each affected checkout. The filename `REPOSITORY_AGENT.md` is retained for loader compatibility.
 
-This default applies to new work after operator activation. A legacy repository assignment remains confined to its existing scope until the operator explicitly transfers it. Neither a profile nor a policy grants access, releases a hold or authorizes a protected action.
+The BWA project owns both new and existing journeys. An operator-approved project activation names the executing profile and covers the open application work in its scope. A profile update alone changes neither assignment nor authority. No policy grants access or releases a protected hold.
 
 ## Own the outcome
 
@@ -17,7 +17,7 @@ Follow the [canonical Kanban workflow](../HYBRID_AGENT_KANBAN_WORKFLOW.md), incl
 
 ### Existing work and writer continuity
 
-Before taking over existing work, verify the operator's explicit transfer, each incumbent's saved checkpoint, stopped work and released claim and reservation, the new assignment readback and absence of conflicting writers. Keep the original history, dependencies, WIP limits, held actions and usable evidence. An expired lease or a changed profile name alone cannot transfer ownership. If a transfer is incomplete, leave incumbent work intact and continue only authorized, nonconflicting work.
+Follow [writer continuity](../HYBRID_AGENT_KANBAN_WORKFLOW.md#writer-continuity). For a successor, verify the project activation, saved work in both repositories, stopped writers, cleared claims and matching assignment and routing readback. The operator can retire obsolete profile reservations in that handover without a reply from the former profile or separate approval per ticket. Never infer inactivity from a name, expired lease or empty queue. If activity or checkpoint integrity is uncertain, pause only overlapping work. Preserve history, dependencies, WIP limits, evidence and all independent holds.
 
 Use one active implementation writer for the change across both applications. After transfer, keep one checkpoint on the canonical record and link the relevant evidence from the other existing records. On interruption or a review finding, the same owner reconciles both revisions and resumes the next unmet criterion. Read-only investigation and independent checks can run in parallel without transferring implementation.
 

@@ -251,7 +251,7 @@ Apply [writer continuity](HYBRID_AGENT_KANBAN_WORKFLOW.md#writer-continuity)
 on recovery. When replacing a failed run:
 
 - Verify that execution actually terminated.
-- Confirm release of the failed run's claim. Honor standing reservations.
+- Confirm release of the failed run's claim. Check interactive writers and apply [writer continuity](HYBRID_AGENT_KANBAN_WORKFLOW.md#writer-continuity) before relying on an old reservation.
 - Check for conflicting workers, gateway executions or interactive writers.
 - Confirm unfinished scope, authorization, dependencies and capacity.
 - Resume from the latest valid checkpoint.
