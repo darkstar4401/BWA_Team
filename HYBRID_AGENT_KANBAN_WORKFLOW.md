@@ -16,7 +16,7 @@ Follow the [shared instructions](roles/REPOSITORY_AGENT.md), the applicable inst
 
 For a new journey, use one project epic even if only one repository needs changes. Derive required behavior, repositories and proof from approved scope. Apply the [prerequisite check](#before-creating-dependent-work) before writing any dependent card. Implementation never waits for the completion story.
 
-For existing work, search every state by journey ID and behavior. Continue on the original records. Preserve assignments, IDs, links, valid proof, holds and checkpoints. An active repository assignment stays with its writer until completion or [authorized transfer](#writer-continuity). Never dispatch the same work to a repository profile and the project owner. After transfer, the project owner resumes on the retained records and links joint proof across them. Do not create a replacement epic to migrate a journey.
+For existing work, search every state by journey ID and behavior. Continue on the original records. Preserve IDs, links, valid proof, holds and checkpoints. Follow [writer continuity](#writer-continuity) for changes of executor. Never dispatch the same work to both a repository profile and the project owner. Link joint proof across retained records; do not create a replacement epic.
 
 ## Before creating dependent work
 
@@ -43,9 +43,13 @@ Before implementation planning, apply [reuse before creation](roles/REPOSITORY_A
 
 ### Writer continuity
 
-The project assignment covers the approved work in both BWA application repositories. Verify effective tooling and rights separately for each checkout. You retain ownership through pauses, review and recovery. Check active claims and runs, then compare each affected worktree, HEAD and local changes with the last verified checkpoint. Resume your own work without renewed clearance or cross-session proof of exclusivity. A standing reservation protects the named writer until explicitly released.
+**Ownership belongs to the project.** A profile executes work; its name is not a permanent lock. When instructions or models change under the same executor, check current claims, runs and checkpoints and resume without a new handover. When the executor changes, one explicit operator authorization for the project transition covers both repositories and all in-scope open application cards. No per-ticket sign-off is required. Creating a profile or merging policy is not activation.
 
-Keep one active writer per change. Never launch a second writer, even under the same profile. Only an actual writer conflict, an unexplained checkpoint change or a proposed transfer justifies an ownership hold. Before an authorized transfer, verify that the current writer has stopped, each affected checkpoint is saved and the claim and any reservation have been explicitly released. Reconcile the new assignment, dispatch target and holds by readback before resuming.
+Keep one active writer per change, including interactive sessions. For an authorized transition:
+
+1. Pause affected launches and retries. Confirm successor readiness, rights in each checkout and rollback arrangements. Check claims, workers, interactive sessions and pending writes. Verify prior writers have stopped. An empty queue, expired lease or silence is not proof. Save and verify each worktree, HEAD, staged, unstaged and untracked work, unpublished branches, PRs and pending reviews. Pause only affected changes on conflict, uncertainty or unexplained drift.
+2. The operator clears stopped claims through supported controls and records which obsolete profile reservations the transition supersedes on the original cards. No reply from a retired profile is required. Preserve explicit human restrictions, independent holds, dependencies, evidence and WIP limits. Reconcile current card instructions, assignments, workspaces and dispatch/recovery routes together while launches remain paused. Keep history; do not reactivate archived or held work.
+3. Read back every affected assignment, route, checkpoint and hold. Verify the previous route cannot launch and a fresh session resolves only the authorized project executor. Resume eligible work once. On partial failure, keep affected launches paused and reconcile or restore the saved routing and assignments before resuming. Repeating a verified transition does not start another writer.
 
 Publication-only restrictions, such as a hold on an overlapping PR, do not block authorized local edits or tests. Tool consent is separate from ownership, which grants no additional permissions. WIP limits, protected holds, independent review and approval requirements still apply.
 

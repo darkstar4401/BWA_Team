@@ -55,10 +55,12 @@ A Team merge neither migrates the running instance nor rewrites an existing trac
 2. Validate the project profile from reviewed source in isolation. Verify both sets
    of skills and application checks, an independent reviewer, and resume after
    interruption. Keep existing assignments with their writer until a handoff is authorized.
-3. After the outgoing writer stops and explicitly releases its saved checkpoint,
-   reconcile stale routing and prevent dual dispatch. Enable the new mapping for
-   the approved scope and read it back in a fresh session. Preserve current task IDs
-   and links. Never run full bootstrap as a migration or delete a legacy profile to
+3. Apply [writer continuity](../HYBRID_AGENT_KANBAN_WORKFLOW.md#writer-continuity)
+   once per authorized project transition. Pause affected launches, verify stopped
+   writers and saved work, then reconcile claims, obsolete reservations, existing
+   cards and routes together. Verify one executor before resuming. Do not wait for
+   a retired profile to reply. Never run full bootstrap as a migration or delete a
+   legacy profile to bypass this check.
    bypass this check.
 4. If the new route fails, pause affected launches, save and release the new writer
    safely, restore the verified prior configuration and routing, and recheck ownership.
