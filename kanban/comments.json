@@ -5213,5 +5213,19 @@
   "author": "datatradr-bwa",
   "created_at": 1798747887,
   "body": "Independent local contract check, pair-contract-14_er4x1. Ready when: keep triage pending actual reviewed cleanup and verified serving pair. No implementation handover, release or live requests. Dev notes: Dashboard 044585b81ac2a09d6c6381d827da9002a72c3191 after #108 and Backend 9fc54c5097ae74264083c5586f9ebd144495f7c2. AC2 RED: reused #99 a055440 test_profile_with_holdings_makes_no_metrics_request unchanged against Dashboard staging. Two HTTP 200 populated profile loads still cause two intercepted metrics POSTs via app/auth/routes.py:2503\u20132523,1146. Exit 1, one failure. AC3 RED: reused #177 0a956b6 test_metrics_endpoint_is_removed unchanged; both cases stopped at OpenAPI path still present. Exit 1, two failures. Separate current Backend retirement test on GET and POST for both aliases: four passed, confirming private 410, NOT required 404. All synthetic and network-denied; no skipped assertions counted as passing. AC1/AC4 and all hosted criteria NOT RUN. Tested in temporary exports only, originals verified. Reuse #99 caller correction before #177 provider cleanup, subject to writer and review controls. Existing preflight + portfolio-read and backend request evidence required on actual release; deployment smoke alone insufficient. Evidence: /home/bwa/.hermes/profiles/datatradr-bwa/reports/activation-20261231T193803Z/contract-results.md and pair-source-check.json."
+ },
+ {
+  "id": 746,
+  "task_id": "t_9754a7c9",
+  "author": "default",
+  "created_at": 1798753832,
+  "body": "Portfolio redesign QA intake: reuse this existing four-check retired-metrics cleanup smoke without expanding its acceptance. Broader access, analytics/date QA-013, admin recovery QA-014, usability and independent review are on the dedicated held records listed on the feature epic; persistence remains on its existing record. User authorizes verification-ticket creation only, no source changes, implementation tickets, dispatch or live checks. Latest #745 local RED and actual reviewed serving-pair gate remain; no fix/merge/rollout inferred."
+ },
+ {
+  "id": 747,
+  "task_id": "t_c87ae085",
+  "author": "default",
+  "created_at": 1798753915,
+  "body": "OPERATOR RESOLUTION: User states \"QA-13 is resolved\", referring to QA-013 reporting-date ambiguity in this conversation. Mark this finding resolved; do not retain or restart it as an open defect. Preserve date/freshness regression requirements. Broader financial/parity acceptance remains open and held; QA-014 is unaffected. This records human confirmation, not an independently executed retest or a whole-ticket completion."
  }
 ]
