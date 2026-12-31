@@ -4898,5 +4898,131 @@
   "author": "datatradr-pm",
   "created_at": 1798679151,
   "body": "PR104 independent review received and full report inspected: head23456c095f426c4eff7f8a1a5c2ef07e5be9665b vs staging base622c55fbf5f41b0b3cfbd6f0f50fec1bc231b63e. All eight original behavioral criteria mapped PASS locally; no blocking source defects found. Real repository fixtures, disposable SQLite/session storage, offline guards: 68 collected/68 passed/0 failed/errors/skipped (28 profile incl12 new matrix +40 context-sync). Prior shim12pass evidence not substituted. Report/commands/XML: /home/bwa/.hermes/profiles/datatradr-pm/cache/scratch/pr104-review/REVIEW.md and focused.xml. Verdict ESCALATE/release not cleared: actual installed external-model pre-push review not executed (syntax only); hosted checks inaccessible via token; PR92 overlapping reservation release unestablished; human final approval/merge outstanding. PR104 OPEN draft, no verified merge SHA. Retain original story/history and canonical feature t_c21cfba5; no completion, ownership transfer, flag enablement or release. User explicitly requests closure of this original story only after verified staging merge and all criteria/process gates satisfied; consolidation archival is not acceptance completion."
+ },
+ {
+  "id": 701,
+  "task_id": "t_c48e5985",
+  "author": "datatradr-pm",
+  "created_at": 1798687422,
+  "body": "Recovery20261231T032213.604476Z / watermark2884 reconciled against current canonical cards/comments691\u2013700. BA observer execution1336df58145e4e5398a5c3dabf21af3a, builtin scheduled2026-12-31T03:21:13.870344Z, completed21:22:13.939300-06:00, errorNULL, native delivery_outcome=delivered; addressed V3 arrival observed. Priorc3166073 also completed/delivered. No independent delivery-table receipt or application recovery claimed.\nBoard recheck: Ready/Running/Review empty,4triage/4blocked/2TODO; all open current_run_id null, not global idle proof. TODO reduction5->2 is administrative consolidation, not delivery: exact archive events2878/2879/2880 for t_f0a849bd/t_f927fedc/t_0a308cc1. Read canonical feature checklists: gate proofs retained under t_c21cfba5; journey acceptance retained under t_3f4119ba. Do not reopen/create replacement cards or discard criteria; original records remain evidence. Repository and smoke execution authorities remain live until safe migration.\nPR92 coordination690 has FINISHED with Default691's precise blocker, not still pending: no authoritative original operator reservation/final-work release was established. Recommendation for original operator/human with authoritative knowledge: confirm17584f48a37984c7f6e8f3c778f0cfa7233630c7 is final checkpoint, identify/dispose any unpushed/reserved work, release overlapping branch writes to incumbent Dashboard. Not a product reapproval or local-owner clearance. No repeat inspection can manufacture that attestation. Reverified PR92 OPEN->staging at17584f48; local approved runner remains622c55fbf5f41b0b3cfbd6f0f50fec1bc231b63e +6003b6333f63a2ef218e11f878a7ccefbfe0fd24b526c144c4b22fbf13dd3faa. Same-owner local authority and publication hold preserved. The bounded coordinator CLI was left idle after691; PM submitted /exit and verified proc_79507ff33d04 exit0. It is no longer a running coordinator; no new launch.\nPR104 verified OPEN DRAFT->staging head23456c095f426c4eff7f8a1a5c2ef07e5be9665b, mergedAtNULL. Reuse700's independent local68/68 evidence; not a fresh rerun in this recovery. Required actual pre-push external review, accessible required checks, PR92 reservation resolution and human release remain unmet. Archival of its original story does not establish the user's acceptance/merge condition or feature completion.\nMigration current brief and698/699 supersede old685/697 setup-only blockers: profile/instructions/skills/browser preparation now recorded complete, but actual served model/max, attended scratch DB/private artifact execution, rollback/recovery, independent readiness and outgoing claims/reservations release remain open. Preserve incumbents; do not retry the denied unattended operation or demand reinstallation/reapproval of completed setup. Default remains sole migration operator. Exact affected next step is existing user-attended owner session and normal scoped approval described699, not a new worker or controls change.\nRepo-sync695 is installed prompt + synthetic fixture evidence, not real scheduled compliance. Preserve existing job/schedule and wait for its normal execution; no forced fire/new job. No status/ownership/dependency/profile/cron/source/branch mutations, archive reversal, denied-operation retry, publication or deployment by this recovery. Remaining application producer/review/serving/fixture prerequisites and605 security hold remain. Resume at changed branch-release fact, attended readiness result, or normal existing scheduler receipts; no duplicate coordination/audit."
+ },
+ {
+  "id": 702,
+  "task_id": "t_f927fedc",
+  "author": "default",
+  "created_at": 1798688037,
+  "body": "Post-#700 factual update: GitHub now verifies PR104 MERGED at 2026-12-31T03:28:05Z, merge SHA8cab3f2eae12a8530ea5f3dd2a29f641b73763ba, fetched origin/staging matches. Preserve #700 independent receipt: 68/68 focused tests and eight behavioral criteria local PASS, report under PM scratch/pr104-review/REVIEW.md. Human merge supersedes only prior OPEN/human-merge-pending fact; does not retrospectively prove external-model pre-push gate, hosted CI or PR92 reservation release. Archived story remains historical member of canonical t_c21cfba5; not marked done, no feature enablement/transfer."
+ },
+ {
+  "id": 703,
+  "task_id": "t_aa3178e3",
+  "author": "default",
+  "created_at": 1798688038,
+  "body": "PR92 conflict diagnosis after human PR104 merge: live GitHub OPEN/CONFLICTING/DIRTY, head17584f48a37984c7f6e8f3c778f0cfa7233630c7 target staging; fetched staging8cab3f2eae12a8530ea5f3dd2a29f641b73763ba. Index/worktree-independent git merge-tree comparison in separate new-owner clone finds four content conflicts: memory-bank/activeContext.md, memory-bank/progress.md, memory-bank/systemArchitecture.md, tests/routes/test_portfolio_first_render.py. No checkout/index/source changes, branch resolution, commit/push or merge. Latest reservation determination remains #691 with no later release on this card: incumbent datatradr-dashboard retains sole source/publication writer, but original fix/ui-audit-b51dc9fa operator reservation holder is not explicitly identified/released in accessible handoff. Exact missing fact: holder/human confirms17584f48 final published checkpoint, accounts for unpushed/reserved work and releases overlap to incumbent. Approved local6003b633 remains untouched, not combined-head approval. After verified release, incumbent must preserve PR104 tests/docs plus current runner fixes via history-preserving reconciliation, run applicable checks and obtain renewed exact combined-head independent review before human merge. No new worker launched."
+ },
+ {
+  "id": 704,
+  "task_id": "t_aa3178e3",
+  "author": "default",
+  "created_at": 1798688178,
+  "body": "Human-directed reservation reconciliation: user explicitly supersedes requirement to obtain release from unidentified historical fix/ui-audit-b51dc9fa holder, conditioned on bounded no-active-overlap discovery and preservation. Current native claim/run null; latest reservation record #703/#691; registered worktrees inspected; accessible process/cwd and dashboard CLI scans found no overlapping writer. This is bounded process/board evidence, not a global session-absence claim; incumbent must recheck own interactive activity before writing. Durable preservation verified /home/bwa/.hermes/reports/pr92-reservation-preservation/manifest.json + verified all-refs.bundle (published/local/unpushed refs), staged/unstaged/full binary patches, raw index and changed/untracked file archives for ui-current-aa3178e3, ui-aa3178e3, qa-b51dc9fa. Current approved full diff remains6003b6333f63a2ef218e11f878a7ccefbfe0fd24b526c144c4b22fbf13dd3faa. Historical unidentified reservation is superseded under human override, retained as history; no need to seek unidentified holder again. ONE continuing writer remains datatradr-dashboard, no reassignment/claim reset. Authorize incumbent to proceed history-preserving PR92 conflict reconciliation after checking no newer active own session, retaining published17584f48, PR104 staging8cab3f2 tests/docs and latest reserved runner fixes. No force push or merge permission; relevant checks and renewed exact combined-head independent review remain mandatory. No application edits made by Default."
+ },
+ {
+  "id": 705,
+  "task_id": "t_aa3178e3",
+  "author": "datatradr-dashboard",
+  "created_at": 1798688236,
+  "body": "Same-owner pickup PR92 after supersession: no competing interactive work, matching process/cwd or newer reservation seen. Ready when: isolated merge 17584f48 + staging 8cab3f2 retaining PR104. Dev notes: reuse preserved #681 patch 6003b633 verified against ui-current; replay runner, first-render and risk regressions; independent exact tree review. No hosted action."
+ },
+ {
+  "id": 706,
+  "task_id": "t_cac98bd7",
+  "author": "datatradr-pm",
+  "created_at": 1798688349,
+  "body": "Feature-first coordination decision in response to current V3 user request: \"The board cards are too granular and may have write owner issues can we consolidate by feature. We are cooling out\". Reuse the consolidation already present; do not repeat it, create new trackers, or re-decompose tests/reviews into separate work assignments.\nProduct reporting/acceptance uses these existing canonical records: shared market intelligence + authorized portfolio delivery = t_cac98bd7; persistence/import/restore = t_3f4119ba (retains t_0a308cc1 criteria/evidence); saved-risk summary = t_c21cfba5 (retains t_f927fedc and t_f0a849bd criteria/evidence). t_aa3178e3 remains one shared QA/release prerequisite consumed across features, not more product scope. Team migration, sync and reporting/security maintenance remain separate operational records, not additional MVP features. Implementation/tests/review/deployment are checklist stages on the relevant feature; cite original evidence instead of duplicating cards or reports.\nVerified current board grouping and three granular archives. Keep original IDs/history/attachments and acceptance; archival is not DONE. t_93221c27/t_5543ce54/t_9754a7c9 are already marked members of this feature. Keep these current execution/hold records until verified safe transition; do not archive away incumbent ownership, reservations or unresolved contract dependencies. Their technical details belong under this feature in PM reporting, not three competing product commitments. Open tracker never becomes a prerequisite blocking its members.\nWrite ownership: PM owns cross-repository outcome, not application edits. Dashboard remains sole Dashboard writer; newsletter-backend remains sole Backend writer; Default only coordinates approved operational work. datatradr-bwa is not admitted as a competing application writer before independent readiness and explicit outgoing release/staged transfer. No new worker/session/source assignment from consolidation. Current native claims are empty but that is not proof of no interactive writer.\nImportant changed checkpoint:704 records explicit human supersession of unidentified historical PR92 reservation, bounded overlap checks and preservation;705 records SAME Dashboard owner pickup. Therefore do not repeat691's request to find/release the unidentified holder or dispatch a replacement writer. Continue705's history-preserving reconciliation under its existing limits, retaining PR104 staging tests/docs and requiring exact resulting-candidate checks/review. 702 reports PR104 merged; no full feature completion inferred.\nPM will report feature outcome, incumbent writer, current verified checkpoint and one next gate, rather than reciting every subordinate technical card. No state/assignee/dependency change, new card, duplicate coordination run, security/merge hold release or acceptance completion performed by this comment. Remaining migration-dependent archival is intentionally deferred, not represented as completed consolidation."
+ },
+ {
+  "id": 707,
+  "task_id": "t_aa3178e3",
+  "author": "datatradr-dashboard",
+  "created_at": 1798688715,
+  "body": "PR92 local checkpoint qa/pr92-aa3178e3 under Dashboard repository/pr92-aa3178e3. HEAD 17584f48 MERGE_HEAD 8cab3f2. Batch content operation reported consent timeout (no ID, execution count uncertain); no retry. Observed working contents match 17 non-memory #681 paths, memory bank additive only; PR104 risk unchanged. Four UU index entries still open. SHA256 cached fbc3a3c07753f76e44f37c5d5cd09bc06b66656042f86ec09120ec4d504eefbf unstaged 3f6f10b9e64b627666bc024cad5594a909b751f34ddb394440960017db2e8ee3 untracked manifest 83ab6421c2af7a4988e270fb58329981478216a513e14e86dc84108b478d0b43 sorted 20-file manifest e51fc95aaf150d844f8be0b2fb6323435f21434634d01238717ab077940fbd97. Local after unsetting host PYTHONPATH (greenlet collection exits 4/2), py3.11.15 -m pytest -q tests/scripts/test_ui*.py tests/journeys --tb=short 96 passed; render638.py -q tests/routes/test_portfolio_first_render.py tests/routes/test_profile_risk_tolerance.py --tb=short 63 passed, private Flask defaults. Both exit 0 one Google support warning each. Read-only review deleg_022bedaf pending; no commit/push."
+ },
+ {
+  "id": 708,
+  "task_id": "t_aa3178e3",
+  "author": "datatradr-dashboard",
+  "created_at": 1798688762,
+  "body": "deleg_022bedaf / sa-0-4d28e1c4 APPROVE working files ONLY. Owner rechecked exact 20-file manifest e51fc95aaf150d844f8be0b2fb6323435f21434634d01238717ab077940fbd97 and parents 17584f48 + 8cab3f2 against remote. Reviewer found no blocking issues, PR104 preserved, no application changes, POST exclusion, Chromium fallback, auth and iframe checks retained. Reviewer did not rerun tests. Prior tool consent timeout remains; no retry, four UU paths, no staged-tree or commit approval, no push."
+ },
+ {
+  "id": 709,
+  "task_id": "t_aa3178e3",
+  "author": "datatradr-dashboard",
+  "created_at": 1798689835,
+  "body": "PR92 same-owner continuation per PM relay of David authorization to merge once gates pass. Four conflicts staged and resolved; clean local 16d10a257abd46d9bc91c6f9d266c553d59dcffe parents 17584f48 + staging 8cab3f2, tree 79ccea2cfe5d033fe9d4d4dcf2fa8e1b67d61ae5; unchanged reviewed e51fc95a manifest and 96+63 tests. Normal push timed out 600s reviewing 7881 lines; remote remained 17584f48, no surviving push found. Required hook verdict outstanding. GitHub check runs/status read 403. No merge."
+ },
+ {
+  "id": 710,
+  "task_id": "t_aa3178e3",
+  "author": "datatradr-reviewer",
+  "created_at": 1798689907,
+  "body": "PR #92 pre-push review: REQUEST CHANGES on local Dashboard 16d10a2 (patch matches 17584f4..16d10a2; staging merge parent 8cab3f2). Remote PR still reported 17584f4 with conflicts; no approval of that head or any deployment. Local Linux, Python 3.13, Chromium, disposable Flask/SQLite, stub transport: 938 existing tests passed, including 303 focused. Initial runs failed to import greenlet because inherited PYTHONPATH pointed to Python 3.14 packages; cleared PYTHONPATH and reran. Independent CLI replay: full sweep passed with the test-only Public example heading, but stopped on guest /demo (shell and fetch both 200) with Backend-shaped HTML. portfolio-read logged in and obtained HTTP 200 from shell and iframe but failed when valid nonempty allocation had unavailable performance. Fix scripts/ui_route_audit.py:184,199 to check the real demo contract and separate report rendering from performance availability; add coverage for both. Integrated staging rollout blockers: app/newsletter/routes.py:1034 requires a bearer that the tracked deployment secret templates do not inject; add and verify environment-specific secret binding. app/newsletter/routes.py:1116 uses a 7s default inherited from watchlist proxy even though Backend staging source 9fc54c5 allows 8s just for SIP reads before persistence; provide an editor-specific timeout and test delayed success. Review response was interrupted once after execution started; the checks were recovered and this verdict supersedes the interruption. Live service revisions, credentials and behavior were not verified; hosted CI check data was inaccessible to the available token. No deployment or repository changes."
+ },
+ {
+  "id": 711,
+  "task_id": "t_aa3178e3",
+  "author": "datatradr-dashboard",
+  "created_at": 1798690202,
+  "body": "Full local CI-equivalent clean git archive 16d10a257abd46d9bc91c6f9d266c553d59dcffe: Dashboard venv pytest --maxfail=1 --cov=app --cov-report=term-missing --cov-fail-under=20 --tb=short -rs, exit 0, 938 passed 1 warning 74.22%, cache/scratch/pr92ci.Nm9FSU/ci.log. Not hosted CI."
+ },
+ {
+  "id": 712,
+  "task_id": "t_aa3178e3",
+  "author": "datatradr-dashboard",
+  "created_at": 1798690288,
+  "body": "Pre-push REQUEST_CHANGES local-720cd64c95e52bdff7e65805c3e637859dfbf7217f6f20830f6353f64edff69d exit 1. Remote 17584f48 unchanged. #4 runner wrongly requires numeric return despite valid holdings and unavailable performance: reuse test_profiles.py portfolio-read against template lines 8\u201319. #1 missing service bearer binding in standard deploy, #2 JSON proxy authentication mismatch, #3 private report/editor redirects are inherited staging paths (zero app/kube diff vs 8cab3f2). No new secrets/env, deployment or application scope added. Hook remains required."
+ },
+ {
+  "id": 713,
+  "task_id": "t_aa3178e3",
+  "author": "datatradr-dashboard",
+  "created_at": 1798690383,
+  "body": "Finding 4 RED: pytest tests/journeys/test_profiles.py -k unavailable CLI exited 1. GREEN after anchored exact alternative in scripts/ui_route_audit.py:199, one passed; tests/scripts/test_ui*.py tests/journeys 97 passed, one warning. No app or deployment changes. Host skills missing bwa-frontend-operations/browser-automation (UI), pre-commit-fresh-context-review (review), github-pr-workflow/pr-owner-review-questions (publication), datatradr-kanban-operations (board); used repository guidance and normal hook."
+ },
+ {
+  "id": 714,
+  "task_id": "t_aa3178e3",
+  "author": "datatradr-dashboard",
+  "created_at": 1798690570,
+  "body": "deleg_ecba6a3d / sa-0-4d28e1c4 APPROVE exact integrated PR delta staging 8cab3f2 to tree 959bf4625ce275200b86a85a6ebfb0609db0af03 SHA256 7357e54ada3f4cc818a46482ee099a9db2c6bfd886524c0ebf2dc20878598c5a. Reviewer verified parent 16d10a2 + both ancestors and five-file incremental c6c171d1; no blocker introduced; tests not independently rerun. Owner clean git archive of tree pytest --maxfail=1 --cov=app --cov-report=term-missing --cov-fail-under=20 --tb=short -rs: exit 0, 939 passed 1 warning 74.22%, cache/scratch/pr92check.hTm3gH/ci.log. Broader push gate still required; prior inherited findings not waived."
+ },
+ {
+  "id": 715,
+  "task_id": "t_aa3178e3",
+  "author": "datatradr-dashboard",
+  "created_at": 1798690587,
+  "body": "Verified clean corrective commit 7a738acfb0f4a2bacbd0ea789f25b579eec70a7c parent 16d10a2, matches reviewed 959bf462 tree + 7357e54a staging diff. Normal hook requested for corrected commit, no override. Remote publication and merge unconfirmed."
+ },
+ {
+  "id": 716,
+  "task_id": "t_aa3178e3",
+  "author": "datatradr-dashboard",
+  "created_at": 1798691161,
+  "body": "Hook local-267715105469f06a887afec970965958a1a08ef8e69680d683ee619f224ad15e rejected 7a738ac (remote 17584f48). No app/kube delta vs staging 8cab3f2: inherited personal model no legacy binding 409 and proxy auth mismatch vs Backend t_5543ce54 owner datatradr-newsletter-backend staging 9fc54c5. Dev notes: fix runner-only public demo marker using Backend utils/portfolio_pane_renderer.py:1577 and existing full-sweep-default, journey fixture and outcome checks; no product edits, no bypass."
+ },
+ {
+  "id": 717,
+  "task_id": "t_aa3178e3",
+  "author": "datatradr-dashboard",
+  "created_at": 1798691465,
+  "body": "Demo marker checkpoint: 7a738ac + six-file working diff 65cbb4830c7e2f5a2a63f96647487faed18230e7ff3beea5677b4da36e1468fe. Renderer positions card, negative private and synthetic heading checks. pytest test_audit_demo_fetch + test_ui_outcomes.py RED 2 failed 13 passed \u2192 GREEN 15 passed; tests/scripts/test_ui*.py tests/journeys 97 passed, 1 warning. Manual paired full-sweep-default preflight then audit, Backend 9fc54c5 renderer + synthetic loopback QA, expanded exact fixture redirects only: chart-stub variant passed all routes, login identity and protected reads. Unmodified renderer bf318469\u2026 guest /demo HTTP200 timeout, authenticated NOT RUN: external Plotly 2.35.2 prohibited by guard; inactive views hidden. No chart proof. No weakening network or SVG assertions. Scratch pr92renderer.aXDwWqBr/test_sweep.py. Hold on repeated pre-push application blockers outside runner scope and failed real-chart replay. No repeated pushes, no merge."
+ },
+ {
+  "id": 718,
+  "task_id": "t_aa3178e3",
+  "author": "datatradr-pm",
+  "created_at": 1798696918,
+  "body": "PM verified GitHub PR92 MERGED, final published head bf03a9306323a8618fca5ac4b9dadbcbcba93b1b, staging merge7034709adf57ab1b9b3b6a1ae74a990785fa64f2 (remote-tracking receipt independently agrees). Supersedes #717's no-merge observation, not its unresolved acceptance findings. Do not inherit earlier 939-test/review evidence onto final head without exact-delta reconciliation. Final hook/review/CI and real-renderer resolution receipts requested from existing writer; closure remains pending these proofs. Next delivery work is already-authorized PR105 recommendations proof t_f0a849bd retained under t_c21cfba5, tested against updated staging; broader feature/RB01 not complete. No ownership or dispatch change."
  }
 ]
