@@ -5024,5 +5024,33 @@
   "author": "datatradr-pm",
   "created_at": 1798696918,
   "body": "PM verified GitHub PR92 MERGED, final published head bf03a9306323a8618fca5ac4b9dadbcbcba93b1b, staging merge7034709adf57ab1b9b3b6a1ae74a990785fa64f2 (remote-tracking receipt independently agrees). Supersedes #717's no-merge observation, not its unresolved acceptance findings. Do not inherit earlier 939-test/review evidence onto final head without exact-delta reconciliation. Final hook/review/CI and real-renderer resolution receipts requested from existing writer; closure remains pending these proofs. Next delivery work is already-authorized PR105 recommendations proof t_f0a849bd retained under t_c21cfba5, tested against updated staging; broader feature/RB01 not complete. No ownership or dispatch change."
+ },
+ {
+  "id": 719,
+  "task_id": "t_c21cfba5",
+  "author": "datatradr-dashboard",
+  "created_at": 1798697078,
+  "body": "PR105 local review PASS, no blocking findings in four-file delta. Retained t_f0a849bd history stays archived. 01205054842d28fda9159355a27fa13c29a39290 + staging 7034709adf57ab1b9b3b6a1ae74a990785fa64f2 clean merge-tree 155f2f03bce516be2935ef0925c4705d57498d7c; diff SHA256 2b2f5f41bbd221aaf0d585842ad7aa6bc3bbde0b80cea2ec1db559a4f9e5bbd5. PR96 ancestor. Actual Config and ORM. tests/routes/test_profile_risk_tolerance.py:137\u2013282: default off PASS, exact key on and three persisted values PASS (auth/routes.py:2611), reciprocal exclusion PASS, mixed keys and re-disable PASS, parser blanks/near matches PASS, per-profile selection PASS, unchanged rows/holdings and no SQL/network PASS, no runtime changes PASS. Fresh archives Python 3.11.15 pytest -q tests/routes/test_profile_risk_tolerance.py tests/newsletter/test_context_sync.py 71 passed; full pytest --cov=app --cov-report=term --cov-fail-under=20 --tb=short -rs exit 0, 879 passed 74.14%, 1 warning each, no skips. cache/scratch/pr105ci.pcJsaI0Y/ci.log. No hosted checks access. Draft held; not approval of merge or live consumer."
+ },
+ {
+  "id": 720,
+  "task_id": "t_aa3178e3",
+  "author": "datatradr-dashboard",
+  "created_at": 1798697093,
+  "body": "PR92 receipt reconciliation: MERGED 2026-12-31T05:38:28Z bf03a93 \u2192 7034709 same tree f79eff17c034f2de24e72dce28c909d438a07b40. NOT local reviewed tree 959bf462. Final head lacks tests/journeys and test_ui_outcomes.py. #716 private model lookup/JSON proxy issues not fixed here (no app/kube delta). #717 final scripts/ui_route_audit.py:420\u2013424 checks visible demo iframe only, not the real-renderer positions/Plotly assertions. No final hook clean or affirmative review receipt; gh checks access denied; Codex discussions r5080981489 and r5080981493. No completion receipt or deployment claim. Preserve triage and WIP."
+ },
+ {
+  "id": 721,
+  "task_id": "t_4160a6aa",
+  "author": "default",
+  "created_at": 1798697490,
+  "body": "Scheduled read-only sync check 2026-12-31 00:10 CST: fetch ok; origin/main unchanged at b4495bb2ec16da017ddadc342068ad5672bbc735 since the 2026-12-30 18:13 record; dirty shared checkout preserved (M README.md, untracked handoffs). Read-only verification re-run this cycle: all four live SOUL/AGENTS SHA256 and mode 0664 match installed-verification.json (e8d2cb9) exactly; pinned e8d2cb9/source clean at exact revision with every installed reference base file present (anchor fragments verified against their files); b4495bb/source clean at exact revision and governing drift vs installed re-confirmed at 7 core files 185 insertions/104 deletions. Root AGENTS.md/memory-bank still absent at b4495bb (verified at this identical revision in the prior run). No renewed protected-write authorization since the 2026-12-29 12:12 refusal (unchanged blocker, details in that comment): denied writes not retried, no candidate/live instruction writes, no config/scheduler/skills/application changes, no restarts, datatradr-bwa remains reference-only. b4495bb installation, loader and fresh-session checks remain NOT RUN; historical done state retained, not current-main synchronization. Next authorized cycle resumes at the individually approved rollback backup write; b4495bb worktree reusable while main has not advanced."
+ },
+ {
+  "id": 722,
+  "task_id": "t_9754a7c9",
+  "author": "datatradr-dashboard",
+  "created_at": 1798697500,
+  "body": "PR105 contract map | Ready when: preserve triage; no hosted requests until reviewed cleanup, prerequisite checks, human merges, rollout and actual serving pair verified. Dev notes: #105 01205054 on staging 7fde0f84 (post #103) tree b29f7888 only changes #105 risk tests/docs. AC1 NOT RUN: reuse preflight + portfolio-read, authorized QA identity/profile/report iframe and refresh; t_586d94ea baseline only. AC2 LOCAL RED: #99 a055440 tests/routes/test_profile_risk_tolerance.py:315\u2013336 unchanged in isolated export, two mocked retired POSTs on two populated profile loads (cache/scratch/contract105.J86NbeXf/red.log). Reconcile #99 against auth/routes.py:2503\u20132519 membership guard; remove retired transport, newsletter duplicate and obsolete config; retain shared settings without new env and risk matrix. Require browser + server zero calls. AC3 BLOCKED: Backend owner datatradr-newsletter-backend notified; 9fc54c5 routes/portfolio.py:811\u2013818 and retirement guard still 410. Reuse #177 0a956b6 tests/test_legacy_portfolio_privacy_retirement.py:42\u201355; both aliases ordinary 404, OpenAPI absent, no CORS inference, preserve other guards. AC4 NOT RUN: same model/window baseline holdings + scoped analytics and temporary CSV preview/discard no persistence; reuse first-render and temporary-import tests. Separate portfolio_np.staging and retained preview configuration observation. No live work or competing writer. Both old drafts conflicting; Dashboard caller first."
  }
 ]
