@@ -70,12 +70,12 @@ from the Team root with PyYAML available for isolated regression checks.
 ## Nightly technical-debt sweeper (source first, opt-in)
 
 The complete [master policy](nightly-debt/prompt.md) covers both application
-repositories, SAFE_PR (at most one PR per repository per local night), mandatory
+repositories, read-only audit and recommendations for Codex, mandatory
 memory-bank assessment, evidence, immutable measured baseline, stable finding IDs,
 30-day detailed-run retention and compact permanent history. Historical audit
 numbers are not seeded: missing history is N/A. All generated state stays outside
 **all** Git repositories, including Team. The policy drives the agent; metrics,
-retention, PR limits and Kanban reconciliation are not deterministic enforcement
+retention, read-only conduct and Kanban reconciliation are not deterministic enforcement
 by the installer. No application cleanup is performed by bootstrap.
 
 `nightly_debt.py` installs one **paused** native Hermes cron job named
@@ -85,7 +85,7 @@ scheduler is added. Local timezone is an explicit operator choice, e.g.
 `America/Chicago` (DST-aware, not fixed CST). Native cron determines DST skipped
 or repeated wall-clock occurrences; missed runs are not backfilled. At launch the
 runner freezes the calendar-date night identifier in the configured zone and
-passes it to publication deduplication, branch names and register/report keys.
+passes it to register and report keys.
 
 After the governing PR is merged, verify its merge revision in fetched
 `origin/main`, use a clean merged Team checkout and run **only** this stage:
@@ -104,8 +104,8 @@ Use the installed Hermes interpreter with its existing dependencies, not an
 application venv; preserve its symlink path (resolving it loses the venv). An
 existing Linux systemd user manager and `systemd-run`/`systemctl` are required for
 crash-independent local supervision. No dependencies are installed. Both application paths must
-resolve to repository roots with the expected GitHub origins; the prompt fetches
-and verifies staging before edits, never silently uses a stale primary checkout.
+resolve to repository roots with the expected GitHub origins; the audit checks
+remote staging against available objects without editing application checkouts.
 Installer verifies clean merged bootstrap source itself and refuses profile homes.
 For a separately authorized blank-client **whole** bootstrap, the optional fifth
 stage is selected by `BWA_INSTALL_NIGHTLY_SWEEPER=1` with `BWA_HERMES_PYTHON`,
@@ -133,7 +133,7 @@ never initializes or repairs a board. Missing, archived or unverified access
 produces only a BLOCKED read-only preflight report, with no agent/application
 work. A verified worker also pins the board environment; the prompt requires
 `hermes kanban --board bwa-rb01` on every operation and renewed reconciliation
-before application writes. Mutable current-board selection is never authority.
+before reporting findings. Mutable current-board selection is never authority.
 
 ### Runtime supervision and limits
 
@@ -180,13 +180,13 @@ policy-resolution errors fail closed before model startup. These internal native
 fixture suite and paused acceptance after a Hermes upgrade. The prompt prohibits detached tools,
 remote execution and supervision edits. Existing approved shell commands and file
 permissions still determine authority; no `--yolo` or approval bypass is added.
-A missing approval/check blocks the affected remediation. Default memory is not
+A missing approval/check blocks the affected verification. Default memory is not
 loaded; application memory-bank review is explicitly mandatory in the prompt.
 
 ### Activation, verification and rollback
 
 Source tests do **not** establish unattended model access, skill availability,
-application validation, report accuracy or maintenance acceptance. After merge,
+application validation, report accuracy or audit acceptance. After merge,
 installation/readback still leaves the job paused. The operator must inspect the
 actual runtime configuration, native script timeout, tool/approval access and
 required skills, and authorize an initial real sweep separately. Keep recurrence

@@ -80,8 +80,8 @@ Repository-relative paths in the entries below resolve within the named pinned a
 
 - **Implementation:** [bootstrap runbook](bootstrap/README.md#nightly-technical-debt-sweeper-source-first-opt-in), `bootstrap/nightly_debt.py`, complete `bootstrap/nightly-debt/prompt.md`, and local `run.py` supervisor.
 - **Trigger/environment:** native Hermes cron `0 2 * * *`, explicit operator-selected IANA zone, default profile, Linux and existing Hermes Python. Opt-in init-bash stage; installer requires merged clean bootstrap source and creates paused. No live schedule activated by source publication.
-- **Side effects:** authorized future sweeps can fetch, create isolated worktrees and canonical maintenance records, edit safe application debt and open at most one PR/application/night after normal gates. Never merge/deploy or run live provider/DB/Kubernetes tests. All generated inventories/registers stay external to Git.
-- **Evidence/limits:** offline fixtures exercise isolated native cron creation, repeat/conflict/failure readback and local process lock/deadline/descendant termination. Policy-driven audit quality, stable register updates, PR limits, skill access and unattended maintenance still need an authorized post-merge real run. Native inactivity timeout is not the wall-clock cap; the local supervisor owns the worker and fences interrupted runs. See the runbook for supervision and remote-side-effect limits.
+- **Side effects:** The prompt limits writes to the external audit register and reports. Inspect staging, PRs and Kanban read-only. Return findings for Codex. No application edits, publication, dispatch, deployment or live provider/DB/Kubernetes tests.
+- **Evidence/limits:** offline fixtures exercise isolated native cron creation, repeat/conflict/failure readback and local process lock/deadline/descendant termination. Policy-driven audit quality, stable register updates, read-only behavior, skill access and unattended audit quality still need an authorized post-merge real run. Native inactivity timeout is not the wall-clock cap; the local supervisor owns the worker and fences interrupted runs. See the runbook for supervision and remote-side-effect limits.
 
 ### Dated runtime findings
 
@@ -120,7 +120,7 @@ Use the live board, not this dated list, for authority and claims. No task statu
 
 ### Source-first application gate
 
-1. Record confirmed policy/tooling changes in Team commits and an open PR, or reconcile matching live task briefs without releasing their holds. Application fixes remain with their existing repository owners; this Team PR does not implement them.
+1. Record confirmed policy/tooling changes in Team commits and an open PR, or reconcile matching live task briefs without releasing their holds. Codex owns application fixes subject to existing claims and holds; this Team PR does not implement them.
 2. Human review and merge remain required. Verify the actual PR merge revision and its inclusion in fetched `origin/main`; never install the unmerged candidate or assume an old baseline is the requested update.
 3. After merge, apply only reviewed scoped policy through normal protected-write approval, with drift-checked originals and rollback copies. Preserve active work, models/providers/tools/credentials/schedules and existing application holds. Never run the entire bootstrap as a profile reload.
 4. Verify installed bytes, complete resolvable shared/role references, actual application-cwd loader behavior and non-mutating fresh-session loading separately. Report missing skill availability and behavioral evidence honestly. A protected-write denial stops that write, not independent read-only verification; no alternate writer bypass.

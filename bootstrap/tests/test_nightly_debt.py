@@ -237,7 +237,13 @@ class InstallerTests(unittest.TestCase):
             expected = installer.command(['git', '-C', self.settings['team'], 'show',
                                           self.settings['source_sha'] + ':' + path]) + '\n'
             self.assertEqual((bundle / 'team' / path).read_text(), expected)
-        self.assertIn('${POLICY_ROOT}', (bundle / 'prompt.md').read_text())
+        prompt = (bundle / 'prompt.md').read_text()
+        for value in ('${POLICY_ROOT}', 'read-only audit', 'Codex owns remediation',
+                      'hermes kanban --board bwa-rb01', *(self.settings[key] for key in
+                      ('backend', 'dashboard', 'state'))):
+            self.assertIn(value, prompt)
+        self.assertNotIn('SAFE_PR', prompt)
+        self.assertNotIn('Create small maintenance pull requests', prompt)
 
     def test_profile_home_detection_allows_nested_scratch(self):
         from types import SimpleNamespace
