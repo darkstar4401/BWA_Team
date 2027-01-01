@@ -23,10 +23,10 @@ A zero exit matches local reporting configuration and file checks only. It canno
 Use the existing runtime tools to answer the following. Record only material gaps, responsible owners and evidence on the existing tracker within your authority.
 
 - **Reporting path first.** Confirm the job ID, owner, cadence, enabled state, next occurrence, current prompt, actual normal and failure destinations and recovery notification path. Privately inspect the existing job history. The two delivery settings can agree and still point to the wrong room.
-- **Setup separately.** The helper reports file presence only. Verify actual loaded policy and provider readiness without secret values. Check Dashboard and Backend checkout revisions, terminal, browser and isolated database access, application skills, independent review, WIP and writer continuity. Confirm the hourly watcher, four-hourly snapshot and existing recovery path against recent receipts. Report a configured but unobserved path as unverified. Keep the current writer and all holds, including collector and profile restrictions in #605 and #611 unless explicitly superseded. Unrelated migration and application releases do not gate this cycle.
+- **Setup separately.** The helper reports file presence only. Verify actual loaded policy and provider readiness without secret values. Check Dashboard and Backend checkout revisions, terminal, browser and isolated database access, application skills, independent review, WIP limits. Confirm the hourly watcher, four-hourly snapshot and existing recovery path against recent receipts. Report a configured but unobserved path as unverified. Keep all holds, including collector and profile restrictions in #605 and #611 unless explicitly superseded. Unrelated migration and application releases do not gate this cycle.
 - **Fresh or incomplete client.** Locate the authoritative installation before proposing a repair. Never run the bare bootstrap on an existing installation. Only an explicitly authorized blank installation uses the [fresh setup and migration guide](https://github.com/darkstar4401/BWA_Team/blob/5d5f01611757dcf0caf88b502e361e3be3ff808e/bootstrap/README.md). Configure and verify missing prerequisites under their existing grants. Never provision duplicate jobs or trackers. If the authoritative job is missing, reconcile its last receipt and owner before any separately authorized recovery.
 
-For each missing setup prerequisite, complete the authorized setup and verify it in a fresh, isolated session. Before any permitted change, save the relevant prior settings and rollback path privately. Preserve effective team capacity and the current writer. Separate remaining setup gaps from the reporting result. Never use live assignments to test recovery or role changes.
+For each missing setup prerequisite, complete the authorized setup and verify it in a fresh, isolated session. Before any permitted change, save the relevant prior settings and rollback path privately. Preserve effective team capacity. Separate remaining setup gaps from the reporting result. Never use live assignments to test recovery or role changes.
 
 Use these readback commands where supported in the appropriate installed profile.
 
@@ -41,7 +41,7 @@ hermes cron runs aba7bb5e33ae
 hermes --profile datatradr-bwa skills list
 ```
 
-If the next ordinary run is pending, verify that the existing owner will pick up the result or failure notification. If the installed workflow cannot resume this assignment, identify the gap and obtain a confirmed handoff through the existing authorized route. Do not assume that a scheduled report also schedules the decision.
+If the next ordinary run is pending, verify that the reporting process captures the result or failure notification. If the installed workflow cannot resume this assignment, identify the gap and record the next check. Do not assume that a scheduled report also schedules the decision.
 
 ## 3. Run the first incomplete step
 

@@ -113,7 +113,7 @@ are true:
 - The failure has not already been resolved.
 - No existing task, branch, PR or active worker covers the correction.
 - The correction cannot reasonably be completed within the original
-  task by its existing owner.
+  task.
 - A separate task is necessary because of a real ownership,
   execution or dependency boundary.
 - The correction is authorized under existing scope and permissions.
@@ -193,7 +193,6 @@ At each recovery cycle inspect:
 
 - Current execution state and actual workers.
 - Latest task runs and outcomes.
-- Claims, ownership and interactive reservations.
 - Dependencies and release conditions.
 - Current branches and PRs.
 - Test and review findings.
@@ -205,7 +204,6 @@ Maintain:
 
 - One canonical task per outcome.
 - One accountable owner per task.
-- One active writer per change.
 - Maximum two concurrent team workstreams.
 - Parallel execution only for independent, non-conflicting work.
 
@@ -247,12 +245,11 @@ Examples:
 - Lost worker process.
 - Recoverable infrastructure interruption.
 
-Apply [writer continuity](HYBRID_AGENT_KANBAN_WORKFLOW.md#writer-continuity)
-on recovery. When replacing a failed run:
+When replacing a failed run:
 
 - Verify that execution actually terminated.
-- Confirm release of the failed run's claim. Check interactive writers and apply [writer continuity](HYBRID_AGENT_KANBAN_WORKFLOW.md#writer-continuity) before relying on an old reservation.
-- Check for conflicting workers, gateway executions or interactive writers.
+- Confirm release of the failed run's claim.
+- Check for conflicting runs or gateway executions.
 - Confirm unfinished scope, authorization, dependencies and capacity.
 - Resume from the latest valid checkpoint.
 - Retry at most once per failed execution ID within the applicable
@@ -274,7 +271,7 @@ Examples:
 
 Action:
 
-- Return the failure to Codex under the existing writer continuity rules.
+- Return the failure to Codex.
 - Preserve the original task and execution context.
 - Require the smallest reproducible failing test.
 - Codex implements the minimum correction.
@@ -422,7 +419,7 @@ If the same failure recurs without a material change:
 - Correct the existing task or escalate the specific remaining
   external constraint.
 
-Never create another task, change owners or reset retry counters
+Never create another task or reset retry counters
 merely to escape a previous failure.
 
 Never allow incident triage itself to generate an expanding backlog.
@@ -468,8 +465,7 @@ unverified mandatory acceptance criterion.
 Codex designs, implements and tests application changes and fixes.
 Hermes enforces scope, tracks eligible work and investigates incidents,
 records reproducible findings and verifies staging independently.
-Resume from the last verified result. Keep existing assignments and
-explicit continuous-improvement responsibilities until authorized transfer.
+Resume from the last verified result.
 
 The authorized operator or orchestrator retains board and dispatch powers
 within existing permissions. Infrastructure and release operations stay with
@@ -580,7 +576,7 @@ The operational mechanism is effective when:
 - Genuine blockers have an owner and an explicit release condition.
 - Previously resolved decisions do not remain execution blockers.
 - Recovery actions are verified rather than merely requested.
-- Team WIP and single-writer ownership are preserved.
+- Team WIP limits are preserved.
 - Required delivery evidence is maintained.
 - No protected authorization boundary is bypassed.
 - Routine healthy operation produces no unnecessary conversation.

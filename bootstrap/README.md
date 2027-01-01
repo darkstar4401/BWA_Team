@@ -50,19 +50,13 @@ Kanban, configuration or schedules. The scoped nightly-only entry point stays se
 A Team merge neither migrates the running instance nor rewrites an existing tracker.
 
 1. For a separately authorized migration, record the actual loaded policy, roster,
-   routing, active claims, reservations, both worktrees, pending review, holds and
+   routing, both worktrees, pending review, holds and
    rollback settings. Preserve unrelated jobs, approved recipients and credentials.
 2. Validate the project profile from reviewed source in isolation. Verify both sets
    of skills and application checks, an independent reviewer, and resume after
-   interruption. Keep existing assignments with their writer until a handoff is authorized.
-3. Apply [writer continuity](../HYBRID_AGENT_KANBAN_WORKFLOW.md#writer-continuity)
-   once per authorized project transition. Pause affected launches, verify stopped
-   writers and saved work, then reconcile claims, obsolete reservations, existing
-   cards and routes together. Verify one Codex writer and independent Hermes QA routing before resuming. Do not wait for
-   a retired profile to reply. Never run full bootstrap as a migration or delete a
-   legacy profile to bypass this check.
-4. If the new route fails, pause affected launches, save and release the new writer
-   safely, restore the verified prior configuration and routing, and recheck ownership.
+   interruption.
+3. Never use full bootstrap for migration. If routing fails, pause affected
+   launches and restore the verified configuration and routes.
 
 Run `python3 -m unittest discover -s bootstrap -p 'test_project_bootstrap.py'`
 from the Team root with PyYAML available for isolated regression checks.

@@ -71,7 +71,7 @@ execution/delivery retries and execution-ID post deduplication. The scripts do
 not monitor acknowledgments or guarantee exactly-once action; a process failure
 between local publication and stdout can leave emission uncertain. Reconcile
 native execution/room evidence before any retry decision. No notification grants
-extra authority or releases a hold. Dashboard and Backend retain their writers.
+extra authority or releases a hold.
 
 ## Historical activation record (2026-12-14; superseded routing)
 
@@ -152,7 +152,7 @@ action or deferral, owner, expected effect and recheck date (`t_1d03ee68` §5).
 
 ## Operating limits and rollback
 
-Keep one implementation writer. Only humans merge PRs; `default` owns the live
+Only humans merge PRs; `default` owns the live
 switch. Both jobs are **report-only**: no autonomous board changes, blocking,
 reassignment, dispatcher edits or provider calls. Preserve the safety text and
 PM-only routing, including in dynamic fields. The reporter reads one consistent,

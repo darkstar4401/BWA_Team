@@ -419,7 +419,7 @@ class PreservedShapeTests(FixtureBase):
         self.assertIn("triage: 0 (none)", out)
         self.assertIn("todo: 2 (t_a, t_c)", out)
         self.assertIn("Read-only observation, not authorization.", out)
-        self.assertIn("Preserve single-writer ownership,", out)
+        self.assertIn("Preserve dependencies, human/security holds", out)
 
 
 class DwellReuseTests(FixtureBase):

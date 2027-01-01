@@ -6,8 +6,8 @@
 
 1. **Establish scope.** Resolve the approved product revision, actors, examples, invariants, exclusions, priority and target. Identify the affected BWA applications. Include newly discovered work necessary to deliver the approved outcome. Record separate product outcomes outside the epic. Reconcile existing cards, branches, commits, PRs and evidence before creating new work.
 2. **Plan and execute directly.** Codex investigates, implements, tests and fixes on the canonical card. Do not automatically decompose or recreate manually archived work. Separate corrective work only under [all §3 conditions](CONTINUOUS_MVP_DELIVERY.md#3-absolutely-no-automatic-decomposition) after a documented failure. No specialist handoff or routine reapproval. If a criterion already passes, prove it and move on.
-3. **Use one project epic for each new journey.** Search all states by journey ID and behavior before creating `User Journey #X - BWA`. Follow the [record and transfer rules](HYBRID_AGENT_KANBAN_WORKFLOW.md#records-for-one-journey) for existing work. Keep the deliverable, affected repositories, observable acceptance evidence, prerequisites and next action on the same card. Keep dependent outcomes on the epic until the [prerequisite check](HYBRID_AGENT_KANBAN_WORKFLOW.md#before-creating-dependent-work) passes. Apply it before creating a card in any state. The epic never blocks its own tasks. Keep intake non-dispatching until readback confirms IDs, owner, scope, dependency direction, holds and eligibility. Reconcile partial writes before retrying and report missing authority or unconfirmed writes.
-4. **Follow the behavior across both applications.** Trace the actual caller, handler and persistent state. Record the contract, expected behavior, compatible revisions and joint check once. Codex fixes either side as required, runs independent checks concurrently where supported and checks the integration before independent Hermes QA. Keep [one active writer per change](HYBRID_AGENT_KANBAN_WORKFLOW.md#writer-continuity). Respect the existing WIP limits and continue unaffected work.
+3. **Use one project epic for each new journey.** Search all states by journey ID and behavior before creating `User Journey #X - BWA`. Follow the [record rules](HYBRID_AGENT_KANBAN_WORKFLOW.md#records-for-one-journey) for existing work. Keep the deliverable, affected repositories, observable acceptance evidence, prerequisites and next action on the same card. Keep dependent outcomes on the epic until the [prerequisite check](HYBRID_AGENT_KANBAN_WORKFLOW.md#before-creating-dependent-work) passes. Apply it before creating a card in any state. The epic never blocks its own tasks. Keep intake non-dispatching until readback confirms IDs, owner, scope, dependency direction, holds and eligibility. Reconcile partial writes before retrying and report missing authority or unconfirmed writes.
+4. **Follow the behavior across both applications.** Trace the actual caller, handler and persistent state. Record the contract, expected behavior, compatible revisions and joint check once. Codex fixes either side as required, runs independent checks concurrently where supported and checks the integration before independent Hermes QA. Respect the existing WIP limits and continue unaffected work.
 5. **Recover forward.** Resume on the original records with the approved scope, decisions, claims, checkpoints, tests, commits and PRs for each affected revision. Retry routine failures, correct review findings, and retest without asking permission again. Verify actual work and runner state before reporting progress. Status-only requests are read-only.
 
 ### Acceptance-driven TDD
@@ -100,7 +100,7 @@ These are versioned repository definitions, not installed runtime state. Deploym
 | [Hybrid Astra, PR #12](https://github.com/darkstar4401/BWA_Team/pull/12) | Autonomous implementation in selected workstreams | Role chain remains the default elsewhere. |
 | [PM epic ownership, PR #13](https://github.com/darkstar4401/BWA_Team/pull/13) | One accountable PM tracked delivery through staging | Technical direction and implementation could still move among profiles. |
 | [Repository ownership, PR #15](https://github.com/darkstar4401/BWA_Team/pull/15) | Each application owner could investigate, implement and verify its own changes | A single failing journey could require two assignments and reconciliation of the same contract. |
-| **Codex and Hermes** | One engineering writer and independent staging QA | Deployment or private access delays can leave verification pending |
+| **Codex and Hermes** | Codex engineering and independent staging QA | Deployment or private access delays can leave verification pending |
 
 Measure engineering and QA waits separately using existing records.
 
@@ -108,9 +108,9 @@ Measure engineering and QA waits separately using existing records.
 
 After a reviewed merge, the authorized operator captures the current profiles, routes, active claims and checkpoints. Verify that a fresh `datatradr-bwa` session loads the shared and BWA instructions, resolves both approved checkouts and has the required application tools, tests, review path and scoped access. Confirm that unrelated repositories, credentials, release authority and WIP limits remain protected.
 
-Route engineering to Codex and QA to Hermes under [writer continuity](HYBRID_AGENT_KANBAN_WORKFLOW.md#writer-continuity). Preserve IDs, history, evidence, dependencies and holds. Check dispatch routes, recovery jobs and watchers for duplicate launches. A reporting recipient has no implementation authority from that address alone. Keep historical scripts and runbooks for reference.
+Route engineering to Codex and QA to Hermes. Preserve IDs, history, evidence, dependencies and holds. Check dispatch routes, recovery jobs and watchers for duplicate launches. A reporting recipient has no implementation authority from that address alone. Keep historical scripts and runbooks for reference.
 
-These are deployment checks. A source merge does not establish activation. Preserve unrelated jobs and settings. To roll back, pause new assignments, reconcile active writers and checkpoints, restore the verified prior routing and configuration and confirm effective access before resuming. Retain all evidence and existing holds.
+These are deployment checks. A source merge does not establish activation. Preserve unrelated jobs and settings. To roll back, pause new assignments, restore the verified prior routing and configuration and confirm effective access before resuming. Retain all evidence and existing holds.
 
 ### Workflow acceptance criteria
 
@@ -144,9 +144,7 @@ Use an isolated non-dispatching board and synthetic epic. These are expected res
 | Existing holds and missing access | Affected action stays pending; other eligible work proceeds. Confirm no duplicate claims or launch through retry or decomposition. |
 | Status and complete evidence | Status requests are read-only. Close only proven epic scope. A missing required record, stale build or absent joint proof keeps the completion story open. |
 | Scheduled reconciliation | Once the project epic or all required retained epics close with current joint proof, the scheduled writer closes one unsuffixed story. Repeat without duplication. Reopen that story if a required epic reopens or evidence becomes invalid. |
-| Legacy role retirement | New QA assignments reach `datatradr-bwa`. Only Codex receives implementation work. No legacy profile starts a second writer. |
-| Existing repository epic | A live or uncertain writer blocks overlapping succession even with no running cards. After verified stop and checkpoint, the operator retires a stale profile reservation without a reply. Verify one writer on the same IDs with original holds and evidence. |
-| Interrupted transition | A partial route or assignment update keeps launches paused. Reconcile or restore; retrying a verified transition starts no duplicate work. A same-profile update needs no transfer. |
+| Legacy role retirement | New QA assignments reach `datatradr-bwa`. Only Codex receives implementation work. |
 
 ### Measure the pilot
 
@@ -172,10 +170,9 @@ Use existing Kanban history, dispatch receipts, PRs, deployment evidence and dem
 | Time to first working journey | Original epic assignment to verified end-to-end behavior; include elapsed age for unfinished epics. |
 | Repeat approvals | Prompts to reconfirm unchanged outcomes, plans or routine actions; exclude genuine protected actions and required independent review. Target zero. |
 | Start delay | Assignment to first owner action; median, sample size and oldest unstarted item; distinguish capacity from decisions. |
-| Internal handovers | Required transfers between functional roles on ready work. Target zero. Cross-repo contract coordination and independent checks are not ownership transfers. |
 | Review pickup | First recorded review readiness to actual reviewer pickup. Keep the original time through retries and report verdict time separately. |
-| Correction pickup | Actionable finding to the continuing writer’s first verified response or correction. Distinguish acknowledgment from new tested evidence. |
-| Dependency delay | Separate work waiting for a prerequisite, promotion to claim, and the first relevant action. Preserve the reason for shared-writer sequencing. Missing timestamps stay unknown. |
+| Correction pickup | Actionable finding to Codex’s first verified response or correction. Distinguish acknowledgment from new tested evidence. |
+| Dependency delay | Separate work waiting for a prerequisite, promotion to claim, and the first relevant action. Missing timestamps stay unknown. |
 | Integration delay | Last necessary merge to verified behavior on intended serving builds; include open waits. |
 | Duplicate starts | Additional runs for the same criterion/root cause while an active run or usable fix exists; investigate each. |
 | Reopened outcomes | Criteria verified in a week that reopen within seven days for defects or missing proof; exclude approved scope changes. Minimize defect reopens. |

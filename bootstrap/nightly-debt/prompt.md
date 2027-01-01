@@ -18,7 +18,7 @@ recommendations for Codex.
 - Verify the authorized board before reconciliation. Use only read operations
   with `hermes kanban --board bwa-rb01`. Never rely on current-board defaults,
   initialize or repair boards. If unavailable, report BLOCKED. Reconcile existing
-  tasks, active writers, holds and PRs. Return proposed evidence for the authorized
+  tasks, active runs, holds and PRs. Return proposed evidence for the authorized
   board writer without creating duplicate work.
 - No live provider, database or Kubernetes checks. Never upload private evidence
   or use external analysis services. Respect all approval gates.

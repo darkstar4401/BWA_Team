@@ -7,7 +7,7 @@ repeatable changes using existing facilities first.
 
 Follow the [shared review instructions](roles/REPOSITORY_AGENT.md),
 [delivery model](DELIVERY_MODEL.md) and [Kanban workflow](HYBRID_AGENT_KANBAN_WORKFLOW.md).
-Application repositories retain their own writers and release gates. This Team
+Application repositories retain their own release gates. This Team
 artifact targets `main`; application staging policy does not retarget Team work.
 
 ## Source baseline and actual data paths
@@ -184,8 +184,7 @@ At the 2026-12-28 discussion checkpoint:
   recovery; downstream contract acceptance is not supplied by this artifact.
 - **`t_5cccbf36` — BWA Team · Document shared persistence and controlled database
   lifecycle.** Deliver this shared, source-backed artifact through independent
-  review and a new Team PR. Its interactive ownership hold prevents duplicate
-  writers; it is not a database permission blocker or evidence of automation.
+  review and a new Team PR.
 
 Keep live status and protected execution receipts on the canonical cards. Continue
 ordinary authorized development under the assigned owner; do not interpret this

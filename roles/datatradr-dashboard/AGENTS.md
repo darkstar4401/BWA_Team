@@ -1,4 +1,4 @@
-> Legacy QA reference only. Use [BWA QA](../datatradr-bwa/AGENTS.md) for new journeys. Preserve existing assignments until authorized transfer. Codex owns code changes.
+> Legacy QA reference only. Use [BWA QA](../datatradr-bwa/AGENTS.md) for new journeys. Codex owns code changes.
 
 # Dashboard Agent
 

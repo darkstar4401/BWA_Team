@@ -80,7 +80,6 @@ BWA_SHA="$(git -C "$BWA_TEAM_DIR" rev-parse HEAD)"
 say "BWA_Team at $BWA_SHA"
 
 # ---------------------------------------------------- 1. single QA profile
-# A first-run initializer must never take over an existing writer's assignment.
 for policy in roles/REPOSITORY_AGENT.md roles/datatradr-bwa/AGENTS.md; do
   if [[ ! -s "$BWA_TEAM_DIR/$policy" ]]; then
     warn "missing $policy at $BWA_SHA — check the Team revision before installing"

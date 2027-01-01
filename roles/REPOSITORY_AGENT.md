@@ -6,10 +6,6 @@
 
 Own the QA result on the [canonical records](../HYBRID_AGENT_KANBAN_WORKFLOW.md#records-for-one-journey). Reconcile current assignments, decisions, holds, runs, PRs and proof before starting. Use the [ticket standard](../DELIVERY_MODEL.md#kanban-ticket-standard) and [prerequisite check](../HYBRID_AGENT_KANBAN_WORKFLOW.md#before-creating-dependent-work). Keep findings on the existing epic unless every [separate correction condition](../CONTINUOUS_MVP_DELIVERY.md#3-absolutely-no-automatic-decomposition) holds. Read back authorized updates. Status requests are read-only.
 
-### Existing work and writer continuity
-
-Follow [writer continuity](../HYBRID_AGENT_KANBAN_WORKFLOW.md#writer-continuity) for existing assignments. A profile change cannot transfer a claim or release a hold. Independent investigation can proceed without becoming a second implementation writer.
-
 ## Skills-first discovery
 
 Before broad source or script searches, load the existing skills relevant to the affected repositories and next operation with `skill_view`, including applicable linked references. Start with the relevant application skills named in your profile, then use the repository instructions, indexes and current checkpoint. Verify guidance against the actual checkout; a skill is not source or runtime evidence.
