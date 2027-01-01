@@ -274,12 +274,12 @@ Examples:
 
 Action:
 
-- Return the failure to the existing implementation owner.
+- Return the failure to Codex under the existing writer continuity rules.
 - Preserve the original task and execution context.
 - Require the smallest reproducible failing test.
-- Implement the minimum correction.
-- Re-run the identical failing test and relevant regression checks.
-- Obtain renewed independent review where required.
+- Codex implements the minimum correction.
+- Codex reruns the failing test and relevant regressions.
+- Renew independent review and have Hermes verify the released correction.
 - Continue the existing delivery workflow.
 
 Do not create a separate task for routine rework.
@@ -446,8 +446,8 @@ Where applicable, verify:
 - Intended serving revision and image identity.
 - Passing staging end-to-end acceptance.
 
-Use one integrated release PR per changed application repository
-for the epic unless explicitly directed otherwise.
+Follow the [feature release rules](DELIVERY_MODEL.md#feature-commits-and-epic-releases) for component commits,
+one feature PR per changed application, review, history preservation and independent staging QA.
 
 Do not require separate PRs for every implementation task.
 
@@ -465,10 +465,10 @@ unverified mandatory acceptance criterion.
 
 ## 10. Operational ownership and authority
 
-The BWA Project Owner implements and verifies the approved application
-outcome across Dashboard and Backend. That same owner enforces scope,
-prioritizes eligible work, resolves routine incidents, fixes code and tests,
-and resumes from the last verified result. Keep existing assignments and
+Codex designs, implements and tests application changes and fixes.
+Hermes enforces scope, tracks eligible work and investigates incidents,
+records reproducible findings and verifies staging independently.
+Resume from the last verified result. Keep existing assignments and
 explicit continuous-improvement responsibilities until authorized transfer.
 
 The authorized operator or orchestrator retains board and dispatch powers

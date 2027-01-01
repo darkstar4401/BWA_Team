@@ -5,7 +5,7 @@ migration pipeline, defect fix, live database operation or release approval.**
 The direction is to replace ad hoc database management with reviewed, versioned,
 repeatable changes using existing facilities first.
 
-Follow the [project owner instructions](roles/REPOSITORY_AGENT.md),
+Follow the [shared review instructions](roles/REPOSITORY_AGENT.md),
 [delivery model](DELIVERY_MODEL.md) and [Kanban workflow](HYBRID_AGENT_KANBAN_WORKFLOW.md).
 Application repositories retain their own writers and release gates. This Team
 artifact targets `main`; application staging policy does not retarget Team work.
@@ -62,9 +62,11 @@ below. This document installs neither that path nor unattended migration.
 
 ## Ownership and necessity review
 
-- **BWA Project Owner** implements Backend schema, compatibility and recovery
+- **Codex** implements Backend schema, compatibility and recovery
   work along with Dashboard persistence and caller changes within scope.
   Backend remains responsible for canonical portfolio data.
+- **Hermes** verifies migration and recovery evidence and the deployed staging
+  journey independently. Report defects to Codex without changing live data.
 - **Independent reviewer** challenges necessity, duplication, reuse, migration
   safety and consumer compatibility across the pair. The implementer cannot
   approve their own work or protected operations.
