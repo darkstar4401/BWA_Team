@@ -2,7 +2,7 @@
 # BWA Team first-run initializer and scoped operator entry points.
 #
 # Provisions, on a blank client with Hermes installed:
-#   1. one BWA project owner for Dashboard and Backend, with shared and project guidance in SOUL.md
+#   1. one BWA QA profile for Dashboard and Backend, with shared and project guidance in SOUL.md
 #   2. the Kanban board and gateway tuning (auto_decompose off, 2-lane WIP, 60s dispatch)
 #   3. continuous monitoring: a standing board-health tracker card + an hourly watcher cron
 #   4. the 4-hourly Kanban board snapshot into this repo (kanban/board-state branch + system cron)
@@ -79,7 +79,7 @@ git -C "$BWA_TEAM_DIR" fetch origin main --quiet
 BWA_SHA="$(git -C "$BWA_TEAM_DIR" rev-parse HEAD)"
 say "BWA_Team at $BWA_SHA"
 
-# ---------------------------------------------------- 1. single project owner
+# ---------------------------------------------------- 1. single QA profile
 # A first-run initializer must never take over an existing writer's assignment.
 for policy in roles/REPOSITORY_AGENT.md roles/datatradr-bwa/AGENTS.md; do
   if [[ ! -s "$BWA_TEAM_DIR/$policy" ]]; then
@@ -127,7 +127,7 @@ ensure_profile() { # profile role_dir description
 
 ensure_profile datatradr-bwa \
   roles/datatradr-bwa \
-  "BWA project owner and implementer for BWA_Stock_Dashboard and Newsletter_Backend"
+  "BWA independent QA and operational reviewer for BWA_Stock_Dashboard and Newsletter_Backend"
 
 # --------------------------------------------------------------- 2. kanban board
 if ! hermes kanban boards 2>/dev/null | grep -q "default"; then
@@ -236,7 +236,7 @@ hermes kanban boards
 cat <<EOF
 
 Next (operator-owned):
-  1. Configure the project owner with hermes -p datatradr-bwa model
+  1. Configure the QA profile with hermes -p datatradr-bwa model
   2. Clone the application repositories (BWA_Stock_Dashboard, Newsletter_Backend).
   3. Verify both toolsets and independent review before assigning one BWA epic per PROMPTS.md.
 Board snapshots land on $SNAP_BRANCH every 4 hours; the watcher reports hourly.

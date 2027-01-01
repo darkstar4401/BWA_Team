@@ -6,7 +6,7 @@ read [migration guidance](#existing-installations-and-rollback) first.
 
 | # | Component | Source |
 |---|---|---|
-| 1 | One BWA project owner and implementer, `datatradr-bwa`. Its SOUL.md combines `roles/REPOSITORY_AGENT.md` and `roles/datatradr-bwa/AGENTS.md` at the checked-out revision. | [Roster](../README.md#roster) |
+| 1 | One Hermes QA profile, `datatradr-bwa`. Its SOUL.md combines `roles/REPOSITORY_AGENT.md` and `roles/datatradr-bwa/AGENTS.md` at the checked-out revision. | [Roster](../README.md#roster) |
 | 2 | The Kanban board plus gateway tuning: `auto_decompose=false`, `max_in_progress_per_profile=2`, `dispatch_interval_seconds=60` | operating standard |
 | 3 | Continuous monitoring: the standing `BWA standing board-health and continuous-delivery tracker` card (blocked, non-dispatching, [eight-field standard](../DELIVERY_MODEL.md#kanban-ticket-standard)) and the hourly `bwa-board-health` watcher cron on the default profile | routine metrics monitoring |
 | 4 | The 4-hourly Kanban board snapshot into this repo on `kanban/board-state` (worktree + system cron `26 */4 * * *`), commit-only-on-change, secret-scan-before-commit, never touching `main` or PR branches | shared-context tracking |
@@ -58,10 +58,9 @@ A Team merge neither migrates the running instance nor rewrites an existing trac
 3. Apply [writer continuity](../HYBRID_AGENT_KANBAN_WORKFLOW.md#writer-continuity)
    once per authorized project transition. Pause affected launches, verify stopped
    writers and saved work, then reconcile claims, obsolete reservations, existing
-   cards and routes together. Verify one executor before resuming. Do not wait for
+   cards and routes together. Verify one Codex writer and independent Hermes QA routing before resuming. Do not wait for
    a retired profile to reply. Never run full bootstrap as a migration or delete a
    legacy profile to bypass this check.
-   bypass this check.
 4. If the new route fails, pause affected launches, save and release the new writer
    safely, restore the verified prior configuration and routing, and recheck ownership.
 
@@ -255,14 +254,14 @@ full-run lock, timeout and descendant termination. It does not execute an agent.
 ## What is deliberately not automated
 
 - **Model/provider and credentials per profile** — run
-  `hermes -p datatradr-bwa model` for the project owner after bootstrap.
+  `hermes -p datatradr-bwa model` for the QA profile after bootstrap.
   Installed provider, fallback and access settings must be checked, not
   inferred from this repo (see README.md).
 - **Epic intake** — continuous MVP delivery starts when the operator sends the
   [project epic prompt](../PROMPTS.md#deliver-or-resume-an-epic) for a
   journey; approved product outcomes live in [BOOT.md](../BOOT.md).
 - **Application repositories** — clone `BWA_Stock_Dashboard` and
-  `Newsletter_Backend` (both under the project owner within approved scope).
+  `Newsletter_Backend` (both available for scoped QA).
 - **Protected release decisions** — merges, deployment and rollout stay with
   the operator (see [DELIVERY_MODEL.md](../DELIVERY_MODEL.md)).
 
@@ -275,7 +274,7 @@ The bootstrap installs shared and project-specific instructions; it **does not d
 | Dashboard | `bwa-frontend-operations`; `browser-automation` for browser work |
 | Backend | `fastapi-backend-operations`; `newsletter-backend-codemap-docs-gate` for public API, I/O-cost or provider/library changes |
 
-The project owner uses the [shared operation-specific skill mapping](../roles/REPOSITORY_AGENT.md#skills-first-discovery). Keep `ctx-retrieval` optional as described in [WORKSHOP.md](../WORKSHOP.md#reference-status-and-portability). See the [current roster](../README.md#roster).
+The QA profile uses the [shared operation-specific skill mapping](../roles/REPOSITORY_AGENT.md#skills-first-discovery). Keep `ctx-retrieval` optional as described in [WORKSHOP.md](../WORKSHOP.md#reference-status-and-portability). See the [current roster](../README.md#roster).
 
 Before a separately authorized installation, inventory the executing profile with `hermes --profile <profile> skills list`. Reuse the approved existing skill library, including each selected skill's references and scripts; do not author another workflow skill or broadly synchronize unrelated skills. Review name collisions and platform disablement rather than overwriting them. Preserve models, providers, credentials, tools, ownership and existing holds. A skill present in the coordinator's library is not proof it is available to a worker.
 
