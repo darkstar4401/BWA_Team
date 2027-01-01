@@ -335,7 +335,7 @@ def _worker():
         night = os.environ.get('BWA_DEBT_NIGHT') or night_identity(settings['timezone'])
         prompt = (HERE / 'prompt.md').read_text().replace('${POLICY_ROOT}', str(HERE / 'team'))
         prompt = (f'Frozen local night identifier: {night}; IANA timezone: {settings["timezone"]}.\n'
-                  'Use this exact night identifier for publication deduplication, branch names, '
+                  'Use this exact night identifier for '
                   'register/run keys and reporting, even across midnight or retries.\n' + prompt)
         result = agent.run_conversation(prompt)
         if not result.get('completed') or not result.get('final_response'):

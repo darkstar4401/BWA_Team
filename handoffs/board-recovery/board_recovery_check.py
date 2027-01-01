@@ -53,11 +53,10 @@ SNAPSHOT_STATUSES = ("running", "ready", "blocked", "triage", "todo", "review", 
 TERMINAL_STATUSES = {"done", "archived"}
 SAFETY_INSTRUCTIONS = (
     "Read-only observation, not authorization. Verify current evidence and "
-    "existing claims before any decision. Preserve single-writer ownership, "
+    "existing claims before any decision. Preserve "
     "dependencies, human/security holds and protected-operation consent. "
-    "Never retry or release work merely for age or rate limits. Return findings "
-    "to the current writer. Preserve existing assignments until authorized "
-    "transfer. Do not revive archived work or expand scope. "
+    "Never retry or release work merely for age or rate limits. "
+    "Do not revive archived work or expand scope. "
     "Reply with verified findings, an authorized disposition or a concrete "
     "blocker; distinguish response, action and verified outcome."
 )

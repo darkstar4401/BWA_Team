@@ -1,8 +1,8 @@
 <a id="bwa-kanban-workflow-for-repository-agents"></a>
 
-# BWA Kanban workflow for the project owner
+# BWA Kanban workflow for engineering and QA
 
-The [BWA Project Owner](roles/datatradr-bwa/AGENTS.md) (`datatradr-bwa`) carries an approved BWA journey from intake through verified delivery. The same owner investigates, implements, tests and corrects the work in `BWA_Stock_Dashboard`, `Newsletter_Backend` or both as needed. Humans decide changes to product scope and protected actions.
+Codex owns implementation across Dashboard and Backend. [Hermes](roles/datatradr-bwa/AGENTS.md) tracks the journey, reviews compliance, investigates private runtime failures and verifies staging independently. Humans decide scope changes and protected actions.
 
 Follow the [shared instructions](roles/REPOSITORY_AGENT.md), the applicable instructions in each checkout and the [Kanban ticket standard](DELIVERY_MODEL.md#kanban-ticket-standard). Keep the eight fields on the existing card. A repository boundary alone never creates a second implementation assignment.
 
@@ -10,13 +10,13 @@ Follow the [shared instructions](roles/REPOSITORY_AGENT.md), the applicable inst
 
 | Type | Example title | Responsibility |
 | --- | --- | --- |
-| Project epic | `User Journey #X - BWA` | One owner delivers the approved outcome across all affected application repositories. |
+| Project epic | `User Journey #X - BWA` | Track the Codex writer and Hermes QA result together. Board assignment for QA never authorizes implementation. |
 | Existing repository epics | `User Journey #X - Dashboard`, `User Journey #X - Backend` | Preserve existing records, claims and evidence. Do not create these for new journeys. |
 | Completion story | `User Journey #X` | Reserved for the scheduled task to reconcile verified delivery. |
 
 For a new journey, use one project epic even if only one repository needs changes. Derive required behavior, repositories and proof from approved scope. Apply the [prerequisite check](#before-creating-dependent-work) before writing any dependent card. Implementation never waits for the completion story.
 
-For existing work, search every state by journey ID and behavior. Continue on the original records. Preserve IDs, links, valid proof, holds and checkpoints. Follow [writer continuity](#writer-continuity) for changes of executor. Never dispatch the same work to both a repository profile and the project owner. Link joint proof across retained records; do not create a replacement epic.
+For existing work, search every state by journey ID and behavior. Continue on the original records. Preserve IDs, links, valid proof, holds and checkpoints. Link joint proof across retained records; do not create a replacement epic.
 
 ## Before creating dependent work
 
@@ -32,30 +32,20 @@ If a dependent card already exists, preserve its ID, evidence, claims and holds.
 
 ## Start or resume
 
-Use the authorized live board directly. Exports are dated fallback evidence, not proof of current authority or claims. Status and preview requests are read-only. For a new assignment capture the intent immediately; before releasing work, the creator selects the relevant facts below. On resume the continuing owner verifies what changed.
+Use the authorized live board directly. Exports are dated fallback evidence, not proof of current authority or claims. Status and preview requests are read-only. For a new assignment capture the intent immediately; before releasing work, the creator selects the relevant facts below. On resume verify what changed.
 
 1. **Retrieve.** Start with board and task ID (`kanban_show` where available), linked epic, approved scope and applicable decisions. Follow direct dependencies, linked records in both repositories, prior attempts, open findings and referenced attachments. Read relevant attachment contents; a path is not its contents. Rendered bodies and recent history can be clipped. Retrieve the full record and referenced older decisions explicitly, including targeted searches by journey, repository and behavior across archived boards when indicated. Never assume silence means approval.
-2. **Reconcile.** Check active claims and writers, working directory, applicable instructions, target, HEAD, WIP, worktrees, unpublished candidates, accessible remote branches and PRs. Keep intake, merged, candidate, tested pair and dated serving revisions separate. Preserve prior work. Resolve supersession by authority and scope, not timestamp alone; retain surviving restrictions. Replace superseded instructions in the current body with the applicable ruling and source pointer; preserve earlier briefs and proof in history or existing attachments, not competing current sections. After an approved scope change, classify affected criteria as retained, already proven, transferred to an existing record, or explicitly retired by that decision. Reconcile real dependency edges as well as prose without releasing surviving ownership, access or human release holds.
+2. **Reconcile.** Check active runs, working directory, applicable instructions, target, HEAD, WIP, worktrees, unpublished candidates, accessible remote branches and PRs. Keep intake, merged, candidate, tested pair and dated serving revisions separate. Preserve prior work. Resolve supersession by authority and scope, not timestamp alone; retain surviving restrictions. Replace superseded instructions in the current body with the applicable ruling and source pointer; preserve earlier briefs and proof in history or existing attachments, not competing current sections. After an approved scope change, classify affected criteria as retained, already proven, transferred to an existing record, or explicitly retired by that decision. Reconcile real dependency edges as well as prose without releasing surviving ownership, access or human release holds.
 3. **Inspect.** Use [index-first discovery](roles/REPOSITORY_AGENT.md#index-first-code-discovery). Trace only the relevant journey from actor to result. Compare actual caller and handler at named revisions: method, identity, authorization, payload, errors and retry. Identify authoritative storage and any transition from the previous installation through deployment and recovery. Record the affected repositories, exact revision pair or known conflict, and joint check on the same card. A source comparison is not runtime proof.
 4. **Check readiness.** Record the established facts, references, any unmet prerequisite and next check under **Ready when** and **Dev notes**. Separate implementation dependencies from integration and live gates. A `done` or `archived` parent can satisfy scheduling without proving the result. Verify the required behavior; never revive archived work automatically. Keep intake non-dispatching until readback confirms IDs, owner, scope, holds, prerequisite direction and next eligible activity. Reconcile uncertain writes before retrying. Recheck affected assumptions after a merge, decision, failed check or changed dependency.
 
 Before implementation planning, apply [reuse before creation](roles/REPOSITORY_AGENT.md#reuse-before-creation). Record the verified reuse path or the remaining gap in **Dev notes**. A failing journey may mean an existing function is not wired in, not that a new function is needed. On resume, reuse current findings and check only changed or missing evidence.
 
-### Writer continuity
-
-**Ownership belongs to the project.** A profile executes work; its name is not a permanent lock. When instructions or models change under the same executor, check current claims, runs and checkpoints and resume without a new handover. When the executor changes, one explicit operator authorization for the project transition covers both repositories and all in-scope open application cards. No per-ticket sign-off is required. Creating a profile or merging policy is not activation.
-
-Keep one active writer per change, including interactive sessions. For an authorized transition:
-
-1. Pause affected launches and retries. Confirm successor readiness, rights in each checkout and rollback arrangements. Check claims, workers, interactive sessions and pending writes. Verify prior writers have stopped. An empty queue, expired lease or silence is not proof. Save and verify each worktree, HEAD, staged, unstaged and untracked work, unpublished branches, PRs and pending reviews. Pause only affected changes on conflict, uncertainty or unexplained drift.
-2. The operator clears stopped claims through supported controls and records which obsolete profile reservations the transition supersedes on the original cards. No reply from a retired profile is required. Preserve explicit human restrictions, independent holds, dependencies, evidence and WIP limits. Reconcile current card instructions, assignments, workspaces and dispatch/recovery routes together while launches remain paused. Keep history; do not reactivate archived or held work.
-3. Read back every affected assignment, route, checkpoint and hold. Verify the previous route cannot launch and a fresh session resolves only the authorized project executor. Resume eligible work once. On partial failure, keep affected launches paused and reconcile or restore the saved routing and assignments before resuming. Repeating a verified transition does not start another writer.
-
 Publication-only restrictions, such as a hold on an overlapping PR, do not block authorized local edits or tests. Tool consent is separate from ownership, which grants no additional permissions. WIP limits, protected holds, independent review and approval requirements still apply.
 
 ### Routine decisions
 
-When creating, updating or recovering a card, **take the recommended action** if it is reversible, in scope and already authorized. Make local fixes, run tests, obtain required independent review and retry only within existing limits. Record the owner, action, evidence, next step and any remaining hold on the card instead of asking the user to reconfirm.
+When creating, updating or recovering a card, **take the recommended action** if it is reversible, in scope and already authorized. Codex makes local fixes and runs tests. Hermes reviews and verifies. Retry only within existing limits. Record the owner, action, evidence, next step and any remaining hold on the card instead of asking the user to reconfirm.
 
 Trace `needs_input` to the actual event, run and reason. Check later applicable decisions and current state before treating it as an open question. A comment may cite a decision; it neither changes status nor grants permission.
 
@@ -73,9 +63,11 @@ Keep setup errors and skips separate from **RED** (an observed acceptance failur
 
 ## Autonomous execution
 
-Continue on the selected card without waiting for routine human input. Independent checks may run concurrently within existing limits. Keep the same implementation owner when a failure crosses the application boundary. Do not turn phases into new tasks.
+Continue the next authorized action on the selected card. Codex follows steps 1–5 for engineering. Hermes can investigate and review concurrently, then records independent results using step 5. Do not turn phases into tasks.
 
-1. **Plan and isolate.** Record at most 250 words and three implementation steps: task, revision, current versus required behavior, gap, references, likely files, focused checks, unknowns and real blockers. Follow [writer continuity](#writer-continuity) and reuse approved isolated worktrees, existing configuration and dependencies for each affected repository. Preserve unrelated WIP. Stop at preview if requested.
+In **Dev notes**, link the feature PR, component SHAs, acceptance criteria, review, merge and rollout. Hermes records PASS, FAIL, BLOCKED or NOT RUN per criterion with time, environment, serving revisions, reproduction steps, expected and actual results and sanitized evidence. Distinguish setup failures from defects. Identify the affected component when known and direct fixes to Codex. Preserve prior failures, link the correction and independently retest on updated staging. If board access is read-only, return the proposed update to the authorized board writer.
+
+1. **Plan and isolate.** Record at most 250 words and three implementation steps: task, revision, current versus required behavior, gap, references, likely files, focused checks, unknowns and real blockers. Reuse approved isolated worktrees, existing configuration and dependencies for each affected repository. Preserve unrelated WIP. Stop at preview if requested.
 2. **Reproduce and correct.** Apply the [same-card rules](#work-on-the-same-card). Check what existing assertions prove. When a changed requirement invalidates an old expectation, preserve the old result and run the corrected check against unchanged code. Verify the intended failure, not a setup error. Make the smallest correct change, rerun the check and investigate unexpected failures before changing assertions.
 3. **Verify and maintain.** Run affected regressions and mandatory checks. Record exact commands, exits, pass/fail/skip counts, environment, revision or patch identity and limitations. Separate mock, isolated paired, browser, image and serving evidence. Update affected maintained references and memory bank with reusable facts; keep incident receipts on the card.
 4. **Review and publish.** Inspect `git status`, diffs, stats and `git diff --check`; stage only intended files and inspect the staged diff. Follow each repository’s review order. Check applicable authority, access, target tip and existing PR before publishing. Use normal hooks, no bypass or overwrite. Verify remote head, PR number, URL and base. Publication does not grant merge or deployment authority.
@@ -83,17 +75,17 @@ Continue on the selected card without waiting for routine human input. Independe
 
 ### Keep the correction moving
 
-When a candidate is ready for review, use the existing authorized review path in the same run when available. Identify the candidate, the independent reviewer and the continuing writer. Route findings directly to that writer. Resume the next eligible correction without adding a PM relay, a new assignment or a fresh discovery phase. If the run must end, record the exact pending event, revision pair, next permitted action and responsible owner for recovery. A message or successful dispatch alone does not prove pickup.
+When a candidate is ready for review, use the existing authorized review path in the same run when available. Identify the candidate and independent reviewer. Route findings to Codex. Resume the next eligible correction without adding a PM relay, a new assignment or a fresh discovery phase. If the run must end, record the exact pending event, revision pair, next permitted action and responsible owner for recovery. A message or successful dispatch alone does not prove pickup.
 
-Separate a missing output from a shared-writer queue. Record the behavior or artifact needed for the next check. Keep explicit ordering, holds and real dependencies in force. A blocked staging check need not stop permitted local work. Neither a completed parent nor a cleared queue proves the product behavior or releases a protected action.
+Separate a missing output from a capacity delay. Record the behavior or artifact needed for the next check. Keep explicit ordering, holds and real dependencies in force. A blocked staging check need not stop permitted local work. Neither a completed parent nor a cleared queue proves the product behavior or releases a protected action.
 
 ## Work on the same card
 
-Use the approved outcome to decide what to change. If a card names one file or technique, follow the evidence to any other necessary changes in either approved BWA application repository. Record discoveries and results on the card as you go. Preserve explicit constraints and holds.
+Codex uses the approved outcome to decide what to change. If a card names one file or technique, follow the evidence to any other necessary changes in either approved BWA application repository. Record discoveries and results on the card as you go. Preserve explicit constraints and holds.
 
 Apply [acceptance-driven TDD](DELIVERY_MODEL.md#acceptance-driven-tdd) on the feature card. RED and GREEN record evidence. Neither field requires a new test or separate task.
 
-| Situation | BWA Project Owner action |
+| Situation | Codex engineering action |
 | --- | --- |
 | Behavior already passes | If there was no prior failure, mark RED as N/A. Link the passing check and revision under GREEN. Move to the next criterion. |
 | Feature is missing or a defect is observed | Reuse the failing check or establish one minimal failing example. Start implementation when its entry conditions hold. |
@@ -106,9 +98,9 @@ Apply [acceptance-driven TDD](DELIVERY_MODEL.md#acceptance-driven-tdd) on the fe
 
 ## Close only the scope proven
 
-The owning agent opens the linked output and sanitized evidence, checks the exact revision against each criterion and reads back the saved result. A tested feature commit can complete a feature card while its release remains open. A plan covers planning alone. A recurring report covers one cycle.
+The owning agent opens the linked output and sanitized evidence, checks the exact revision against each criterion and reads back the saved result. A tested component commit can complete explicitly implementation-only work while its release remains open. A plan covers planning alone. A recurring report covers one cycle.
 
-Follow the [integrated release rules](DELIVERY_MODEL.md#feature-commits-and-epic-releases). Prepare one integrated staging PR per changed application repository. Link the PRs, compatible revisions, joint proof, rollout order and rollback. When required by the approved scope or repository, obtain affirmative independent review of the exact candidate and affected revision combination. After a change, repeat affected checks and renew required review. Contributors cannot approve their own work.
+Follow the [feature release rules](DELIVERY_MODEL.md#feature-commits-and-epic-releases). Require review of each commit and the whole feature. Keep the release open until Hermes verifies the deployed staging journey independently, including joint proof where applicable.
 
 Staging merges require a human decision. Record authorized merge and rollout separately. Close the project epic only when all assigned criteria pass on the intended serving revisions, required checks and reviews are current and applicable holds are clear. For retained repository epics, close only the scope proven on each, including its joint requirements. Unrelated work does not block closure. Read back the result.
 

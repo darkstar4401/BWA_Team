@@ -19,7 +19,6 @@ The goal is to make BWA reliably autonomous within its existing authority and op
 - **Execution continuity:** Authorized, eligible work progresses without requiring another user message or conversational handoff.
 - **Accurate workflow state:** Kanban reflects actual execution readiness, dependencies, capability blockers and protected decisions.
 - **Execution capability:** Workers and independent reviewers can perform their assigned responsibilities through supported, authorized execution contexts.
-- **Ownership continuity:** Existing repository owners resume from verified checkpoints without unnecessary ownership clearance, duplicate writers or lost implementation context.
 - **Reliable review cycles:** Independent findings reach the responsible owner, corrections resume, and revised candidates receive independent verification.
 - **Policy adoption:** Published BWA_Team instructions are reflected in effective execution contexts and demonstrated through actual behavior.
 - **Effective recovery:** Monitoring and recovery mechanisms produce measurable progress or identify genuine prerequisites, rather than repeatedly reporting unchanged blockers.
@@ -31,13 +30,13 @@ Use the audit as a historical baseline, not as a representation of current runti
 
 BWA_Team PRs [#24](https://github.com/darkstar4401/BWA_Team/pull/24) and [#25](https://github.com/darkstar4401/BWA_Team/pull/25) have been merged. Determine whether their intended behaviors are effective in practice before proposing further policy changes.
 
-Identify root causes and determine the appropriate implementation independently. Prefer correcting existing mechanisms over introducing additional agents, monitoring systems, approval stages or competing workflows.
+Codex identifies root causes and implements corrections. Hermes investigates operational evidence and independently verifies results under the [delivery model](DELIVERY_MODEL.md). Prefer correcting existing mechanisms over introducing additional agents, monitoring systems, approval stages or competing workflows.
 
 Prioritize changes by their demonstrated impact on verified MVP delivery. Avoid creating separate tasks for every audit finding when a shared correction would resolve multiple problems.
 
 ### Operational boundaries
 
-Preserve independent review, human-only staging merges, protected installation requirements, existing permission boundaries, writer exclusivity, team WIP limits and staging acceptance requirements.
+Preserve independent review, human-only staging merges, protected installation requirements, existing permission boundaries, team WIP limits and staging acceptance requirements.
 
 Do not bypass controls to achieve autonomy. Distinguish missing execution capability from missing authorization, and request human intervention only when an actual protected decision remains.
 
@@ -85,7 +84,6 @@ Investigate the current availability, implementation, utilization and effectiven
 - `BWA_Team/CONTINUOUS_MVP_DELIVERY.md`
 - `BWA_Team/HYBRID_AGENT_KANBAN_WORKFLOW.md`
 - `BWA_Team/roles/REPOSITORY_AGENT.md`
-- Writer continuity and routine decision improvements introduced by PRs [#24](https://github.com/darkstar4401/BWA_Team/pull/24) and [#25](https://github.com/darkstar4401/BWA_Team/pull/25)
 
 #### Existing recurring jobs
 
