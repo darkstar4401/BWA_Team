@@ -107,6 +107,26 @@ class ProjectBootstrap(unittest.TestCase):
                                          "max_in_progress_per_profile": 2,
                                          "dispatch_interval_seconds": 60})
 
+    def test_restore_cached_qa_instructions_and_preserve_previous_soul(self):
+        profile = self.profiles / "datatradr-bwa"
+        profile.mkdir()
+        soul = profile / "SOUL.md"
+        soul.write_text("Previous instructions\n")
+        shared = Path("roles/REPOSITORY_AGENT.md")
+        role = Path("roles/datatradr-bwa/AGENTS.md")
+        for source in (shared, role):
+            shutil.copyfile(ROOT / source, self.home / "team" / source)
+        for _ in range(2):
+            result = self.run_bootstrap()
+            self.assertEqual(result.returncode, 0, result.stdout + result.stderr)
+        self.assertEqual((profile / "SOUL.md.bak").read_text(), "Previous instructions\n")
+        installed = soul.read_text()
+        self.assertIn((ROOT / shared).read_text(), installed)
+        self.assertTrue(installed.endswith((ROOT / role).read_text()))
+        self.assertIn("Codex owns", installed)
+        self.assertIn("independent QA", installed)
+        self.assertNotIn("hands-on implementer", installed)
+
     def test_profile_present_only_in_inventory(self):
         (self.home / "extra-profile").write_text("datatradr-dashboard active\n")
         result = self.run_bootstrap()
